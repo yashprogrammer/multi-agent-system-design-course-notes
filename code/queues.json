@@ -1,0 +1,491 @@
+[
+ {
+  "id": "save",
+  "title": "The message and its job are saved together",
+  "file": "runs.py",
+  "from": "run = {\"pk\": keys.run(tenant, run_id)",
+  "to": "message(tenant, conversation[\"id\"], \"customer\", text))",
+  "explain": [
+   [
+    "\"status\": \"queued\"",
+    "A run is one message being worked on. It starts as <b>queued</b>."
+   ],
+   [
+    "self.table.write(",
+    "One write for everything below. It all gets saved, or none of it."
+   ],
+   [
+    "Put(conversation), Put(run), self._queue(run)",
+    "<b>_queue</b> saves a note: \"this run must be done\". It is only a row in the same table, so it can't get lost on the way."
+   ]
+  ]
+ },
+ {
+  "id": "commit",
+  "title": "Everything is saved in one step",
+  "file": "toolgate.py",
+  "from": "result = f\"DONE: {p.summary}\"",
+  "to": "self.table.write(*ops)",
+  "skip": [
+   [
+    "if p.user != user_before",
+    "ops.append(Put(p.user))"
+   ],
+   [
+    "if p.refund_cents and not approval",
+    "AFTER[tool]"
+   ]
+  ],
+  "explain": [
+   [
+    "\"sk\": idempotency[1], \"result\": result",
+    "A \"done\" mark. If the same change comes again, this mark stops it."
+   ],
+   [
+    "ops.append(Check(",
+    "Only the worker that has the run now may save."
+   ],
+   [
+    "ops += self._refund_ops(",
+    "The refund, together with the note for the payment queue."
+   ],
+   [
+    "ops += self.audit.ops(",
+    "The entry in the audit log."
+   ],
+   [
+    "self.table.write(*ops)",
+    "<b>One write for all of it.</b> There is never a refund without a payment job, or a change without an audit entry."
+   ]
+  ]
+ },
+ {
+  "id": "approve",
+  "title": "The yes and its job are saved together",
+  "file": "approvals.py",
+  "from": "a = {k: v for k, v in a.items()",
+  "to": "self.table.write(*ops)",
+  "explain": [
+   [
+    "\"decided_by\": who.user_id",
+    "Who decided is kept for good."
+   ],
+   [
+    "ops.append(outbox(\"events\", {\"type\": \"approved\"",
+    "A yes adds a job: \"carry this out\". The click itself doesn't move money."
+   ],
+   [
+    "self.table.write(*ops)",
+    "Decision and job are saved together, so an approved refund can't be forgotten."
+   ]
+  ]
+ },
+ {
+  "id": "paid",
+  "title": "Paid, chat message and email are saved together",
+  "file": "payments.py",
+  "from": "ops += [Put({**refund, \"status\": \"paid\"",
+  "to": "return self.table.write(*ops)",
+  "explain": [
+   [
+    "\"status\": \"paid\", \"paid_at\": now()",
+    "The refund is marked as paid, so a second copy of the job stops early."
+   ],
+   [
+    "ops.append(email(",
+    "The email is only a <b>note</b> for the events queue. It is sent later."
+   ],
+   [
+    "return self.table.write(*ops)",
+    "All of it in one write: everything is saved, or nothing."
+   ]
+  ]
+ },
+ {
+  "id": "uploaded",
+  "title": "The upload and its job are saved together",
+  "file": "documents.py",
+  "from": "def uploaded(self",
+  "to": "outbox(\"documents\", {\"tenant\": tenant, \"id\": doc}))",
+  "explain": [
+   [
+    "if d[\"status\"] != \"waiting\":",
+    "The page asked twice? Then the second one does nothing."
+   ],
+   [
+    "outbox(\"documents\", {\"tenant\": tenant, \"id\": doc})",
+    "The status and the job for the queue, in one write. The job holds only the shop and the document's ID. The file itself is stored elsewhere."
+   ]
+  ]
+ },
+ {
+  "id": "outbox",
+  "title": "Saved notes go to their queue",
+  "file": "payments.py",
+  "from": "def relay(",
+  "to": "return len(waiting)",
+  "explain": [
+   [
+    "waiting = table.due(\"OUTBOX#unsent\"",
+    "Finds the notes that were saved but not sent. This is the <b>outbox</b>."
+   ],
+   [
+    "queue.send(",
+    "Sends the job to the right queue."
+   ],
+   [
+    "table.write(Delete(",
+    "Deletes the note only <b>after</b> sending. A crash in between means the job is sent twice, never zero times. On AWS a database stream does this moments after the save."
+   ]
+  ]
+ },
+ {
+  "id": "stream",
+  "title": "The same on AWS, moments after the save",
+  "file": "lambdas.py",
+  "from": "item = from_dynamo({k",
+  "to": "s.table.write(Delete(item[\"pk\"], item[\"sk\"]))",
+  "explain": [
+   [
+    "if item[\"pk\"] == \"OUTBOX\":",
+    "The database calls this code for each new row. Notes for a queue are in the <b>outbox</b>."
+   ],
+   [
+    "s.queue.send(item[\"queue\"], item[\"body\"])",
+    "The note itself says which of the four queues it is for."
+   ],
+   [
+    "s.table.write(Delete(",
+    "Deleted only after sending, so no job gets lost."
+   ]
+  ]
+ },
+ {
+  "id": "aws",
+  "title": "The four queues on AWS",
+  "file": "infra/app.py",
+  "from": "for q, seconds in ((\"runs\", 360)",
+  "to": "enforce_ssl=True, **gone)",
+  "explain": [
+   [
+    "for q, seconds in ((\"runs\", 360)",
+    "The four queues. The number is how many seconds a taken job stays hidden."
+   ],
+   [
+    [
+     "dead[q] = sqs.Queue(",
+     "retention_period=Duration.days(14)"
+    ],
+    "Each queue has its own failed queue. It keeps a job for 14 days."
+   ],
+   [
+    "visibility_timeout=Duration.seconds(seconds)",
+    "The hiding. If the job isn't deleted in this time, it is visible again."
+   ],
+   [
+    "max_receive_count=5",
+    "Taken five times and still not deleted? Then AWS moves it to the failed queue."
+   ]
+  ]
+ },
+ {
+  "id": "workers",
+  "title": "How many jobs run at once",
+  "file": "infra/app.py",
+  "from": "for q, fn, most in ((\"runs\", runs, 4)",
+  "to": "report_batch_item_failures=True))",
+  "explain": [
+   [
+    [
+     "for q, fn, most in ((\"runs\", runs, 4)",
+     "(\"documents\", documents, 2)"
+    ],
+    "Up to 4 chats at the same time, and 2 jobs of every other kind. The rest waits in the queue."
+   ],
+   [
+    "batch_size=1",
+    "Each worker gets one job at a time."
+   ]
+  ]
+ },
+ {
+  "id": "laptop",
+  "title": "The queue on a laptop",
+  "file": "adapters/sqlite.py",
+  "from": "def receive(self, queue):",
+  "to": "c.execute(\"DELETE FROM queue WHERE receipt=?\"",
+  "explain": [
+   [
+    [
+     "c.execute(\"UPDATE queue SET dead=1",
+     "\"AND receives>=?\""
+    ],
+    "Taken five times already? Then it counts as failed."
+   ],
+   [
+    [
+     "row = c.execute(\"SELECT id, body, receives",
+     "\"AND visible<=? ORDER BY visible LIMIT 1\""
+    ],
+    "Take the oldest job that is visible."
+   ],
+   [
+    [
+     "c.execute(\"UPDATE queue SET visible=?",
+     "(now() + self.visibility, receipt, row[0]))"
+    ],
+    "The job is <b>hidden, not deleted</b>: it becomes visible again after some seconds."
+   ],
+   [
+    "c.execute(\"DELETE FROM queue WHERE receipt=?\"",
+    "Deleted only after the work is done."
+   ]
+  ]
+ },
+ {
+  "id": "step",
+  "title": "A worker handles one job",
+  "file": "worker.py",
+  "from": "m = self.p.storage.queue.receive(queue)",
+  "to": "self.p.storage.queue.ack(m)",
+  "explain": [
+   [
+    [
+     "handler = {\"runs\": self.do_run",
+     "\"documents\": self.do_document}[queue]"
+    ],
+    "Each queue has its own kind of work."
+   ],
+   [
+    [
+     "except Exception:",
+     "return True"
+    ],
+    "An error? Leave without deleting the job, so it comes back."
+   ],
+   [
+    "self.p.storage.queue.ack(m)",
+    "Only here is the job deleted: after the work succeeded."
+   ]
+  ]
+ },
+ {
+  "id": "wait",
+  "title": "The waiting time grows after each failure",
+  "file": "lambdas.py",
+  "from": "failed = []",
+  "to": "return {\"batchItemFailures\": failed}",
+  "explain": [
+   [
+    "tries = int(r[\"attributes\"]",
+    "The queue counts how often this job was taken."
+   ],
+   [
+    "VisibilityTimeout=5 * 2 ** tries if tries < 5 else 0)",
+    "Hidden for 10, 20, 40, then 80 seconds. The other side gets time to recover."
+   ],
+   [
+    "failed.append(",
+    "Tells AWS: this job isn't done, so don't delete it."
+   ]
+  ]
+ },
+ {
+  "id": "claim",
+  "title": "One worker takes the run",
+  "file": "runs.py",
+  "from": "def claim(",
+  "to": "except Conflict:",
+  "explain": [
+   [
+    [
+     "if not run or run[\"status\"] != \"queued\"",
+     "return None"
+    ],
+    "The queue may deliver a job twice. The second worker sees that it is taken, and stops."
+   ],
+   [
+    "\"epoch\": run[\"epoch\"] + 1",
+    "The <b>epoch</b> counts who has the run now. An older worker has a lower number, so its writes are refused."
+   ],
+   [
+    "\"gsk\": stamp(now() + self.lease)",
+    "The <b>lease</b>: \"this is mine until that time\". A healthy worker keeps extending it."
+   ]
+  ]
+ },
+ {
+  "id": "again",
+  "title": "Our own error: the chat goes back at once",
+  "file": "engine.py",
+  "from": "except Exception:",
+  "to": "return \"retry\"",
+  "explain": [
+   [
+    "self.runs.retry_later(run)",
+    "The chat is set back to <b>queued</b> with a new job, so another worker can continue it at once."
+   ]
+  ]
+ },
+ {
+  "id": "recover",
+  "title": "Finding a chat whose worker crashed",
+  "file": "runs.py",
+  "from": "def recover(",
+  "to": "return len(expired)",
+  "explain": [
+   [
+    "expired = self.table.due(\"RUNS#leased\"",
+    "Finds every run whose lease ran out. Its worker stopped answering."
+   ],
+   [
+    "Put({**run, \"status\": \"queued\"}), self._queue(run)",
+    "Puts it back in the queue, so another worker takes it."
+   ],
+   [
+    [
+     "except Conflict:",
+     "continue"
+    ],
+    "The first worker was alive after all? Then leave the run alone."
+   ]
+  ]
+ },
+ {
+  "id": "minute",
+  "title": "The timer, once a minute",
+  "file": "lambdas.py",
+  "from": "s, cfg = storage(), Settings.from_env()",
+  "to": "\"sent\": relay(s.table, s.queue)}",
+  "explain": [
+   [
+    "Runs(s.table, cfg.lease_seconds, cfg.max_attempts).recover()",
+    "Puts chats of crashed workers back in the queue."
+   ],
+   [
+    "move_up_late_ones()",
+    "Moves approvals without an answer up to the senior approver."
+   ],
+   [
+    "\"sent\": relay(s.table, s.queue)}",
+    "Sends notes that were saved but never reached a queue."
+   ]
+  ]
+ },
+ {
+  "id": "park",
+  "title": "A chat stops after three tries",
+  "file": "runs.py",
+  "from": "def _park(self, run",
+  "to": "\"run_failed\"))",
+  "explain": [
+   [
+    "run |= {\"status\": \"parked\"}",
+    "<code>claim</code> calls this after three tries. The run is stopped for good."
+   ],
+   [
+    "\"Something went wrong on our side.",
+    "The customer is told the truth."
+   ],
+   [
+    "ticket(run[\"tenant\"]",
+    "The chat appears in the inbox of the team."
+   ]
+  ]
+ },
+ {
+  "id": "pay",
+  "title": "The money moves once",
+  "file": "payments.py",
+  "from": "def handle(self, body",
+  "to": "self.provider.move(",
+  "explain": [
+   [
+    [
+     "if refund[\"status\"] == \"paid\"",
+     "return"
+    ],
+    "Already paid? Then there is nothing to do."
+   ],
+   [
+    "self.provider.move(",
+    "The payment number is built from the refund's own ID, so a second try has the <b>same number</b>. The bank knows it and pays once."
+   ]
+  ]
+ },
+ {
+  "id": "carry-out",
+  "title": "The approved change is made",
+  "file": "approvals.py",
+  "from": "def carry_out(",
+  "to": "idempotency=(pk, f\"DONE#{approval_id}\")",
+  "explain": [
+   [
+    [
+     "if a[\"status\"] != \"approved\"",
+     "return"
+    ],
+    "Already done, or rejected? Then stop."
+   ],
+   [
+    "gate.commit(a[\"tool\"], a[\"args\"]",
+    "The <b>same</b> commit as every other change, so the rules are checked once more with fresh data."
+   ],
+   [
+    "idempotency=(pk, f\"DONE#{approval_id}\")",
+    "One approval can be carried out only once."
+   ]
+  ]
+ },
+ {
+  "id": "email",
+  "title": "One email, even after two tries",
+  "file": "mail.py",
+  "from": "worked, answer = self.ask({",
+  "to": "raise OutsideDown(\"the email provider refused the email\")",
+  "explain": [
+   [
+    "\"idempotencyKey\": note[\"event_id\"]",
+    "The job's own number goes along. The email company sends one email for one number."
+   ],
+   [
+    [
+     "if not worked:",
+     "raise OutsideDown("
+    ],
+    "Refused? This error leaves the job in the queue, so it is tried again."
+   ]
+  ]
+ },
+ {
+  "id": "document",
+  "title": "Reading a document",
+  "file": "documents.py",
+  "from": "if not d or d[\"status\"] != \"reading\":",
+  "to": "note=\"Reading failed several times.",
+  "explain": [
+   [
+    "if not d or d[\"status\"] != \"reading\":",
+    "Deleted or finished already? Then stop. So a second copy of the job does no harm."
+   ],
+   [
+    [
+     "if reading is None:",
+     "return self.queue.send(\"documents\", body, delay=5)"
+    ],
+    "The reading service is still busy: put a new job in the queue for five seconds later, and stop. Nobody pays for a waiting worker."
+   ],
+   [
+    [
+     "if tries < 4:",
+     "raise  "
+    ],
+    "An error: the queue brings the job back, up to three times."
+   ],
+   [
+    "note=\"Reading failed several times.",
+    "After the fourth try the admin sees this message."
+   ]
+  ]
+ }
+]

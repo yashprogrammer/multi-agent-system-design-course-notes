@@ -26,6 +26,7 @@ thead button[aria-pressed=true]{background:var(--person-tint)}thead button[aria-
 .about{display:grid;grid-template-columns:minmax(9em,31%) 1fr 1fr;gap:.4em 1.6em;margin-top:.9em;padding:1em 1.2em;border-radius:12px;background:var(--person-tint);min-height:8.6em}
 .about h3{font-size:1.15em}.about h3+p{margin-top:.3em;font-size:.92em;line-height:1.35}
 .about h4{margin:0 0 .15em;font-size:.95em;font-weight:700}.about h4.can{color:var(--good)}.about h4.cannot{color:var(--bad)}
+.about .named{grid-column:1/-1;font-size:.95em}.about .named q{background:#ffe9a0}
 .about ul{margin:0;padding-left:1.1em;font-size:.92em;line-height:1.35}
 @media(max-width:760px){.about{grid-template-columns:1fr}}
 
@@ -81,14 +82,17 @@ thead button[aria-pressed=true]{background:var(--person-tint)}thead button[aria-
     <div class="result">
       <div aria-live="polite"><h2 id="headline"></h2><p class="why"><span id="why"></span> <a id="proof" style="white-space:nowrap">See the code</a></p></div>
       <ol class="path" id="path"></ol>
+      <p id="idea" style="margin-top:1.4em"></p>
       <p class="others">Ada can't approve a refund, only stop the agent. Pia isn't involved: that role looks after help documents.</p>
     </div>
   </div>
 </section>
 
+<section class="stage" data-view="insights" data-name="Insights" hidden></section>
+
 <section class="stage" data-view="code" data-name="In the code" hidden></section>
 
-<script src="../notes.js"></script><script src="../code/who-may-do-what.js"></script><script src="../assets/note.js"></script><script src="../assets/stackblitz.js"></script><script src="../assets/code.js"></script>
+<script src="../notes.js"></script><script src="../code/who-may-do-what.js"></script><script src="../assets/note.js"></script><script src="../assets/concepts.js"></script><script src="../assets/insights.js"></script><script src="../assets/stackblitz.js"></script><script src="../assets/code.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4.5 4.5L19 7"/></svg>';
@@ -137,7 +141,7 @@ function choose(i) {
   document.querySelectorAll("#rights tr").forEach(r => [...r.children].forEach((c, n) => c.classList.toggle("on", n === i + 1)));
   const [name, role, job, can, cannot] = PEOPLE[i], items = x => `<ul>${x.map(t => `<li>${t}</li>`).join("")}</ul>`;
   $("about").innerHTML = `<div><h3>${name}, ${role.toLowerCase()}</h3><p>${job}</p></div>
-    <div><h4 class="can">Can</h4>${items(can)}</div><div><h4 class="cannot">Can't</h4>${items(cannot)}</div>`;
+    <div><h4 class="can">Can</h4>${items(can)}</div><div><h4 class="cannot">Can't</h4>${items(cannot)}</div>${named(["bola", "duties", "escalation", "blast-radius", "least-privilege"][i])}`;
 }
 choose(0);
 
@@ -166,6 +170,7 @@ function draw() {
        (r === "limit" ? "It is above Urban Nest's $200 limit" : "It is above the safety limit of $5,000 that every shop has")
        + (late ? ". Nobody answered for 24 hours, so it moved up to the senior approver." : ", so a person has to approve it.")];
   $("headline").textContent = headline; $("why").textContent = why;
+  $("idea").innerHTML = named(r === "off" ? "kill-switch" : r === "closed" ? "policy" : person ? (late ? "escalation" : "human") : "policy");
   $("proof").href = "#code/" + (r === "off" ? "off-switch" : person && late ? "late" : person ? "decide" : "limits");
   $("proof").hidden = !r && shop === "everyday";
   const steps = r === "off" ? [

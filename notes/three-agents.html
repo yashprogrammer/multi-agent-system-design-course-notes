@@ -25,6 +25,7 @@ button.head[aria-pressed=true] .i,button.head[aria-pressed=true] span span{color
 .tools .mine{border-color:var(--ai)}
 .about{flex:1;display:grid;grid-template-columns:1.1fr 1.1fr 1fr;gap:.4em 2em;align-content:start;margin-top:1em;padding:.9em 1.2em;border-radius:12px;background:var(--sunk);min-height:9.4em}
 .about h2{font-size:1.3em}.about h3{font-size:.95em;margin-bottom:.2em}.about p,.about ul{font-size:.95em;line-height:1.4}.about h2+p{margin-top:.35em}
+.about .named{grid-column:1/-1;font-size:.95em}
 .about ul{margin:0;padding:0;list-style:none}.about a{font-weight:600}.about code{overflow-wrap:anywhere}
 
 /* who answers? */
@@ -50,7 +51,8 @@ button.head[aria-pressed=true] .i,button.head[aria-pressed=true] span span{color
 .told li>i{grid-row:1/3;display:grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:var(--ink);color:#fff;font:700 .82em/1 Figtree,system-ui,sans-serif}
 .told li.ai>i{background:var(--ai)}.told li.person>i{background:var(--person);color:var(--ink)}
 .told q{display:block;padding:.6em .9em;border-radius:14px 14px 4px 14px;background:var(--ai-tint);font-size:.94em;line-height:1.38;quotes:none}
-.told .cost{margin-top:.8em;font-size:.94em}.told .cost b{font-size:1.5em;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.told .named q{display:inline;padding:.05em .35em;border-radius:5px;background:var(--mark);font-size:1em;box-decoration-break:clone;-webkit-box-decoration-break:clone}.told .named a{white-space:normal}
+.told .cost{margin-top:.5em;font-size:.94em}.told .cost b{font-size:1.5em;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .told .soft{font-size:.86em;margin-top:.3em}.told a{font-weight:600;white-space:nowrap}
 @media(max-width:900px){
   .who,.told,.about{grid-template-columns:minmax(0,1fr)}
@@ -76,9 +78,11 @@ button.head[aria-pressed=true] .i,button.head[aria-pressed=true] span span{color
   </div>
 </section>
 
+<section class="stage" data-view="insights" data-name="Insights" hidden></section>
+
 <section class="stage" data-view="code" data-name="In the code" hidden></section>
 
-<script src="../notes.js"></script><script src="../code/three-agents.js"></script><script src="../assets/icons.js"></script><script src="../assets/note.js"></script><script src="../assets/stackblitz.js"></script><script src="../assets/code.js"></script>
+<script src="../notes.js"></script><script src="../code/three-agents.js"></script><script src="../assets/icons.js"></script><script src="../assets/note.js"></script><script src="../assets/concepts.js"></script><script src="../assets/insights.js"></script><script src="../assets/stackblitz.js"></script><script src="../assets/code.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const icon = name => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
@@ -126,6 +130,9 @@ function group(owner, col, head) {
   sets.insertAdjacentHTML("beforeend", `${head}<ul class="tools">${TOOLS.map((t, i) => t[0] !== owner ? "" : `<li><button type="button" data-tool="${i}"${owner === "both" ? "" : ' class="mine"'}>${icon(t[2])}${t[1]}</button></li>`).join("")}</ul>`);
   [...sets.children].slice(-2).forEach(e => { e.style.gridColumn = col; });
 }
+/* the idea behind an agent, a tool or a question. The names are explained under Insights */
+const IDEAS = {order: "least-privilege", both: "supervisor", refund: "least-privilege", help: "grounding", get_my_profile: "masking", get_order_details: "bola", track_parcel: "injection", calculate: "tool-use",
+  request_refund_approval: "human", search_help: "two-stage", modify_pending_order_address: "gate", cancel_pending_order: "gate", return_delivered_order_items: "gate", exchange_delivered_order_items: "gate"};
 const see = (id, words) => `<p style="margin-top:.5em"><a href="#code/${id}">${words}</a></p>`;
 function choose(agent, tool) {
   sets.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", tool === undefined ? b.dataset.agent === agent : b.dataset.tool === String(tool)));
@@ -135,13 +142,13 @@ function choose(agent, tool) {
     const a = AGENTS[agent];
     $("about").innerHTML = `<div><h2>${a.name}</h2><p>${a.what}</p></div>
       <div><h3>Customers ask</h3><ul>${a.asks.map(q => `<li>“${q}”</li>`).join("")}</ul></div>
-      <div><h3>${a.last || "What it can't do"}</h3><p>${a.cant}</p>${see(...a.code)}</div>`;
+      <div><h3>${a.last || "What it can't do"}</h3><p>${a.cant}</p>${see(...a.code)}</div>${named(IDEAS[agent])}`;
     return;
   }
   const change = t[0] === "order" || t[0] === "refund";
   $("about").innerHTML = `<div><h2>${t[1]}</h2><p>${t[4]}</p><p><code>${t[3]}</code></p></div>
     <div><h3>For example</h3><p>“${t[5]}”</p><p class="soft" style="margin-top:.4em">${change ? "The customer sees the exact change and must say yes first." : "Nothing changes, so nobody has to say yes."}</p></div>
-    <div><h3>The limit</h3><p>${t[6]}</p>${see(t[7], "See the code")}</div>`;
+    <div><h3>The limit</h3><p>${t[6]}</p>${see(t[7], "See the code")}</div>${named(IDEAS[t[3]])}`;
 }
 sets.onclick = e => {
   const b = e.target.closest("button");
@@ -178,21 +185,21 @@ const RUNS = [
    reply: "I’ve requested approval to return the tablet from order #W3508684 and refund $938.92 to Mastercard ending 2732. The refund hasn’t been issued yet. …"},
   {q: "Return the running shoes, and how do I clean the tea kettle?", way: ["refund", "help"], tokens: 27539,
    steps: [["ai", "Sorting check", "Two things, and one is about an order. So the agents take both.", "sort"], ["ai", "Refund agent", "Goes first: finds the order and prepares the return.", "refund-tools"], ["person", "The customer", "Sees “refund $147.05” and says yes."], ["ai", "Help agent", "Then: searches the help articles for the kettle.", "help"], ["ai", "Answer check", "Both parts of the reply match what the agents found."]],
-   reply: "Your return was requested for the running shoes from order #W8595443. … To clean your tea kettle, boil equal parts water and white vinegar for 10 minutes, then rinse it twice. …"}];
+   reply: "Your return was requested for the running shoes from order #W8595443. … To clean your tea kettle, boil equal parts water and white vinegar for 10 minutes, …"}];
 
 RUNS.forEach((r, i) => { $("asks").insertAdjacentHTML("beforeend", `<button type="button" data-run="${i}">${r.q}</button>`); });
 $("asks").insertAdjacentHTML("beforeend", `<p class="soft" style="font-size:.9em;margin-top:.3em">When the sorting check isn't sure, a person answers. “How do I clean <b>this</b> kettle?” had that result. <a href="#code/unsure">Code</a></p>`);
 $("map").innerHTML = Object.entries(EDGES).map(([id, d]) => `<path class="edge" data-e="${id}" d="${d}"/>`).join("")
   + Object.entries(NODES).map(([id, [name, ic, x, y, w, kind]]) => `<g class="n ${kind}" data-n="${id}" transform="translate(${x},${y})"><rect width="${w}" height="52" rx="12"/><g class="i" transform="translate(12,15) scale(.92)">${ICONS[ic]}</g><text x="42" y="32">${name}</text></g>`).join("");
 function run(i) {
-  const r = RUNS[i], skip = r.way[0] === "short";
+  const r = RUNS[i], idea = ["routing", "supervisor", "masking", "tool-use", "human", "supervisor"][i], skip = r.way[0] === "short";
   document.querySelectorAll("#asks button").forEach((b, n) => b.setAttribute("aria-pressed", n === i));
   const on = new Set(["ask", "sort", "check", "reply", ...r.way, ...(skip ? [] : ["boss"])]);
   const lines = new Set(["ask-sort", "check-reply", ...(skip ? ["sort-short", "short-check"] : ["sort-boss", "boss-check", ...r.way.map(a => "boss-" + a)])]);
   $("map").querySelectorAll("[data-n]").forEach(n => n.classList.toggle("on", on.has(n.dataset.n)));
   $("map").querySelectorAll("[data-e]").forEach(e => e.classList.toggle("on", lines.has(e.dataset.e)));
   $("told").innerHTML = `<div><h3>What happens</h3><ol>${r.steps.map(([k, who, what, code], n) => `<li class="${k}"><i>${n + 1}</i><span><b>${who}.</b> ${what}${code ? ` <a href="#code/${code}">Code</a>` : ""}</span></li>`).join("")}</ol></div>
-    <div><h3>The reply</h3><q>${r.reply}</q><p class="cost"><b>${r.tokens.toLocaleString("en-US")}</b> AI tokens</p><p class="soft">${skip ? "About 100 times fewer than the last question. Asked again, the saved answer is used." : "From a real run with the demo shop, 28 December 2026."}</p></div>`;
+    <div><h3>The reply</h3><q>${r.reply}</q><p class="cost"><b>${r.tokens.toLocaleString("en-US")}</b> AI tokens</p><p class="soft">${skip ? "About 100 times fewer than the last question. Asked again, the saved answer is used." : "From a real run with the demo shop, 28 December 2026."}</p><p style="margin-top:.4em;font-size:.94em">${named(idea)}</p></div>`;
 }
 $("asks").onclick = e => { const b = e.target.closest("button"); if (b) run(+b.dataset.run); };
 run(0);

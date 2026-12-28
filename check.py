@@ -37,6 +37,11 @@ SECRETS = re.compile(r"\bsk-[\w-]{16,}|\bgsk_\w{16,}|\bAKIA[A-Z0-9]{16}|\bre_\w{
 LOGIN = HERE.parent / "multi-agent-harness" / ".aws-login.json"
 
 
+def path(file: str) -> str:
+    """Where a shown file is in the project. Most are in the package, the AWS setup is not."""
+    return file if file.startswith("infra/") else PACKAGE + file
+
+
 def source(path: str) -> str | None:
     """A file as it is on the project's main branch, whatever is checked out."""
     r = subprocess.run(["git", "-C", str(CODE), "show", f"main:{path}"], capture_output=True, text=True)
@@ -53,7 +58,7 @@ def checkout(folder: str) -> pathlib.Path:
 def definitions(package: pathlib.Path, block: dict) -> list[dict]:
     """Where the functions, classes and constants used in this block are defined.
     Left out: what the block defines itself, and names with more than one place."""
-    if not block["file"].endswith(".py"):
+    if not block["file"].endswith(".py") or block["file"].startswith("infra/"):
         return []
     script = jedi.Script(path=package / block["file"], project=jedi.Project(package.parent.parent, sys_path=[str(package.parent)], smart_sys_path=False))
     shown, found = {no for no, _ in block["code"]}, {}
@@ -78,7 +83,7 @@ def definitions(package: pathlib.Path, block: dict) -> list[dict]:
 
 def excerpt(x: dict) -> dict:
     """One block of real code with the lines to explain. Raises if a text is no longer there."""
-    text = source(PACKAGE + x["file"])
+    text = source(path(x["file"]))
     if text is None:
         raise ValueError(f"{x['file']} does not exist")
     lines = text.split("\n")
@@ -108,7 +113,15 @@ def excerpt(x: dict) -> dict:
             "code": [[start + 1 + n, line] for n, line in enumerate(plain) if start + n not in skipped]}
 
 
+def concepts() -> dict[str, dict]:
+    """The ideas in assets/concepts.js: where each one lives and which code it shows."""
+    text = (HERE / "assets" / "concepts.js").read_text()
+    return {m[1]: {"home": m[2], "code": m[3]} for m in
+            re.finditer(r'^ "([\w-]+)": \{home: "([\w-]+)".*?code: "([\w-]+)"\}', text, re.S | re.M)}
+
+
 def main(package: pathlib.Path) -> int:
+    ideas = concepts()
     course = json.loads((HERE / "notes.js").read_text().removeprefix("window.COURSE = ").strip().rstrip(";"))
     kept = HERE / "sources.json"
     seen = json.loads(kept.read_text()) if kept.exists() else {}
@@ -134,10 +147,11 @@ def main(package: pathlib.Path) -> int:
         except ValueError as e:
             wrong.append(f"{name}: {e}")
             continue
-        wrong += [f"{name}: links to code/{i}, which does not exist" for i in
-                  set(re.findall(r"#code/([\w-]+)", page.read_text())) - {x["id"] for x in blocks}]
+        text, ids = page.read_text(), {x["id"] for x in blocks}
+        links = set(re.findall(r"#code/([\w-]+)", text)) | {c["code"] for c in ideas.values() if c["home"] == name}
+        wrong += [f"{name}: links to code/{i}, which does not exist" for i in links - ids]
         wrong += [f"{name}: {f} is shown but not listed in notes.js" for f in
-                  sorted({PACKAGE + x["file"] for x in blocks} - set(n["sources"]))]
+                  sorted({path(x["file"]) for x in blocks} - set(n["sources"]))]
         now = {s: hashlib.sha256(t.encode()).hexdigest()[:16] if (t := source(s)) is not None else "gone" for s in n["sources"]}
         if name in accept:
             seen[name] = now

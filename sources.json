@@ -14,19 +14,36 @@
     "src/support_platform/toolgate.py": "41d8b1c6cda549f5",
     "src/support_platform/worker.py": "4b2dcf8777fe4db0"
   },
+  "queues": {
+    "infra/app.py": "343d3f61b438dbb8",
+    "src/support_platform/adapters/sqlite.py": "e2f5dd17ad98238f",
+    "src/support_platform/approvals.py": "60f10708960814c9",
+    "src/support_platform/documents.py": "21c0a3ad0b713aea",
+    "src/support_platform/engine.py": "ca191c78155ae7a2",
+    "src/support_platform/lambdas.py": "0d37a45cec1eb0c6",
+    "src/support_platform/mail.py": "ead62c66e725ed45",
+    "src/support_platform/payments.py": "a38f94f8a736ac30",
+    "src/support_platform/runs.py": "e2795cae99f851b2",
+    "src/support_platform/toolgate.py": "41d8b1c6cda549f5",
+    "src/support_platform/worker.py": "4b2dcf8777fe4db0"
+  },
   "three-agents": {
     "src/support_platform/agents.py": "178945c28fbf8d03",
     "src/support_platform/checks.py": "eb46eff7289376e9",
     "src/support_platform/engine.py": "ca191c78155ae7a2",
+    "src/support_platform/privacy.py": "e2b22dc4a5d0143e",
+    "src/support_platform/search.py": "9e6187de978935fe",
     "src/support_platform/shop.py": "fb9379ad969c5645",
     "src/support_platform/toolgate.py": "41d8b1c6cda549f5"
   },
   "who-may-do-what": {
+    "infra/app.py": "343d3f61b438dbb8",
     "src/support_platform/agents.py": "178945c28fbf8d03",
     "src/support_platform/approvals.py": "60f10708960814c9",
     "src/support_platform/documents.py": "21c0a3ad0b713aea",
     "src/support_platform/helpdesk.py": "555e74d6aa1618a1",
     "src/support_platform/identity.py": "d2945f2d80797046",
+    "src/support_platform/journal.py": "a0b06b5a3a782221",
     "src/support_platform/people.py": "35f626772350bc00",
     "src/support_platform/policies/shared.cedar": "78114b7881538709",
     "src/support_platform/policies/urban-nest.cedar": "2a13b03c2cc50fa5",

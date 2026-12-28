@@ -41,8 +41,30 @@ window.COURSE = {
         "src/support_platform/agents.py",
         "src/support_platform/checks.py",
         "src/support_platform/engine.py",
+        "src/support_platform/privacy.py",
+        "src/support_platform/search.py",
         "src/support_platform/shop.py",
         "src/support_platform/toolgate.py"
+      ]
+    },
+    {
+      "file": "queues",
+      "title": "The four queues",
+      "summary": "How jobs wait, get done and get retried: chats, payments, events and documents.",
+      "module": "app",
+      "draft": true,
+      "sources": [
+        "infra/app.py",
+        "src/support_platform/adapters/sqlite.py",
+        "src/support_platform/approvals.py",
+        "src/support_platform/documents.py",
+        "src/support_platform/engine.py",
+        "src/support_platform/lambdas.py",
+        "src/support_platform/mail.py",
+        "src/support_platform/payments.py",
+        "src/support_platform/runs.py",
+        "src/support_platform/toolgate.py",
+        "src/support_platform/worker.py"
       ]
     },
     {
@@ -52,17 +74,19 @@ window.COURSE = {
       "module": "app",
       "draft": true,
       "sources": [
-        "src/support_platform/identity.py",
-        "src/support_platform/approvals.py",
-        "src/support_platform/helpdesk.py",
-        "src/support_platform/people.py",
-        "src/support_platform/toolgate.py",
+        "infra/app.py",
         "src/support_platform/agents.py",
+        "src/support_platform/approvals.py",
         "src/support_platform/documents.py",
+        "src/support_platform/helpdesk.py",
+        "src/support_platform/identity.py",
+        "src/support_platform/journal.py",
+        "src/support_platform/people.py",
+        "src/support_platform/policies/shared.cedar",
+        "src/support_platform/policies/urban-nest.cedar",
         "src/support_platform/switches.py",
         "src/support_platform/tenants.py",
-        "src/support_platform/policies/shared.cedar",
-        "src/support_platform/policies/urban-nest.cedar"
+        "src/support_platform/toolgate.py"
       ]
     }
   ]

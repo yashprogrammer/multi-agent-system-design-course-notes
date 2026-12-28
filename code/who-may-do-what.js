@@ -841,5 +841,258 @@ window.CODE = [
     "to": 14
    }
   ]
+ },
+ {
+  "id": "deny",
+  "title": "Nothing is allowed without a rule",
+  "file": "policies/shared.cedar",
+  "from": 1,
+  "to": 19,
+  "marks": [
+   {
+    "lines": [
+     1,
+     2
+    ],
+    "say": "The base of all rules: no rule means no."
+   },
+   {
+    "lines": [
+     19,
+     19
+    ],
+    "say": "The only rule that lets an agent send money back. It names one agent."
+   }
+  ],
+  "code": [
+   [
+    1,
+    "// What each agent may do, in every shop. Nothing is allowed unless a rule"
+   ],
+   [
+    2,
+    "// here permits it, and a \"forbid\" always wins."
+   ],
+   [
+    3,
+    "//"
+   ],
+   [
+    4,
+    "//   principal  the agent          Agent::\"refund_agent\""
+   ],
+   [
+    5,
+    "//   action     the tool           Action::\"cancel_pending_order\""
+   ],
+   [
+    6,
+    "//   resource   the shop           Shop::\"urban-nest\""
+   ],
+   [
+    7,
+    "//   context    facts worked out by our code, never by the model"
+   ],
+   [
+    8,
+    ""
+   ],
+   [
+    9,
+    "@id(\"everyone-can-look-up-help\")"
+   ],
+   [
+    10,
+    "permit(principal in AgentGroup::\"specialists\", action == Action::\"search_help\", resource);"
+   ],
+   [
+    11,
+    ""
+   ],
+   [
+    12,
+    "@id(\"shop-agents-can-read-orders\")"
+   ],
+   [
+    13,
+    "permit(principal in AgentGroup::\"order-readers\", action in Action::\"ReadShop\", resource);"
+   ],
+   [
+    14,
+    ""
+   ],
+   [
+    15,
+    "@id(\"order-agent-changes-pending-orders\")"
+   ],
+   [
+    16,
+    "permit(principal == Agent::\"order_agent\", action in Action::\"ChangePending\", resource);"
+   ],
+   [
+    17,
+    ""
+   ],
+   [
+    18,
+    "@id(\"refund-agent-sends-money-back\")"
+   ],
+   [
+    19,
+    "permit(principal == Agent::\"refund_agent\", action in Action::\"SendMoneyBack\", resource);"
+   ]
+  ],
+  "defs": []
+ },
+ {
+  "id": "one-shop",
+  "title": "Keys that open only one shop",
+  "file": "infra/app.py",
+  "from": 165,
+  "to": 171,
+  "marks": [
+   {
+    "lines": [
+     167,
+     167
+    ],
+    "say": "The shop's name is stamped on the temporary keys. It becomes part of the rule."
+   },
+   {
+    "lines": [
+     168,
+     168
+    ],
+    "say": "Only rows whose key begins with this shop's name. AWS refuses all others, even if our code has a mistake."
+   }
+  ],
+  "code": [
+   [
+    165,
+    "one_shop = iam.Role(self, \"OneShop\", role_name=f\"{NAME}-one-shop\", max_session_duration=Duration.hours(1),"
+   ],
+   [
+    166,
+    "                    assumed_by=iam.SessionTagsPrincipal(iam.ArnPrincipal(runs.role.role_arn)))"
+   ],
+   [
+    167,
+    "mine = \"T#${aws:PrincipalTag/tenant}\""
+   ],
+   [
+    168,
+    "rows = {\"ForAllValues:StringLike\": {\"dynamodb:LeadingKeys\": [mine, f\"{mine}#*\"]},"
+   ],
+   [
+    169,
+    "        \"Null\": {\"dynamodb:LeadingKeys\": \"false\"}}"
+   ],
+   [
+    170,
+    "one_shop.add_to_policy(iam.PolicyStatement(resources=[table.table_arn], conditions=rows, actions=["
+   ],
+   [
+    171,
+    "    f\"dynamodb:{a}\" for a in (\"GetItem\", \"Query\", \"PutItem\", \"UpdateItem\", \"DeleteItem\", \"ConditionCheckItem\")]))"
+   ]
+  ],
+  "defs": []
+ },
+ {
+  "id": "audit",
+  "title": "Each log entry holds the fingerprint of the last",
+  "file": "journal.py",
+  "from": 59,
+  "to": 68,
+  "marks": [
+   {
+    "lines": [
+     65,
+     65
+    ],
+    "say": "The new entry takes the fingerprint of the entry before."
+   },
+   {
+    "lines": [
+     66,
+     66
+    ],
+    "say": "Then it gets its own, which covers that one too. So a change in the past breaks everything after it."
+   }
+  ],
+  "code": [
+   [
+    59,
+    "def ops(self, tenant: str, chain: str, who: str, what: str, **facts) -> list[Put]:"
+   ],
+   [
+    60,
+    "    \"\"\"The writes that add one entry. If another entry gets in first, the"
+   ],
+   [
+    61,
+    "    transaction fails with Conflict and the caller tries again.\"\"\""
+   ],
+   [
+    62,
+    "    pk = self._pk(tenant, chain)"
+   ],
+   [
+    63,
+    "    head = self.table.get(pk, \"HEAD\") or {\"pk\": pk, \"sk\": \"HEAD\", \"seq\": 0, \"hash\": \"\"}"
+   ],
+   [
+    64,
+    "    entry = {\"seq\": head[\"seq\"] + 1, \"at\": stamp(), \"who\": who, \"what\": what,"
+   ],
+   [
+    65,
+    "             \"facts\": json.dumps(facts, sort_keys=True, default=str), \"prev\": head[\"hash\"]}"
+   ],
+   [
+    66,
+    "    entry[\"hash\"] = self._hash(entry)"
+   ],
+   [
+    67,
+    "    return [Put({\"pk\": pk, \"sk\": f\"E#{entry['seq']:08d}\", **entry}),"
+   ],
+   [
+    68,
+    "            Put({**head, \"seq\": entry[\"seq\"], \"hash\": entry[\"hash\"]})]"
+   ]
+  ],
+  "defs": [
+   {
+    "name": "Put",
+    "file": "ports.py",
+    "from": 25,
+    "to": 27
+   },
+   {
+    "name": "_pk",
+    "file": "journal.py",
+    "from": 51,
+    "to": 52
+   },
+   {
+    "name": "get",
+    "file": "ports.py",
+    "from": 45,
+    "to": 45
+   },
+   {
+    "name": "stamp",
+    "file": "clock.py",
+    "from": 25,
+    "to": 27
+   },
+   {
+    "name": "_hash",
+    "file": "journal.py",
+    "from": 55,
+    "to": 57
+   }
+  ]
  }
 ];

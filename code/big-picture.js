@@ -2036,5 +2036,59 @@ window.CODE = [
     "to": 21
    }
   ]
+ },
+ {
+  "id": "checkpoint",
+  "title": "The agents save after every step",
+  "file": "engine.py",
+  "from": 124,
+  "to": 130,
+  "marks": [
+   {
+    "lines": [
+     126,
+     126
+    ],
+    "say": "After a crash there may be nothing left to do. Then the saved reply is used."
+   },
+   {
+    "lines": [
+     128,
+     128
+    ],
+    "say": "<b>sync</b>: LangGraph saves a step before the next one begins. So a crash loses one step at most."
+   }
+  ],
+  "code": [
+   [
+    124,
+    "def _run_team(self, step, config, context, snapshot):"
+   ],
+   [
+    125,
+    "    \"\"\"Returns the reply, or the open question if the team needs a yes.\"\"\""
+   ],
+   [
+    126,
+    "    if step is None and not snapshot.next:          # finished before the crash"
+   ],
+   [
+    127,
+    "        return str(snapshot.values[\"messages\"][-1].text)"
+   ],
+   [
+    128,
+    "    out = self.team.supervisor.invoke(step, config, context=context, durability=\"sync\")"
+   ],
+   [
+    129,
+    "    if waiting := self.team.supervisor.get_state(config).interrupts:"
+   ],
+   [
+    130,
+    "        return waiting[0]"
+   ]
+  ],
+  "defs": []
  }
 ];

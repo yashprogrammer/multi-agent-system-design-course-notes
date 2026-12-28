@@ -458,5 +458,64 @@
     "Less than half sure? Then the careful answer counts, and for sorting that is: a person."
    ]
   ]
+ },
+ {
+  "id": "screen",
+  "title": "Text from outside is checked first",
+  "file": "toolgate.py",
+  "from": "def _screen(self",
+  "to": "hidden instructions found",
+  "explain": [
+   [
+    "if not self.checks.untrusted(text):",
+    "A small AI model answers one question: does this text try to give orders?"
+   ],
+   [
+    "return f\"<untrusted source=",
+    "Even harmless text is marked as coming from outside."
+   ],
+   [
+    "\"sk\": \"TAINTED\"",
+    "Hidden orders found? This run is marked, and from now on it can't change anything."
+   ]
+  ]
+ },
+ {
+  "id": "masking",
+  "title": "The AI sees labels instead of private data",
+  "file": "privacy.py",
+  "from": "def profile(self)",
+  "to": "\"address\": {\"label\": SAVED",
+  "explain": [
+   [
+    "methods.append({\"label\": label",
+    "A payment method becomes a label such as <b>[credit card 1]</b>. Only its brand and balance go along."
+   ],
+   [
+    "\"address\": {\"label\": SAVED",
+    "The address becomes <b>[saved address]</b>. The AI sees only the city."
+   ]
+  ]
+ },
+ {
+  "id": "rerank",
+  "title": "Search quickly, then sort carefully",
+  "file": "search.py",
+  "from": "def find(self, tenant",
+  "to": "checked again before use",
+  "explain": [
+   [
+    "picked = self.index.nearest(",
+    "The quick search: the 50 closest parts, by meaning."
+   ],
+   [
+    "scores = self.models.rerank(",
+    "The careful model reads the question <b>together</b> with each part and gives a score."
+   ],
+   [
+    "ranked = sorted(zip(",
+    "Only the best 5 are kept."
+   ]
+  ]
  }
 ]

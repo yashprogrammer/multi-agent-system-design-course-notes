@@ -9,9 +9,9 @@
 
    A link to #code/<id> opens one block. */
 (() => {
-  const REPO = "yashprogrammer/support-platform-course", FOLDER = "src/support_platform/";
-  const github = f => `https://github.com/${REPO}/blob/main/${FOLDER}${f.file}#L${f.from}-L${f.to}`;
-  const spot = f => `${FOLDER}${f.file}:L${f.from}-L${f.to}`;
+  const REPO = "yashprogrammer/support-platform-course", PATH = f => (f.file.startsWith("infra/") ? "" : "src/support_platform/") + f.file;
+  const github = f => `https://github.com/${REPO}/blob/main/${PATH(f)}#L${f.from}-L${f.to}`;
+  const spot = f => `${PATH(f)}:L${f.from}-L${f.to}`;
   const box = document.querySelector('[data-view="code"]');
   box.classList.add("code");
   box.innerHTML = `<div class="code-top"><label class="sr" for="code-pick">Code block</label><select id="code-pick"></select>

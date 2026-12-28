@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The four queues</title>
+<link rel="icon" href="../assets/logo.svg"><link rel="stylesheet" href="../assets/theme.css">
+<style>
+.stage{padding-block:1.1em}
+.i{width:1.35em;height:1.35em;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* one job */
+.one{flex:1;display:grid;grid-template-columns:15.5em minmax(0,1fr);gap:1.8em}
+.choose{display:grid;gap:.28em;align-content:start}.choose h2{font-size:1.05em}.choose h2:not(:first-child){margin-top:.4em}
+.choose button{display:flex;align-items:center;gap:.6em;min-height:2.25em;padding:.1em .75em;border:1px solid var(--line-strong);border-radius:10px;background:var(--sheet);text-align:left;font-weight:600;line-height:1.2}
+.choose button small{display:block;font-weight:400;font-size:.84em;color:var(--soft)}
+.choose button:hover{border-color:var(--ink)}.choose [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}.choose [aria-pressed=true] small{color:#fff}
+.way{position:relative;display:flex;flex-direction:column;min-width:0}
+.holds{font-size:.86em;line-height:1.3;color:var(--soft);margin-top:.2em}
+.mapbox{overflow-x:auto}
+.map{display:block;width:100%;min-width:640px;height:auto;font-family:Figtree,system-ui,sans-serif}
+.map text{fill:var(--ink);font-size:16px;font-weight:650}.map .sub{font-size:13.5px;font-weight:450;fill:var(--soft)}
+.node>rect{fill:var(--sunk);stroke:var(--line-strong);stroke-width:1.2}.node .i{color:var(--soft)}
+.node.on>rect{stroke:var(--ink);stroke-width:2.6}.node.quiet{opacity:.32}
+.node{transition:opacity .2s}
+.edge{fill:none;stroke:var(--line);stroke-width:2.5}
+.edge.on{stroke:var(--ink);stroke-width:3;stroke-dasharray:9 6;animation:go .7s linear infinite}
+@keyframes go{to{stroke-dashoffset:-15}}
+.job{transition:transform .55s cubic-bezier(.3,.8,.3,1),opacity .25s}
+.job>rect{fill:var(--ink);stroke:var(--ink);stroke-width:2}.job .i{color:#fff}.map .job text{fill:#fff;font-size:14.5px}
+.job.hidden>rect{fill:var(--sheet);stroke:var(--line-strong);stroke-dasharray:5 4}.job.hidden .i{color:var(--soft)}.map .job.hidden text{fill:var(--soft)}
+.job.work>rect{fill:var(--ai);stroke:var(--ai)}
+.job.bad>rect{fill:var(--bad);stroke:var(--bad)}
+.job.good>rect{fill:var(--good);stroke:var(--good)}
+.steps{flex:1;margin:.5em 0 0;padding:.3em;border-radius:12px;background:var(--sunk);list-style:none;display:grid;gap:.05em;align-content:start}
+.steps li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;border-radius:10px}
+.steps button{display:grid;grid-template-columns:1.7em 7.4em minmax(0,1fr);gap:.6em;padding:.19em .6em;border:0;background:none;text-align:left;font-size:.94em;line-height:1.3}
+.steps button>i{display:grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:#d9e0ea;font:700 .85em/1 Figtree,system-ui,sans-serif}
+.steps time{color:var(--soft);font-size:.92em;padding-top:.05em;font-variant-numeric:tabular-nums}
+.steps li:hover{background:#e9edf3}.steps .on{background:var(--sheet);box-shadow:0 0 0 1.5px var(--ink)}.steps .on i{background:var(--ink);color:#fff}
+.steps a{padding:.3em .8em;font-weight:600;font-size:.94em}
+.name{margin-top:.35em;min-height:1.5em;line-height:1.5}
+.play{position:absolute;right:0;top:0;display:flex;gap:.5em}
+.go{border:0;border-radius:99px;background:var(--ink);color:#fff;padding:.35em 1.3em;font-weight:600;min-height:2.4em}.go:hover{background:#2c3550}
+.plain:disabled,.go:disabled{opacity:.4;cursor:default}
+
+/* all four, running */
+.tools{display:flex;align-items:center;flex-wrap:wrap;gap:.6em 1em;margin-bottom:.6em}.tools p{flex:1;min-width:16em;font-size:.94em}
+.lanes{display:grid;gap:.45em}
+.lane{display:grid;grid-template-columns:11.5em minmax(0,1.45fr) 16.5em 9.5em;gap:.9em;align-items:stretch;padding:.45em .8em;border-radius:14px;background:var(--sunk)}
+.lane h3{display:flex;align-items:center;gap:.5em;font-size:1.08em}.lane .add{display:flex;gap:.35em;margin-top:.5em}
+.lane .add button{border:1px solid var(--line-strong);border-radius:8px;background:var(--sheet);padding:.15em .6em;min-height:2em;font-weight:600;font-size:.92em}.lane .add button:hover{border-color:var(--ink)}
+.lane .add .f{color:var(--bad);border-color:var(--bad)}
+.zone{display:flex;flex-direction:column;gap:.3em;min-width:0}.zone>span{font-size:.86em;color:var(--soft)}
+.box{flex:1;display:flex;flex-wrap:wrap;align-content:flex-start;gap:.3em;min-height:3.9em;padding:.35em;border:1.5px solid var(--line);border-radius:10px;background:var(--sheet)}
+.chip{display:inline-flex;align-items:center;gap:.25em;height:1.75em;padding:0 .5em;border-radius:7px;background:var(--ink);color:#fff;font-weight:650;font-size:.86em;font-variant-numeric:tabular-nums}
+.chip.f{background:var(--bad)}.chip.h{background:none;color:var(--soft);box-shadow:inset 0 0 0 1.5px var(--line-strong)}.chip.h.f{color:var(--bad);box-shadow:inset 0 0 0 1.5px var(--bad)}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:.35em;flex:1}
+.slot{position:relative;overflow:hidden;min-height:1.95em;padding:.1em .5em;border:1.5px dashed var(--line-strong);border-radius:9px;background:none;color:var(--soft);font-size:.9em;font-weight:600}
+.slot.busy{border:1.5px solid var(--ai);color:var(--ink);background:var(--ai-tint)}.slot.busy:hover{border-color:var(--bad)}
+.slot.f{border-color:var(--bad);background:var(--bad-tint)}
+.slot i{position:absolute;left:0;bottom:0;height:4px;background:var(--ai)}.slot.f i{background:var(--bad)}
+.ends{display:grid;align-content:center;gap:.25em;font-size:.94em}.ends b{font-size:1.35em;font-variant-numeric:tabular-nums}
+.ends .g{color:var(--good)}.ends .b{color:var(--bad)}
+.news{margin-top:.6em;padding:.45em 1em;border-radius:12px;background:var(--ai-tint)}
+@media(max-width:900px){
+  .one{grid-template-columns:minmax(0,1fr)}.play{position:static;margin-top:.7em}.steps button{grid-template-columns:1.7em minmax(0,1fr)}.steps time{grid-column:2}.steps button>span{grid-column:2}
+  .lane{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<section class="stage" data-view="one" data-name="Follow one job">
+  <div class="one">
+    <div class="choose"><h2>Which job?</h2><div id="kinds" class="choose" role="group" aria-label="Which job?"></div><h2>What happens to it?</h2><div id="cases" class="choose" role="group" aria-label="What happens to it?"></div><p class="holds" id="holds"></p></div>
+    <div class="way">
+      <div class="mapbox"><svg class="map" id="map" viewBox="0 0 900 226" role="img" aria-label="Where the job is at the chosen step"></svg></div>
+      <ol class="steps" id="steps"></ol>
+      <p class="name" id="name" aria-live="polite"></p>
+      <div class="play"><button type="button" class="plain" id="back">Back</button><button type="button" class="go" id="next">Next step</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="stage" data-view="live" data-name="All four at work" hidden>
+  <div class="tools"><button type="button" class="go" id="busy">Add a busy moment</button><button type="button" class="plain" id="clear">Clear</button>
+    <p class="soft">The clock runs 10 times faster than real life. Limits and waiting times are the real ones on AWS; how long a job takes is an example. <b>Click a busy worker to crash it.</b></p></div>
+  <div class="lanes" id="lanes"></div>
+  <p class="news" id="news"></p>
+</section>
+
+<section class="stage" data-view="insights" data-name="Insights" hidden></section>
+
+<section class="stage" data-view="code" data-name="In the code" hidden></section>
+
+<script src="../notes.js"></script><script src="../code/queues.js"></script><script src="../assets/icons.js"></script><script src="../assets/note.js"></script><script src="../assets/concepts.js"></script><script src="../assets/insights.js"></script><script src="../assets/stackblitz.js"></script><script src="../assets/code.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const icon = name => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
+
+/* ---- one job. Checked against runs.py, payments.py, approvals.py, mail.py, documents.py, lambdas.py and infra/app.py.
+   A step is [time, text, code, where the job in the queue is, where the work is, what is lit, a second copy] */
+const KINDS = {
+  chat: {name: "A chat message", queue: "runs", icon: "messages-square", tag: "Chat", worker: "Chat worker", most: 4, hide: "6 minutes", end: ["The team's inbox", "inbox"], done: "Reply saved",
+    holds: "shop, run ID",
+    start: "Chen asks “How do I clean my tea kettle?” The message and a note for the queue are <b>saved together</b>.", save: "save",
+    go: "The note moves into the queue. Chen's page is free again and doesn't wait for the AI.",
+    work: ["The worker marks the chat as its own and runs the AI.", "claim"], ok: "The reply is saved, and Chen sees it."},
+  pay: {name: "A refund to pay", queue: "payments", icon: "banknote", tag: "$94.01", worker: "Payment worker", most: 2, hide: "1 minute", end: ["Failed queue", "archive-x"], done: "Refund paid",
+    holds: "shop, refund ID",
+    start: "Chen says yes to returning the kettle. The return, the refund and a note for the queue are <b>saved together</b>.", save: "commit",
+    go: "The note moves into the queue. The chat goes on without waiting for the bank.",
+    work: ["The worker asks the bank to pay $94.01, with a fixed payment number.", "pay"], ok: "The refund is marked as paid. The chat message and a note for the email are saved with it.", okCode: "paid"},
+  yes: {name: "An approved request", queue: "events", icon: "badge-check", tag: "Approved", worker: "Events worker", most: 2, hide: "1 minute", end: ["Marked as failed", "x"], done: "Change made",
+    holds: "“approved”, shop, approval ID",
+    start: "Amy approves the return of the $938.92 tablet. Her yes and a note for the queue are <b>saved together</b>.", save: "approve",
+    go: "The note moves into the queue. Amy can go on with the next request.",
+    work: ["The worker checks the rules again with fresh data, then makes the return.", "carry-out"], ok: "The return is saved, with a new job for the payments queue. Chen gets the good news in the chat."},
+  mail: {name: "An email", queue: "events", icon: "mail", tag: "Email", worker: "Events worker", most: 2, hide: "1 minute", end: ["Failed queue", "archive-x"], done: "Email sent",
+    holds: "“email”, shop, chat ID, which text, order, amount",
+    start: "A refund was paid. That fact and a note “send this email” are <b>saved together</b>.", save: "paid",
+    go: "The note moves into the queue. The payment worker doesn't wait for the email.",
+    work: ["The worker fills the fixed text and gives it to the email company.", "email"], ok: "The email is sent."},
+  doc: {name: "An uploaded document", queue: "documents", icon: "file-search", tag: "PDF", worker: "Document worker", most: 2, hide: "6 minutes", end: ["Marked as failed", "x"], done: "Ready",
+    holds: "shop, document ID",
+    start: "An admin uploads a PDF. The status “reading” and a note for the queue are <b>saved together</b>.", save: "uploaded",
+    go: "The note moves into the queue. The admin can close the page.",
+    work: ["The worker sends the file to the reading service. While that is busy, the job goes back for 5 seconds at a time.", "document"], ok: "The text is split and prepared for search. The admin can now make it live."}};
+const CASES = {ok: ["All goes well", "check"], once: ["It fails once", "refresh-cw"], always: ["It keeps failing", "archive-x"], crash: ["The worker crashes", "zap-off"], twice: ["The job arrives twice", "copy"]};
+
+const begin = k => [
+  ["At once", k.start, k.save, ["db", "", k.tag], null, ["db"]],
+  ["Moments later", k.go, "stream", ["queue", "", k.tag], null, ["queue", "db-queue"]]];
+const taken = k => ["When one is free", `A worker takes the job. It is <b>hidden, not deleted</b>, for up to ${k.hide}, so no other worker takes it.`, "aws", ["queue", "hidden", "Hidden"], ["worker", "work", k.tag], ["queue", "worker", "queue-worker"]];
+const working = (k, text = k.work[0], code = k.work[1], time = "Then") => [time, text, code, ["queue", "hidden", "Hidden"], ["worker", "work", k.tag], ["worker"]];
+const finish = (k, text) => ["At the end", `${text || k.ok} Only now is the job <b>deleted</b> from the queue.`, k.okCode || "step", null, ["done", "good", k.tag], ["done", "worker-done"]];
+const broke = (k, text, code) => ["Then", text, code || "step", ["queue", "hidden", "Hidden"], ["worker", "bad", "Error"], ["worker"]];
+const back = (k, text, code, time, look = "hidden", tag = "Waits") => [time, text, code, ["queue", look, tag], null, ["queue", "worker-queue"]];
+const ended = (k, text, code, time) => [time, text, code, ["end", "bad", k.tag], null, ["end", "queue-end"]];
+
+const ERROR = {pay: "The bank doesn't answer.", yes: "The database doesn't answer for a moment.", mail: "The email company doesn't answer.", doc: "The reading service has an error."};
+const STORY = {
+  ok: k => [...begin(k), taken(k), working(k), finish(k)],
+  once(k, id) {
+    if (id === "chat") return [...begin(k), taken(k), broke(k, "Something in our own code fails.", "again"),
+      back(k, "The worker hands the chat back with a <b>new job</b>, so nobody has to wait.", "again", "At once", "", "Chat"),
+      working(k, "A worker takes it and continues from the last saved step.", "claim", "Second try"), finish(k)];
+    const same = {pay: "The payment number is the same as before.", yes: "One approval can be carried out only once.", mail: "The email's number is the same as before.", doc: "The file isn't sent again if the reading service has it."}[id];
+    return [...begin(k), taken(k), broke(k, `${ERROR[id]} The worker stops <b>without deleting</b> the job.`),
+      back(k, "The job stays hidden for a short time, so the other side can recover. Then it is visible again.", "wait", "For 10 seconds"),
+      working(k, `A worker takes the job again. ${same}`, k.work[1], "Second try"), finish(k)];
+  },
+  always(k, id) {
+    if (id === "chat") return [...begin(k), taken(k), broke(k, "Something in our own code fails, and the chat goes back with a new job.", "again"),
+      ["Tries 2 and 3", "It fails in the same way each time.", "again", ["queue", "hidden", "Hidden"], ["worker", "bad", "Error"], ["worker", "queue", "worker-queue"]],
+      ended(k, "The chat stops. Chen reads that a person will take over, and it appears in the team's inbox.", "park", "After 3 tries")];
+    if (id === "yes") return [...begin(k), taken(k), broke(k, "The order has changed since Chen asked, so the rules say no. Trying again wouldn't help.", "carry-out"),
+      ended(k, "The request is marked as failed. Chen gets a message and an email: a person will contact them.", "carry-out", "At once")];
+    if (id === "doc") return [...begin(k), taken(k), broke(k, `${ERROR[id]} The job isn't deleted.`, "document"),
+      back(k, "The wait gets longer after each try: 10, 20, then 40 seconds.", "wait", "Tries 2 to 4"),
+      ended(k, "The document is marked as failed, and the admin reads why. The old articles stay live.", "document", "After 4 tries")];
+    return [...begin(k), taken(k), broke(k, `${ERROR[id]} The job isn't deleted.`),
+      back(k, "The wait gets longer after each try: 10, 20, 40, then 80 seconds.", "wait", "Tries 2 to 5"),
+      ended(k, `The job moves to the failed queue and stays there for 14 days. An alarm email goes out.${id === "pay" ? " The refund is still saved as unpaid." : ""}`, "aws", "After 5 tries")];
+  },
+  crash(k, id) {
+    const dead = ["Then", "The worker dies in the middle of the work, without a word.", "step", ["queue", "hidden", "Hidden"], ["worker", "bad", "Crashed"], ["worker"]];
+    if (id === "chat") return [...begin(k), taken(k), dead,
+      ["1 to 2 minutes later", "A healthy worker says “still mine” every 15 seconds. This one went silent, so its claim ends after 45 seconds. The <b>timer</b> looks every minute and adds a new job.", "recover", ["queue", "", "Chat"], null, ["timer", "queue", "timer-queue"]],
+      working(k, "Another worker takes it with a <b>higher number</b>, and continues from the last saved step.", "claim", "Second try"),
+      ["At the end", "The reply is saved, and Chen sees it. The first job shows up again after 6 minutes. A worker sees that this chat is done, and deletes it.", "claim", null, ["done", "good", "Chat"], ["done", "worker-done"]]];
+    const safe = {pay: "Was it paid before the crash? The bank knows the payment number and doesn't pay twice.", yes: "Was the change made before the crash? Then it isn't made again.", mail: "Was it sent before the crash? The email company knows its number and doesn't send it twice.", doc: "Was the file sent before the crash? Its number at the reading service is saved, so the worker only asks for the result."}[id];
+    return [...begin(k), taken(k), dead,
+      back(k, "Nobody deleted the job. So it becomes <b>visible again by itself</b>.", "aws", `After ${k.hide}`, "", k.tag),
+      working(k, `Another worker does it. ${safe}`, k.work[1], "Second try"), finish(k)];
+  },
+  twice(k, id) {
+    const stop = {chat: ["The second worker sees that this chat is taken or done, and stops.", "claim"], pay: ["The second worker sees “paid”, and stops. Even at the very same moment, the bank pays one number only once.", "pay"],
+      yes: ["The second worker sees that this approval is carried out, and stops.", "carry-out"], mail: ["The second worker asks the email company to send it. That company remembers the number for a day, and sends nothing.", "email"], doc: ["The second worker sees that the document is no longer being read, and stops.", "document"]}[id];
+    return [begin(k)[0],
+      ["Moments later", "SQS promises to deliver a job <b>at least once</b>. So now and then the same job comes twice.", "outbox", ["queue", "", k.tag], null, ["queue", "db-queue"], ["queue2", "", "Copy"]],
+      ["When one is free", "The first worker takes one and does the work.", k.work[1], ["queue", "hidden", "Hidden"], ["worker", "work", k.tag], ["queue", "worker", "queue-worker"], ["queue2", "", "Copy"]],
+      ["At the end", k.ok, k.okCode || "step", null, ["done", "good", k.tag], ["done", "worker-done"], ["queue2", "", "Copy"]],
+      ["Soon after", `${stop[0]} The copy is deleted, and nothing happened twice.`, stop[1], null, ["done", "good", k.tag], ["worker"], ["worker", "hidden", "Dropped"]]];
+  }};
+
+const NODES = {db: [4, 74, 150, 78, "database", "Database"], queue: [236, 58, 232, 110, "list-ordered", ""], worker: [544, 58, 184, 110, "cpu", ""], done: [778, 74, 118, 78, "check", ""],
+  timer: [36, 4, 150, 44, "timer", "Timer"], end: [262, 184, 180, 40, "", ""]};
+const EDGES = {"db-queue": "M154 113H236", "queue-worker": "M468 96H544", "worker-queue": "M544 138H468", "worker-done": "M728 113H778", "queue-end": "M352 168V184", "timer-queue": "M186 26H342Q352 26 352 36V58"};
+const SPOT = {db: [29, 114], queue: [250, 98], queue2: [358, 98], worker: [586, 98], done: [787, 114]};
+/* the idea behind a step, by its code and its place in the story */
+function idea(i) {
+  const [time, text, code] = story[i], last = i === story.length - 1;
+  if (i === 0) return "outbox";
+  if (i === 1) return what === "twice" ? "at-least-once" : "leveling";
+  if (what === "twice") return last ? "idempotency" : "";
+  if (code === "aws") return last ? "dlq" : "visibility";
+  if (code === "recover") return "lease";
+  if (code === "wait") return "backoff";
+  if (time === "Second try") return kind === "chat" ? (what === "crash" ? "fencing" : "checkpoint") : "idempotency";
+  return "";
+}
+let kind = "chat", what = "ok", at = 0, story = [];
+const jobs = ["q", "w", "c"].map(id => `<g class="job" data-j="${id}" style="opacity:0"><rect width="100" height="32" rx="8"/><text x="50" y="21" text-anchor="middle"></text></g>`).join("");
+$("map").innerHTML = Object.entries(EDGES).map(([id, d]) => `<path class="edge" data-e="${id}" d="${d}"/>`).join("")
+  + Object.entries(NODES).map(([id, [x, y, w, h, ic, name]]) => `<g class="node" data-n="${id}" transform="translate(${x},${y})"><rect width="${w}" height="${h}" rx="12"/><g class="i" transform="translate(10,${id === "timer" || id === "end" ? 10 : 9}) scale(.92)">${ICONS[ic] || ""}</g><text x="38" y="${id === "timer" || id === "end" ? 27 : 26}">${name}</text>${id === "queue" || id === "worker" ? `<text class="sub" x="14" y="96"></text>` : ""}</g>`).join("") + jobs;
+const node = id => $("map").querySelector(`[data-n="${id}"]`);
+Object.entries(KINDS).forEach(([id, k]) => $("kinds").insertAdjacentHTML("beforeend", `<button type="button" data-k="${id}">${icon(k.icon)}<span>${k.name}<small>queue: ${k.queue}</small></span></button>`));
+Object.entries(CASES).forEach(([id, [name, ic]]) => $("cases").insertAdjacentHTML("beforeend", `<button type="button" data-c="${id}">${icon(ic)}<span>${name}</span></button>`));
+
+function tell() {
+  const k = KINDS[kind];
+  story = STORY[what](k, kind); at = 0;
+  document.querySelectorAll("[data-k]").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === kind));
+  document.querySelectorAll("[data-c]").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === what));
+  const name = (id, text) => { node(id).querySelector("text").textContent = text; };
+  name("queue", `Queue: ${k.queue}`); name("worker", k.worker); name("done", ""); name("end", k.end[0]);
+  node("end").querySelector(".i").innerHTML = ICONS[k.end[1]];
+  node("queue").querySelector(".sub").textContent = `Hidden for up to ${k.hide}`; node("worker").querySelector(".sub").textContent = `At most ${k.most} at once`;
+  name("done", "Done");
+  $("holds").innerHTML = `The job is tiny. It holds only: ${k.holds}.`;
+  $("steps").innerHTML = story.map((s, i) => `<li><button type="button" data-s="${i}"><i>${i + 1}</i><time>${s[0]}</time><span>${s[1]}</span></button><a href="#code/${s[2]}">Code</a></li>`).join("");
+  draw();
+}
+function place(id, spot) {
+  const g = $("map").querySelector(`[data-j="${id}"]`);
+  const fresh = g.style.opacity === "0";
+  g.style.opacity = spot ? 1 : 0;
+  if (!spot) return;
+  const [x, y] = SPOT[spot[0]];
+  g.setAttribute("class", `job ${spot[1]}`);
+  if (fresh) g.style.transition = "none";                // it appears in its place and doesn't fly in
+  g.style.transform = `translate(${x}px,${y}px)`;
+  if (fresh) { g.getBoundingClientRect(); g.style.transition = ""; }
+  g.querySelector("text").textContent = spot[2];
+}
+function draw() {
+  const [, , , q, w, lit, copy] = story[at], used = new Set(story.flatMap(s => s[5]));
+  // At the end node the name is what matters, so the job is shown by the node itself.
+  const ends = q && q[0] === "end";
+  place("q", ends ? null : q); place("w", w); place("c", copy);
+  $("map").querySelectorAll("[data-n]").forEach(n => { n.classList.toggle("on", lit.includes(n.dataset.n)); n.classList.toggle("quiet", !used.has(n.dataset.n)); });
+  $("map").querySelectorAll("[data-e]").forEach(e => e.classList.toggle("on", lit.includes(e.dataset.e)));
+  [...$("steps").children].forEach((li, i) => { li.classList.toggle("on", i === at); li.firstChild.setAttribute("aria-current", i === at ? "step" : "false"); });
+  $("name").innerHTML = named(idea(at));
+  $("back").disabled = at === 0; $("next").textContent = at === story.length - 1 ? "Start again" : "Next step";
+}
+$("kinds").onclick = e => { const b = e.target.closest("button"); if (b) { kind = b.dataset.k; tell(); } };
+$("cases").onclick = e => { const b = e.target.closest("button"); if (b) { what = b.dataset.c; tell(); } };
+$("steps").onclick = e => { const b = e.target.closest("button"); if (b) { at = +b.dataset.s; draw(); } };
+$("back").onclick = () => { at--; draw(); };
+$("next").onclick = () => { at = (at + 1) % story.length; draw(); };
+tell();
+
+/* ---- all four at work. Seconds here are seconds on AWS; the page plays them 10 times faster. */
+const FAST = 10, LANES = [
+  {id: "runs", name: "Chats", icon: "messages-square", most: 4, hide: 360, lasts: [14, 26], tries: 3, waits: () => 0, lost: "to a person", busy: 10},
+  {id: "payments", name: "Payments", icon: "banknote", most: 2, hide: 60, lasts: [6, 12], tries: 5, waits: n => 5 * 2 ** n, lost: "failed queue", busy: 4},
+  {id: "events", name: "Events", icon: "badge-check", most: 2, hide: 60, lasts: [6, 12], tries: 5, waits: n => 5 * 2 ** n, lost: "failed queue", busy: 4},
+  {id: "documents", name: "Documents", icon: "file-search", most: 2, hide: 360, lasts: [8, 14], tries: 4, waits: n => 5 * 2 ** n, lost: "marked failed", busy: 3}];
+let clock = 0, count = 0, said = "";
+LANES.forEach((l, i) => {
+  Object.assign(l, {waiting: [], slots: Array(l.most).fill(null), good: 0, gone: 0});
+  $("lanes").insertAdjacentHTML("beforeend", `<div class="lane"><div><h3>${icon(l.icon)}${l.name}</h3><div class="add"><button type="button" data-add="${i}">Add 1</button><button type="button" class="f" data-bad="${i}">Add 1 that fails</button></div></div>
+    <div class="zone"><span data-q="${i}"></span><div class="box" data-box="${i}"></div></div>
+    <div class="zone"><span>Workers, at most ${l.most} at once</span><div class="slots">${l.slots.map((_, s) => `<button type="button" class="slot" data-slot="${i},${s}"></button>`).join("")}</div></div>
+    <div class="ends"><span class="g"><b data-good="${i}">0</b> done</span><span class="b"><b data-gone="${i}">0</b> ${l.lost}</span></div></div>`);
+});
+const add = (l, bad) => l.waiting.push({n: ++count, bad, tries: 0, visits: l.id === "documents" && !bad ? 2 : 0, from: 0});
+const say = text => { said = text; };
+function tick(dt) {
+  clock += dt;
+  for (const l of LANES) {
+    l.slots.forEach((j, s) => {
+      if (!j || clock < j.until) return;
+      l.slots[s] = null;
+      if (j.bad) {
+        if (j.tries >= l.tries) { l.gone++; say({runs: `Chat ${j.n} failed 3 times. The customer is told that a person will take over.`, documents: `Document ${j.n} failed 4 times. The admin sees the reason.`}[l.id] || `Job ${j.n} failed 5 times. It is now in the failed queue, and an alarm email goes out.`); return; }
+        const wait = l.waits(j.tries); j.from = clock + wait; j.why = "";
+        say(wait ? `Job ${j.n} failed (try ${j.tries}). It comes back in ${wait} seconds. The other jobs don't wait for it.` : `Chat ${j.n} failed (try ${j.tries}). It goes back into the queue at once.`);
+        l.waiting.push(j);
+      } else if (j.visits > 0) { j.visits--; j.tries--; j.from = clock + 5; l.waiting.push(j); say(`The reading service is still busy with document ${j.n}. The worker leaves, and somebody looks again in 5 seconds.`); }
+      else l.good++;
+    });
+    l.slots.forEach((j, s) => {
+      if (j) return;
+      const i = l.waiting.findIndex(w => w.from <= clock);
+      if (i < 0) return;
+      const job = l.waiting.splice(i, 1)[0], [a, b] = l.lasts;
+      job.tries++; job.since = clock; job.until = clock + a + (job.n * 7 % 10) / 10 * (b - a); l.slots[s] = job;
+    });
+  }
+}
+function crash(l, s) {
+  const j = l.slots[s];
+  if (!j) return;
+  l.slots[s] = null;
+  // A chat: its claim ends after 45 seconds, then the timer finds it at the next full minute. All others: the hiding time.
+  j.from = l.id === "runs" ? Math.ceil((clock + 45) / 60) * 60 : j.since + l.hide;
+  if (l.id === "runs" && j.tries >= l.tries) j.tries = l.tries - 1;
+  l.waiting.push(j);
+  const sec = Math.max(1, Math.round(j.from - clock));
+  say(l.id === "runs" ? `The worker of chat ${j.n} crashed. The timer finds it in about ${sec} seconds, and another worker continues.` : `The worker of job ${j.n} crashed. Nobody deleted the job, so it is visible again in ${sec} seconds.`);
+}
+function show() {
+  LANES.forEach((l, i) => {
+    const ready = l.waiting.filter(j => j.from <= clock), later = l.waiting.filter(j => j.from > clock).sort((a, b) => a.from - b.from);
+    document.querySelector(`[data-q="${i}"]`).textContent = `Queue: ${ready.length} waiting${later.length ? `, ${later.length} hidden for now` : ""}`;
+    document.querySelector(`[data-box="${i}"]`).innerHTML = [...ready.slice(0, 22).map(j => `<span class="chip${j.bad ? " f" : ""}">${j.n}</span>`), ready.length > 22 ? `<span class="chip h">+${ready.length - 22}</span>` : "",
+      ...later.slice(0, 8).map(j => `<span class="chip h${j.bad ? " f" : ""}">${j.n} · ${Math.ceil(j.from - clock)} s</span>`)].join("");
+    l.slots.forEach((j, s) => {
+      const b = document.querySelector(`[data-slot="${i},${s}"]`);
+      b.className = `slot${j ? " busy" : ""}${j && j.bad ? " f" : ""}`; b.disabled = !j;
+      const text = j ? `Job ${j.n}${j.tries > 1 ? `, try ${j.tries}` : ""}` : "free";
+      if (b.dataset.text !== text) { b.innerHTML = `${text}<i></i>`; b.dataset.text = text; b.setAttribute("aria-label", j ? `${text}. Crash this worker` : "Free worker"); }
+      b.lastChild.style.width = j ? `${Math.min(100, (clock - j.since) / (j.until - j.since) * 100)}%` : 0;
+    });
+    document.querySelector(`[data-good="${i}"]`).textContent = l.good; document.querySelector(`[data-gone="${i}"]`).textContent = l.gone;
+  });
+  const busy = LANES[0].slots.filter(Boolean).length, wait = LANES[0].waiting.length;
+  const text = said || (wait ? `${busy} chats are being worked on and ${wait} wait their turn. Nothing is lost, and the other three queues don't notice.` : "Each queue has its own workers, so a rush in one doesn't slow down the others.");
+  if ($("news").textContent !== text) $("news").textContent = text;
+}
+function burst() { said = ""; LANES.forEach(l => { for (let n = 0; n < l.busy; n++) add(l, false); }); }
+$("busy").onclick = () => { burst(); tick(0); show(); };
+$("clear").onclick = () => { said = ""; count = 0; LANES.forEach(l => { l.waiting = []; l.slots.fill(null); l.good = l.gone = 0; }); show(); };
+$("lanes").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.slot) { const [l, s] = b.dataset.slot.split(","); crash(LANES[l], +s); }
+  else { said = ""; add(LANES[b.dataset.add ?? b.dataset.bad], b.dataset.bad !== undefined); tick(0); }
+  show();
+};
+burst(); tick(0); show();
+let last = 0;
+setInterval(() => {
+  const now = performance.now(), dt = Math.min(now - last, 300); last = now;
+  if (document.querySelector('[data-view="live"]').hidden || document.hidden) return;
+  tick(dt / 1000 * FAST); show();
+}, 100);
+</script>
+</body>
+</html>

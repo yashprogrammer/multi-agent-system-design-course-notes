@@ -67,5 +67,21 @@ code{font:500 .88em ui-monospace,Menlo,monospace}
 .code-credit{margin:.45em 0 0;font-size:.85em;color:var(--soft)}
 @media(max-width:900px){.code-body{grid-template-columns:minmax(0,1fr)}.code-top a{margin-left:0}.code-how{display:none}}
 
+/* the insights view, made by insights.js */
+.insights{flex-direction:row;gap:2.2em}
+.insights nav{flex:none;width:17em;display:grid;gap:.15em;align-content:start}
+.insights nav button{border:0;border-radius:10px;background:none;padding:.42em .8em;text-align:left;font-weight:600;line-height:1.25}
+.insights nav button:hover{background:var(--sunk)}.insights nav [aria-pressed=true]{background:var(--ink);color:#fff}
+.insights article{flex:1;min-width:0;display:flex;flex-direction:column}
+.insights h2{font-size:1.25em;color:var(--soft)}
+.insights .motto{margin:.35em 0 .9em;font-size:clamp(30px,3.7vw,62px);font-weight:750;line-height:1.24;letter-spacing:-.025em;text-wrap:balance;min-height:2.48em}
+.insights mark{color:inherit;background:linear-gradient(transparent 58%,#ffe27a 58%,#ffe27a 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.facts{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:.9em;align-items:stretch}
+.facts section{padding:.9em 1.1em;border-radius:12px;background:var(--sunk)}.facts h3{font-size:1em;margin-bottom:.35em}.facts p+p{margin-top:.5em}.facts a{font-weight:600}
+.facts .bad{background:var(--bad-tint)}.facts .bad h3{color:var(--bad)}.facts .picture{background:var(--person-tint)}.facts .picture h3{color:var(--person-ink)}
+.turn{display:flex;align-items:center;gap:.6em;margin-top:auto;padding-top:1em}
+.named a{font-weight:700}.named q{quotes:none;background:var(--mark);padding:.05em .35em;border-radius:5px}
+@media(max-width:900px){.insights{flex-direction:column;gap:1.2em}.insights nav{width:auto;display:flex;flex-wrap:wrap}.insights nav button{background:var(--sunk)}.facts{grid-template-columns:minmax(0,1fr)}.insights .motto{min-height:0}}
+
 @media(max-width:760px){.topbar{padding:.8em 1em}.topbar .pick{margin-left:0;order:3}.stage{margin:0;border-radius:16px 16px 0 0;padding:1.2em 1em}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

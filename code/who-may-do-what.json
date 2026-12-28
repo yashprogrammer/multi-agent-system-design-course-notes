@@ -1,44 +1,267 @@
 [
- {"id": "roles", "title": "The five roles", "file": "identity.py", "from": "ROLES = (", "to": "return who",
-  "skip": [["class NotAllowed", "return self._sign(\"login\""]],
+ {
+  "id": "roles",
+  "title": "The five roles",
+  "file": "identity.py",
+  "from": "ROLES = (",
+  "to": "return who",
+  "skip": [
+   [
+    "class NotAllowed",
+    "return self._sign(\"login\""
+   ]
+  ],
   "explain": [
-   ["ROLES = (", "The whole list. There is no sixth role, and no role that includes all the others."],
-   ["return self._known(", "The role comes out of the <b>signed login token</b>. Nothing a person types in the chat can change it."],
-   [["if who.role not in ROLES", "raise NotAllowed"], "A token with any other role is refused before the request does anything."]]},
- {"id": "own-orders", "title": "Only your own orders", "file": "toolgate.py", "from": "def _order(", "to": "return order",
+   [
+    "ROLES = (",
+    "The whole list. There is no sixth role, and no role that includes all the others."
+   ],
+   [
+    "return self._known(",
+    "The role comes out of the <b>signed login token</b>. Nothing a person types in the chat can change it."
+   ],
+   [
+    [
+     "if who.role not in ROLES",
+     "raise NotAllowed"
+    ],
+    "A token with any other role is refused before the request does anything."
+   ]
+  ]
+ },
+ {
+  "id": "own-orders",
+  "title": "Only your own orders",
+  "file": "toolgate.py",
+  "from": "def _order(",
+  "to": "return order",
   "explain": [
-   ["order = self._get(", "Looks only in the customer's own shop. The shop comes from the signed identity, not from the agent."],
-   ["ruling = self._allowed(who, tool, owner=", "Asks the rules: is the owner of this order the person who is signed in?"],
-   [["self._refuse(who, tool, {\"order_id\"", "was not found on this account"], "Someone else's order gives <b>the same message</b> as an order that doesn't exist. So nobody can find out which order numbers are real."]]},
- {"id": "decide", "title": "Who decides on a refund", "file": "approvals.py", "from": "@staticmethod", "to": "Give a reason, because",
+   [
+    "order = self._get(",
+    "Looks only in the customer's own shop. The shop comes from the signed identity, not from the agent."
+   ],
+   [
+    "ruling = self._allowed(who, tool, owner=",
+    "Asks the rules: is the owner of this order the person who is signed in?"
+   ],
+   [
+    [
+     "self._refuse(who, tool, {\"order_id\"",
+     "was not found on this account"
+    ],
+    "Someone else's order gives <b>the same message</b> as an order that doesn't exist. So nobody can find out which order numbers are real."
+   ]
+  ]
+ },
+ {
+  "id": "decide",
+  "title": "Who decides on a refund",
+  "file": "approvals.py",
+  "from": "@staticmethod",
+  "to": "Give a reason, because",
   "explain": [
-   [["if who.role not in (\"approver\"", "raise NotAllowed"], "Only these two roles get in. A shop admin stops here."],
-   [["if a[\"requested_by\"] == who.user_id", "raise NotAllowed"], "<b>Separation of duties</b> in one line: whoever asked can't decide."],
-   [["if a[\"level\"] == 2", "raise NotAllowed"], "Level 2 means it moved up after 24 hours. From then on Amy is refused and Sam can decide."],
-   [["if not approve and not reason", "raise NotPossible"], "A no needs a reason, because the customer will read it."]]},
- {"id": "limits", "title": "The $200 limit and the 30 days", "file": "policies/urban-nest.cedar", "from": "@id(\"refund-limit\")", "to": "context.days_since_delivery > 30",
+   [
+    [
+     "if who.role not in (\"approver\"",
+     "raise NotAllowed"
+    ],
+    "Only these two roles get in. A shop admin stops here."
+   ],
+   [
+    [
+     "if a[\"requested_by\"] == who.user_id",
+     "raise NotAllowed"
+    ],
+    "<b>Separation of duties</b> in one line: whoever asked can't decide."
+   ],
+   [
+    [
+     "if a[\"level\"] == 2",
+     "raise NotAllowed"
+    ],
+    "Level 2 means it moved up after 24 hours. From then on Amy is refused and Sam can decide."
+   ],
+   [
+    [
+     "if not approve and not reason",
+     "raise NotPossible"
+    ],
+    "A no needs a reason, because the customer will read it."
+   ]
+  ]
+ },
+ {
+  "id": "limits",
+  "title": "The $200 limit and the 30 days",
+  "file": "policies/urban-nest.cedar",
+  "from": "@id(\"refund-limit\")",
+  "to": "context.days_since_delivery > 30",
   "explain": [
-   ["context.refund_cents + context.refunded_today_cents > 20000", "20,000 cents is $200. Refunds of the last 24 hours are added, so splitting a large refund into small ones doesn't help."],
-   ["unless { context.approved_by_person }", "The way past the limit: a person said yes."],
-   ["context.days_since_delivery > 30", "The 30 days have <b>no \"unless\"</b>. That is why nobody can approve a late return, not even Sam."]]},
- {"id": "late", "title": "Moving up after 24 hours", "file": "approvals.py", "from": "def move_up_late_ones", "to": "return len(late)",
+   [
+    "context.refund_cents + context.refunded_today_cents > 20000",
+    "20,000 cents is $200. Refunds of the last 24 hours are added, so splitting a large refund into small ones doesn't help."
+   ],
+   [
+    "unless { context.approved_by_person }",
+    "The way past the limit: a person said yes."
+   ],
+   [
+    "context.days_since_delivery > 30",
+    "The 30 days have <b>no \"unless\"</b>. That is why nobody can approve a late return, not even Sam."
+   ]
+  ]
+ },
+ {
+  "id": "late",
+  "title": "Moving up after 24 hours",
+  "file": "approvals.py",
+  "from": "def move_up_late_ones",
+  "to": "return len(late)",
   "explain": [
-   ["late = self.table.due(", "On AWS this runs every minute. It finds every request whose deadline has passed."],
-   ["\"level\": 2", "Level 2 sends it to a senior approver, with a new deadline."],
-   [["*self.audit.ops(", "moved to a senior approver"], "The move is written to the audit log in the same step."]]},
- {"id": "admin", "title": "What a shop admin can't change", "file": "people.py", "from": "def _admin(", "to": "return p",
+   [
+    "late = self.table.due(",
+    "On AWS this runs every minute. It finds every request whose deadline has passed."
+   ],
+   [
+    "\"level\": 2",
+    "Level 2 sends it to a senior approver, with a new deadline."
+   ],
+   [
+    [
+     "*self.audit.ops(",
+     "moved to a senior approver"
+    ],
+    "The move is written to the audit log in the same step."
+   ]
+  ]
+ },
+ {
+  "id": "admin",
+  "title": "What a shop admin can't change",
+  "file": "people.py",
+  "from": "def _admin(",
+  "to": "return p",
   "explain": [
-   [["if who.role != \"admin\"", "raise NotAllowed"], "Only a shop admin manages logins. The admin for all shops is a different role, so Pia stops here too."],
-   ["p = next((p for p in self.list(who)", "Searches the list of the admin's <b>own shop</b>. People of another shop are not in it."],
-   [["if user_id == who.user_id", "raise NotPossible"], "Ada can't give herself another role, or lock herself out."]]},
- {"id": "documents", "title": "Who manages documents", "file": "documents.py", "from": "def shop_for(", "to": "return who.tenant",
+   [
+    [
+     "if who.role != \"admin\"",
+     "raise NotAllowed"
+    ],
+    "Only a shop admin manages logins. The admin for all shops is a different role, so Pia stops here too."
+   ],
+   [
+    "p = next((p for p in self.list(who)",
+    "Searches the list of the admin's <b>own shop</b>. People of another shop are not in it."
+   ],
+   [
+    [
+     "if user_id == who.user_id",
+     "raise NotPossible"
+    ],
+    "Ada can't give herself another role, or lock herself out."
+   ]
+  ]
+ },
+ {
+  "id": "documents",
+  "title": "Who manages documents",
+  "file": "documents.py",
+  "from": "def shop_for(",
+  "to": "return who.tenant",
   "explain": [
-   [["if who.role == \"platform_admin\"", "return asked"], "Pia may choose any shop that exists."],
-   [["if who.role != \"admin\" or asked", "raise NotAllowed"], "Everyone else must be an admin, and may only ask for their own shop."],
-   ["return who.tenant", "Ada's shop comes from her login, never from the page."]]},
- {"id": "off-switch", "title": "The off switch", "file": "agents.py", "from": "@before_model", "to": "raise AgentOff(name)",
+   [
+    [
+     "if who.role == \"platform_admin\"",
+     "return asked"
+    ],
+    "Pia may choose any shop that exists."
+   ],
+   [
+    [
+     "if who.role != \"admin\" or asked",
+     "raise NotAllowed"
+    ],
+    "Everyone else must be an admin, and may only ask for their own shop."
+   ],
+   [
+    "return who.tenant",
+    "Ada's shop comes from her login, never from the page."
+   ]
+  ]
+ },
+ {
+  "id": "off-switch",
+  "title": "The off switch",
+  "file": "agents.py",
+  "from": "@before_model",
+  "to": "raise AgentOff(name)",
   "explain": [
-   ["@before_model", "Runs before <b>every</b> call to the AI model, so an agent stops even in the middle of its work. The tool gate checks the same switch before every tool."],
-   ["if is_off(self.table, who.tenant, name)", "The switch belongs to one shop, so Ada can't stop an agent in another shop."],
-   ["raise AgentOff(name)", "The agent stops, and a person takes over the chat."]]}
+   [
+    "@before_model",
+    "Runs before <b>every</b> call to the AI model, so an agent stops even in the middle of its work. The tool gate checks the same switch before every tool."
+   ],
+   [
+    "if is_off(self.table, who.tenant, name)",
+    "The switch belongs to one shop, so Ada can't stop an agent in another shop."
+   ],
+   [
+    "raise AgentOff(name)",
+    "The agent stops, and a person takes over the chat."
+   ]
+  ]
+ },
+ {
+  "id": "deny",
+  "title": "Nothing is allowed without a rule",
+  "file": "policies/shared.cedar",
+  "from": "What each agent may do",
+  "to": "Action::\"SendMoneyBack\"",
+  "explain": [
+   [
+    [
+     "Nothing is allowed unless",
+     "always wins"
+    ],
+    "The base of all rules: no rule means no."
+   ],
+   [
+    "permit(principal == Agent::\"refund_agent\", action in Action::\"SendMoneyBack\"",
+    "The only rule that lets an agent send money back. It names one agent."
+   ]
+  ]
+ },
+ {
+  "id": "one-shop",
+  "title": "Keys that open only one shop",
+  "file": "infra/app.py",
+  "from": "one_shop = iam.Role(",
+  "to": "\"ConditionCheckItem\")]))",
+  "explain": [
+   [
+    "mine = \"T#${aws:PrincipalTag/tenant}\"",
+    "The shop's name is stamped on the temporary keys. It becomes part of the rule."
+   ],
+   [
+    "\"dynamodb:LeadingKeys\": [mine",
+    "Only rows whose key begins with this shop's name. AWS refuses all others, even if our code has a mistake."
+   ]
+  ]
+ },
+ {
+  "id": "audit",
+  "title": "Each log entry holds the fingerprint of the last",
+  "file": "journal.py",
+  "from": "def ops(self, tenant",
+  "to": "\"hash\": entry[\"hash\"]})]",
+  "explain": [
+   [
+    "\"prev\": head[\"hash\"]}",
+    "The new entry takes the fingerprint of the entry before."
+   ],
+   [
+    "entry[\"hash\"] = self._hash(entry)",
+    "Then it gets its own, which covers that one too. So a change in the past breaks everything after it."
+   ]
+  ]
+ }
 ]

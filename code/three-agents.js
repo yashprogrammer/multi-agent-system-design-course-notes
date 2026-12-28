@@ -1581,5 +1581,292 @@ window.CODE = [
     "to": 116
    }
   ]
+ },
+ {
+  "id": "screen",
+  "title": "Text from outside is checked first",
+  "file": "toolgate.py",
+  "from": 204,
+  "to": 211,
+  "marks": [
+   {
+    "lines": [
+     207,
+     207
+    ],
+    "say": "A small AI model answers one question: does this text try to give orders?"
+   },
+   {
+    "lines": [
+     208,
+     208
+    ],
+    "say": "Even harmless text is marked as coming from outside."
+   },
+   {
+    "lines": [
+     210,
+     210
+    ],
+    "say": "Hidden orders found? This run is marked, and from now on it can't change anything."
+   }
+  ],
+  "code": [
+   [
+    204,
+    "def _screen(self, who: Handoff, text: str, source: str) -> str:"
+   ],
+   [
+    205,
+    "    \"\"\"Text written by outsiders is data. If it tries to give orders, the"
+   ],
+   [
+    206,
+    "    agent never sees it, and this run may no longer change anything.\"\"\""
+   ],
+   [
+    207,
+    "    if not self.checks.untrusted(text):"
+   ],
+   [
+    208,
+    "        return f\"<untrusted source='{source}'>\\n{text}\\n</untrusted>\""
+   ],
+   [
+    209,
+    "    pk = keys.run(who.tenant, who.run_id)"
+   ],
+   [
+    210,
+    "    self.table.write(Put({\"pk\": pk, \"sk\": \"TAINTED\", \"source\": source, \"text\": text}, force=True))"
+   ],
+   [
+    211,
+    "    self.audit.add(who.tenant, who.conversation_id, who.agent, \"hidden instructions found\", source=source)"
+   ]
+  ],
+  "defs": [
+   {
+    "name": "Handoff",
+    "file": "identity.py",
+    "from": 31,
+    "to": 38
+   },
+   {
+    "name": "untrusted",
+    "file": "checks.py",
+    "from": 183,
+    "to": 184
+   },
+   {
+    "name": "run",
+    "file": "keys.py",
+    "from": 22,
+    "to": 23
+   },
+   {
+    "name": "write",
+    "file": "ports.py",
+    "from": 49,
+    "to": 49
+   },
+   {
+    "name": "Put",
+    "file": "ports.py",
+    "from": 25,
+    "to": 27
+   },
+   {
+    "name": "add",
+    "file": "journal.py",
+    "from": 70,
+    "to": 76
+   }
+  ]
+ },
+ {
+  "id": "masking",
+  "title": "The AI sees labels instead of private data",
+  "file": "privacy.py",
+  "from": 75,
+  "to": 81,
+  "marks": [
+   {
+    "lines": [
+     79,
+     79
+    ],
+    "say": "A payment method becomes a label such as <b>[credit card 1]</b>. Only its brand and balance go along."
+   },
+   {
+    "lines": [
+     81,
+     81
+    ],
+    "say": "The address becomes <b>[saved address]</b>. The AI sees only the city."
+   }
+  ],
+  "code": [
+   [
+    75,
+    "def profile(self) -> str:"
+   ],
+   [
+    76,
+    "    methods = []"
+   ],
+   [
+    77,
+    "    for label, method in self.methods.items():"
+   ],
+   [
+    78,
+    "        m = self.user[\"payment_methods\"][method]"
+   ],
+   [
+    79,
+    "        methods.append({\"label\": label, **_pick(m, (\"brand\", \"balance\"))})"
+   ],
+   [
+    80,
+    "    return json.dumps({\"payment_methods\": methods, \"orders\": self.user[\"orders\"],"
+   ],
+   [
+    81,
+    "                       \"address\": {\"label\": SAVED, \"city\": self.user[\"address\"][\"city\"]}})"
+   ]
+  ],
+  "defs": [
+   {
+    "name": "_pick",
+    "file": "privacy.py",
+    "from": 41,
+    "to": 42
+   },
+   {
+    "name": "SAVED",
+    "file": "privacy.py",
+    "from": 26,
+    "to": 26
+   }
+  ]
+ },
+ {
+  "id": "rerank",
+  "title": "Search quickly, then sort carefully",
+  "file": "search.py",
+  "from": 235,
+  "to": 246,
+  "marks": [
+   {
+    "lines": [
+     237,
+     237
+    ],
+    "say": "The quick search: the 50 closest parts, by meaning."
+   },
+   {
+    "lines": [
+     241,
+     241
+    ],
+    "say": "The careful model reads the question <b>together</b> with each part and gives a score."
+   },
+   {
+    "lines": [
+     242,
+     242
+    ],
+    "say": "Only the best 5 are kept."
+   }
+  ],
+  "code": [
+   [
+    235,
+    "def find(self, tenant: str, query: str, *, audience: str = \"customer\", first: int = 50,"
+   ],
+   [
+    236,
+    "         best: int = 5, rerank: bool = True) -> list[Hit]:"
+   ],
+   [
+    237,
+    "    picked = self.index.nearest(tenant, self.live(tenant), self.models.embed([query])[0], audience, first)"
+   ],
+   [
+    238,
+    "    if not picked:"
+   ],
+   [
+    239,
+    "        return []"
+   ],
+   [
+    240,
+    "    if rerank:"
+   ],
+   [
+    241,
+    "        scores = self.models.rerank(query, [f\"{c['title']}\\n{c['text']}\" for c in picked])"
+   ],
+   [
+    242,
+    "        ranked = sorted(zip(picked, scores, strict=True), key=lambda x: -x[1])[:best]"
+   ],
+   [
+    243,
+    "    else:"
+   ],
+   [
+    244,
+    "        ranked = [(c, c[\"closeness\"]) for c in picked][:best]"
+   ],
+   [
+    245,
+    "    return [Hit(c[\"doc\"], c[\"title\"], c[\"text\"], float(s), not rerank or s >= self.models.strong_at)"
+   ],
+   [
+    246,
+    "            for c, s in ranked if c[\"audience\"] == audience]          # checked again before use"
+   ]
+  ],
+  "defs": [
+   {
+    "name": "Hit",
+    "file": "search.py",
+    "from": 32,
+    "to": 40
+   },
+   {
+    "name": "nearest",
+    "file": "search.py",
+    "from": 120,
+    "to": 120
+   },
+   {
+    "name": "live",
+    "file": "search.py",
+    "from": 196,
+    "to": 198
+   },
+   {
+    "name": "models",
+    "file": "search.py",
+    "from": 167,
+    "to": 171
+   },
+   {
+    "name": "embed",
+    "file": "search.py",
+    "from": 47,
+    "to": 47
+   },
+   {
+    "name": "rerank",
+    "file": "search.py",
+    "from": 48,
+    "to": 48
+   }
+  ]
  }
 ];
