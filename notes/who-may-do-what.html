@@ -12,6 +12,7 @@ col.what{width:31%}
 th,td{padding:.35em .5em;text-align:center;border-top:1px solid var(--line)}
 thead th{border:0;padding:0 .2em .5em;vertical-align:bottom}
 tbody th{text-align:left;font-weight:500;padding-left:0}
+tbody th a{color:inherit;text-decoration-color:var(--line-strong);text-underline-offset:.2em}
 thead button{width:100%;border:0;border-radius:12px;background:none;padding:.6em .3em;line-height:1.25}
 thead button:hover{background:var(--sunk)}
 thead i{display:grid;place-items:center;width:2.3em;height:2.3em;margin:0 auto .35em;border-radius:50%;background:#dbe1ea;font-style:normal;font-weight:700}
@@ -49,12 +50,7 @@ thead button[aria-pressed=true]{background:var(--person-tint)}thead button[aria-
 .path .stop{--c:var(--bad)}.path .stop svg{stroke:#fff}
 .others{margin-top:1.8em;padding-top:1em;border-top:1px solid var(--line);font-size:.95em;color:var(--soft)}
 .path .skip,.path .wait{--c:#dbe1ea}.path .skip svg,.path .wait svg{stroke:var(--soft)}.path .skip b,.path .wait b{color:var(--soft)}
-/* in the code */
-.where{margin:auto 0;padding:0;list-style:none}
-.where li{display:grid;grid-template-columns:18em 1fr 20em;gap:.3em 1.6em;align-items:baseline;padding:1em 0;border-top:1px solid var(--line)}
-.where li:first-child{border:0}.where b{font-weight:700;font-size:1.1em}.where a{font-weight:600}
 @media(max-width:900px){
-  .where li{grid-template-columns:1fr}
   .refund{grid-template-columns:1fr;gap:1.8em}
   .path{grid-template-columns:1fr;gap:1.1em}.path li{padding:0 0 .2em 3.4em;min-height:2.6em}
   .path li::before{top:0;bottom:-1.2em;left:1.2em;right:auto;width:3px;height:auto}.path li:last-child::before{display:none}
@@ -83,16 +79,16 @@ thead button[aria-pressed=true]{background:var(--person-tint)}thead button[aria-
       <div id="wait-box"><label for="hours">No answer for <output id="hours-out" for="hours"></output></label><input id="hours" type="range" min="0" max="36" value="0"></div>
     </div>
     <div class="result">
-      <div aria-live="polite"><h2 id="headline"></h2><p class="why" id="why"></p></div>
+      <div aria-live="polite"><h2 id="headline"></h2><p class="why"><span id="why"></span> <a id="proof" style="white-space:nowrap">See the code</a></p></div>
       <ol class="path" id="path"></ol>
       <p class="others">Ada can't approve a refund, only stop the agent. Pia isn't involved: that role looks after help documents.</p>
     </div>
   </div>
 </section>
 
-<section class="stage" data-view="code" data-name="In the code" hidden><ol class="where" id="code"></ol></section>
+<section class="stage" data-view="code" data-name="In the code" hidden></section>
 
-<script src="../notes.js"></script><script src="../assets/note.js"></script>
+<script src="../notes.js"></script><script src="../code/who-may-do-what.js"></script><script src="../assets/note.js"></script><script src="../assets/code.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4.5 4.5L19 7"/></svg>';
@@ -104,7 +100,7 @@ const DASH = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></
 const PEOPLE = [
   ["Chen", "Customer", "Asks for help with their own orders. Fatima and Isabella are customers too.",
     ["Chat, and ask for a person", "See their own orders and gift card balance"],
-    ["See anyone else's data: another customer's order looks as if it doesn't exist"]],
+    ["See anyone else's data: another customer's order <a href='#code/own-orders'>looks as if it doesn't exist</a>"]],
   ["Amy", "Approver", "Answers chats and decides on large refunds.",
     ["Take over chats that need a person", "Approve or reject refunds. A no needs a reason, which the customer sees"],
     ["Switch agents off or manage logins", "Decide once a request has moved up to Sam"]],
@@ -120,11 +116,11 @@ const PEOPLE = [
 const RIGHTS = [
   ["Chat with the assistant", [1, 0, 0, 0, 0]],
   ["Take over a chat", [0, 1, 1, 0, 0]],
-  ["Decide on a large refund", [0, 1, 1, 0, 0]],
-  ["Decide after 24 hours", [0, 0, 1, 0, 0]],
-  ["Switch an AI agent off", [0, 0, 0, "own shop", 0]],
-  ["Manage staff logins", [0, 0, 0, "own shop", 0]],
-  ["Publish help documents", [0, 0, 0, "own shop", "every shop"]]];
+  ["Decide on a large refund", [0, 1, 1, 0, 0], "decide"],
+  ["Decide after 24 hours", [0, 0, 1, 0, 0], "late"],
+  ["Switch an AI agent off", [0, 0, 0, "own shop", 0], "off-switch"],
+  ["Manage staff logins", [0, 0, 0, "own shop", 0], "admin"],
+  ["Publish help documents", [0, 0, 0, "own shop", "every shop"], "documents"]];
 
 PEOPLE.forEach(([name, role], i) => {
   const th = document.createElement("th");
@@ -133,7 +129,7 @@ PEOPLE.forEach(([name, role], i) => {
   th.firstChild.onclick = () => choose(i);
   $("people").append(th);
 });
-$("rights").innerHTML = RIGHTS.map(([what, who]) => `<tr><th scope="row">${what}</th>${who.map(w => w
+$("rights").innerHTML = RIGHTS.map(([what, who, code]) => `<tr><th scope="row">${code ? `<a href="#code/${code}" title="See the code">${what}</a>` : what}</th>${who.map(w => w
   ? `<td class="yes" aria-label="${w === 1 ? "Yes" : `Yes, ${w}`}">${CHECK}${w === 1 ? "" : `<small>${w}</small>`}</td>`
   : '<td class="no" aria-label="No">–</td>').join("")}</tr>`).join("");
 function choose(i) {
@@ -170,6 +166,8 @@ function draw() {
        (r === "limit" ? "It is above Urban Nest's $200 limit" : "It is above the safety limit of $5,000 that every shop has")
        + (late ? ". Nobody answered for 24 hours, so it moved up to the senior approver." : ", so a person has to approve it.")];
   $("headline").textContent = headline; $("why").textContent = why;
+  $("proof").href = "#code/" + (r === "off" ? "off-switch" : person && late ? "late" : person ? "decide" : "limits");
+  $("proof").hidden = !r && shop === "everyday";
   const steps = r === "off" ? [
     ["person", "Chen", "Asks for a refund", CHECK],
     ["stop", "Refund agent", "Switched off", CROSS],
@@ -196,16 +194,6 @@ const choice = (id, set) => { $(id).onclick = e => {
 choice("shop", v => { shop = v; });
 choice("agent", v => { agent = v; });
 draw();
-
-/* ---- in the code */
-const CODE = [
-  ["The list of roles", "A login token with any other role is refused", "identity.py", 16],
-  ["Who decides on refunds", "Role, own request, moved up, already decided, reason", "approvals.py", 49],
-  ["The $200 limit and the 30 days", "Hard rules, outside the agents", "policies/urban-nest.cedar", 7],
-  ["What the shop admin manages", "Logins and roles, in their own shop only", "people.py", 49],
-  ["Who manages documents", "One shop for Ada, any shop for Pia", "documents.py", 57]];
-$("code").innerHTML = CODE.map(([what, how, file, line]) => `<li><b>${what}</b><span class="soft">${how}</span>
-  <a href="https://github.com/yashprogrammer/support-platform-course/blob/main/src/support_platform/${file}#L${line}"><code>${file}</code>, line ${line}</a></li>`).join("");
 </script>
 </body>
 </html>

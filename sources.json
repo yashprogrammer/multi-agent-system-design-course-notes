@@ -1,5 +1,21 @@
 {
+  "big-picture": {
+    "src/support_platform/adapters/__init__.py": "1d88e761999a1f31",
+    "src/support_platform/agents.py": "178945c28fbf8d03",
+    "src/support_platform/api.py": "f380f674673396ac",
+    "src/support_platform/approvals.py": "60f10708960814c9",
+    "src/support_platform/checks.py": "eb46eff7289376e9",
+    "src/support_platform/engine.py": "ca191c78155ae7a2",
+    "src/support_platform/lambdas.py": "0d37a45cec1eb0c6",
+    "src/support_platform/models.py": "66749b4f9ff5c3f1",
+    "src/support_platform/payments.py": "a38f94f8a736ac30",
+    "src/support_platform/runs.py": "e2795cae99f851b2",
+    "src/support_platform/search.py": "9e6187de978935fe",
+    "src/support_platform/toolgate.py": "41d8b1c6cda549f5",
+    "src/support_platform/worker.py": "4b2dcf8777fe4db0"
+  },
   "who-may-do-what": {
+    "src/support_platform/agents.py": "178945c28fbf8d03",
     "src/support_platform/approvals.py": "60f10708960814c9",
     "src/support_platform/documents.py": "21c0a3ad0b713aea",
     "src/support_platform/helpdesk.py": "555e74d6aa1618a1",
@@ -8,6 +24,7 @@
     "src/support_platform/policies/shared.cedar": "78114b7881538709",
     "src/support_platform/policies/urban-nest.cedar": "2a13b03c2cc50fa5",
     "src/support_platform/switches.py": "7bbfbca72bcc1008",
-    "src/support_platform/tenants.py": "cb69e9c89d888a09"
+    "src/support_platform/tenants.py": "cb69e9c89d888a09",
+    "src/support_platform/toolgate.py": "41d8b1c6cda549f5"
   }
 }

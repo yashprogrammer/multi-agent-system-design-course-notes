@@ -1,0 +1,102 @@
+[
+ {"id": "api", "title": "The API accepts a message", "file": "api.py", "from": "@app.post(\"/v1/chat\"", "to": "return {\"run_id\": run[\"id\"], \"conversation_id\": run[\"conversation_id\"]}",
+  "skip": [["if body.send_id and (sent", "return {\"run_id\": None"]],
+  "explain": [
+   ["status_code=202", "202 means \"accepted\". The answer is not ready yet, and the API doesn't wait for it."],
+   ["def chat(body: ChatIn, who: Who", "<b>who</b> is filled in from the login token before this code runs. It is not part of the message."],
+   ["run = p.runs.start(", "The only real work here: save the message as a <b>run</b>. No agent is called."]]},
+ {"id": "save", "title": "Message and job are saved together", "file": "runs.py", "from": "run = {\"pk\": keys.run(tenant, run_id)", "to": "message(tenant, conversation[\"id\"], \"customer\", text))",
+  "explain": [
+   ["\"status\": \"queued\"", "A run is one message being worked on. It starts as <b>queued</b>."],
+   ["self.table.write(", "One write for everything below. It all gets saved, or none of it."],
+   ["Put(conversation), Put(run), self._queue(run)", "<b>_queue</b> saves a note: \"this run must be done\". It is only a row in the same table, so it can't get lost on the way."]]},
+ {"id": "outbox", "title": "Saved notes go to their queue", "file": "payments.py", "from": "def relay(", "to": "return len(waiting)",
+  "explain": [
+   ["waiting = table.due(\"OUTBOX#unsent\"", "Finds the notes that were saved but not sent. This is the <b>outbox</b>."],
+   ["queue.send(", "Sends the job to the right queue."],
+   ["table.write(Delete(", "Deletes the note only <b>after</b> sending. A crash in between means the job is sent twice, never zero times. On AWS a database stream does this moments after the save."]]},
+ {"id": "claim", "title": "One worker takes the run", "file": "runs.py", "from": "def claim(", "to": "except Conflict:",
+  "explain": [
+   [["if not run or run[\"status\"] != \"queued\"", "return None"], "The queue may deliver a job twice. The second worker sees that it is taken, and stops."],
+   ["\"epoch\": run[\"epoch\"] + 1", "The <b>epoch</b> counts who has the run now. An older worker has a lower number, so its writes are refused."],
+   ["\"gsk\": stamp(now() + self.lease)", "The <b>lease</b>: \"this is mine until that time\". A healthy worker keeps extending it."]]},
+ {"id": "sort", "title": "A check sorts the message", "file": "engine.py", "from": "if not started:", "to": "HumanMessage(text, id=run[\"id\"])",
+  "explain": [
+   ["kind = self.checks.intake(text)", "A small AI model answers one question: what kind of message is this?"],
+   [["if kind == \"attack\"", "return self._finish(run, REFUSAL"], "An attack is refused at once. No agent works on it."],
+   [["if kind == \"person\"", "return self._finish(run, TO_PERSON"], "Someone who needs a person gets one at once."],
+   [["if kind == \"faq\"", "return self._faq("], "A general question takes the short way, without agents."],
+   ["step = {\"messages\"", "Everything else goes to the team of agents."]]},
+ {"id": "faq", "title": "The short way for general questions", "file": "engine.py", "from": "if hit := self.search.cached(", "to": "return self._finish(run, reply, config=config, kind=\"faq\"",
+  "skip": ["step\", \"Searching the help centre\"", ["missing = [q for q", "QUESTION: {text}"]],
+  "explain": [
+   [["if hit := self.search.cached(", "return self._finish(run, hit["], "If this shop answered a question with the same meaning before, that answer is used again."],
+   ["hits = {q: self.search.find(", "Otherwise: search the shop's help documents."],
+   ["reply = str(self.models.model(", "<b>One</b> model call writes the answer from the articles."],
+   [["if self.checks.answer_unsupported(reply, articles", "return self._finish(run, TO_PERSON"], "If the articles don't support the answer, it isn't sent. A person takes over."]]},
+ {"id": "team", "title": "The supervisor hands over work", "file": "agents.py", "from": "@tool(f\"ask_{name}\"", "to": "return str(out[\"messages\"][-1].text)",
+  "skip": [["except AgentOff:", "return \"UNAVAILABLE"]],
+  "explain": [
+   ["@tool(f\"ask_{name}\"", "To the supervisor, each agent is just a tool: ask_order_agent, ask_refund_agent, ask_knowledge_agent."],
+   [["me = self.identity.open_handoff(", "acting = Acting("], "The signed pass is checked, then signed again with the new agent's name. An agent can't pretend to be another one."],
+   ["return str(out[\"messages\"][-1].text)", "Only the final report comes back. The supervisor doesn't have to read all the small steps."]]},
+ {"id": "tools", "title": "Which agent has which tools", "file": "agents.py", "from": "READING = (", "to": "\"knowledge_agent\": (\"search_help\"",
+  "explain": [
+   ["\"supervisor\": (", "The supervisor can't touch an order. It can only ask, remember a preference, or call a person."],
+   [["\"refund_agent\": (", "\"exchange_delivered_order_items\", \"request_refund_approval\""], "Only the refund agent can cancel, return or exchange an order."],
+   ["\"knowledge_agent\": (", "The knowledge agent can search the help documents, and nothing else."]]},
+ {"id": "models", "title": "If one AI model fails", "file": "models.py", "from": "for name in self.routes[route].pick(", "to": "raise NoModel(",
+  "skip": [["usage = reply.usage_metadata", "self._note("]],
+  "explain": [
+   ["for name in self.routes[route].pick(", "The list of models: the main one first, then the backup."],
+   [["if self.breaker.open(name)", "continue"], "A model that failed three times in a row is skipped for 30 seconds."],
+   [["except Exception as e:", "continue"], "It failed? Try the next model. The customer notices nothing."],
+   ["raise NoModel(", "All of them failed: the chat goes to a person."]]},
+ {"id": "gate", "title": "The tool gate decides", "file": "toolgate.py", "from": "def _change(", "to": "chain=who.conversation_id, idempotency=(pk, done_key), who=who)",
+  "skip": [["if p.refund_cents:", "return \"NEEDS A PERSON"]],
+  "explain": [
+   [["if done := self.table.get(", "return done["], "Was this change already made before a crash? Then return the old result."],
+   ["ruling = self._allowed(who, tool, **self._facts(", "Ask the <b>rules</b>, with facts from the database, not from the agent."],
+   [["if ruling.needs_person", "return self._propose("], "Above the limit: a person must decide."],
+   ["if self._risky(", "An AI check looks for a risky change. It can stop a change, but never allow one."],
+   ["if refusal := self._ask_customer(", "The customer sees the exact change and must say yes."],
+   ["return self.commit(", "Only now does anything change."]]},
+ {"id": "pause", "title": "Waiting without a server", "file": "engine.py", "from": "def _wait(", "to": "return \"waiting_confirmation\"",
+  "explain": [
+   ["message(run[\"tenant\"], run[\"conversation_id\"], \"assistant\"", "The question is saved as a message, so the customer sees it in the chat."],
+   ["status=\"waiting_confirmation\"", "The run now waits <b>in the database</b>."],
+   ["return \"waiting_confirmation\"", "The worker is free and helps the next customer. The yes can come a minute or a day later."]]},
+ {"id": "commit", "title": "Everything is saved in one step", "file": "toolgate.py", "from": "result = f\"DONE: {p.summary}\"", "to": "self.table.write(*ops)",
+  "skip": [["if p.user != user_before", "ops.append(Put(p.user))"], ["if p.refund_cents and not approval", "AFTER[tool]"]],
+  "explain": [
+   ["\"sk\": idempotency[1], \"result\": result", "A \"done\" mark. If the same change comes again, this mark stops it."],
+   ["ops.append(Check(", "Only the worker that has the run now may save."],
+   ["ops += self._refund_ops(", "The refund, together with the note for the payment queue."],
+   ["ops += self.audit.ops(", "The entry in the audit log."],
+   ["self.table.write(*ops)", "<b>One write for all of it.</b> There is never a refund without a payment job, or a change without an audit entry."]]},
+ {"id": "approve", "title": "A person says yes", "file": "approvals.py", "from": "a = {k: v for k, v in a.items()", "to": "self.table.write(*ops)",
+  "explain": [
+   ["\"decided_by\": who.user_id", "Who decided is kept for good."],
+   ["ops.append(outbox(\"events\", {\"type\": \"approved\"", "A yes adds a job: \"carry this out\". The click itself doesn't move money."],
+   ["self.table.write(*ops)", "Decision and job are saved together, so an approved refund can't be forgotten."]]},
+ {"id": "carry-out", "title": "The approved change is made", "file": "approvals.py", "from": "def carry_out(", "to": "idempotency=(pk, f\"DONE#{approval_id}\")",
+  "explain": [
+   [["if a[\"status\"] != \"approved\"", "return"], "Already done, or rejected? Then stop."],
+   ["gate.commit(a[\"tool\"], a[\"args\"]", "The <b>same</b> commit as every other change, so the rules are checked once more with fresh data."],
+   ["idempotency=(pk, f\"DONE#{approval_id}\")", "One approval can be carried out only once."]]},
+ {"id": "pay", "title": "The money moves once", "file": "payments.py", "from": "def handle(self, body", "to": "self.provider.move(",
+  "explain": [
+   [["if refund[\"status\"] == \"paid\"", "return"], "Already paid? Then there is nothing to do."],
+   ["self.provider.move(", "The payment number is built from the refund's own ID, so a second try has the <b>same number</b>. The bank knows it and pays once."]]},
+ {"id": "answer-check", "title": "The reply is checked before it is sent", "file": "engine.py", "from": "evidence, actions = self._evidence(run)", "to": "return self._finish(run, reply)",
+  "explain": [
+   ["evidence, actions = self._evidence(run)|1", "Collects what the tools really returned."],
+   ["if self.checks.answer_unsupported(reply, evidence, actions):|1", "Compares the reply with it. Plain code checks the numbers, then an AI check reads the rest."],
+   ["reply = self._run_team(", "Not supported? The agents get one more try."],
+   ["return self._finish(run, TO_PERSON", "Still wrong: it is never sent, and a person takes over."]]},
+ {"id": "recover", "title": "Finding work that was left behind", "file": "runs.py", "from": "def recover(", "to": "return len(expired)",
+  "explain": [
+   ["expired = self.table.due(\"RUNS#leased\"", "Finds every run whose lease ran out. Its worker stopped answering."],
+   ["Put({**run, \"status\": \"queued\"}), self._queue(run)", "Puts it back in the queue, so another worker takes it."],
+   [["except Conflict:", "continue"], "The first worker was alive after all? Then leave the run alone."]]}
+]

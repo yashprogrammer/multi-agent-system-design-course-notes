@@ -10,6 +10,28 @@ window.COURSE = {
   ],
   "notes": [
     {
+      "file": "big-picture",
+      "title": "The big picture",
+      "summary": "Every part of the platform on one map, and what happens to a message step by step.",
+      "module": "app",
+      "draft": true,
+      "sources": [
+        "src/support_platform/adapters/__init__.py",
+        "src/support_platform/agents.py",
+        "src/support_platform/api.py",
+        "src/support_platform/approvals.py",
+        "src/support_platform/checks.py",
+        "src/support_platform/engine.py",
+        "src/support_platform/lambdas.py",
+        "src/support_platform/models.py",
+        "src/support_platform/payments.py",
+        "src/support_platform/runs.py",
+        "src/support_platform/search.py",
+        "src/support_platform/toolgate.py",
+        "src/support_platform/worker.py"
+      ]
+    },
+    {
       "file": "who-may-do-what",
       "title": "Who may do what",
       "summary": "The five roles in the app, and who decides on a refund.",
@@ -20,6 +42,8 @@ window.COURSE = {
         "src/support_platform/approvals.py",
         "src/support_platform/helpdesk.py",
         "src/support_platform/people.py",
+        "src/support_platform/toolgate.py",
+        "src/support_platform/agents.py",
         "src/support_platform/documents.py",
         "src/support_platform/switches.py",
         "src/support_platform/tenants.py",

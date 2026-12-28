@@ -1,5 +1,6 @@
 /* Shared by every note: the top bar, the views and full screen.
-   A note is one or more <section class="stage" data-view="id" data-name="Name">. */
+   A note is one or more <section class="stage" data-view="id" data-name="Name">.
+   The last one is always the code: data-view="code", filled by code.js. */
 (() => {
   const me = location.pathname.split("/").pop().replace(".html", "");
   const note = COURSE.notes.find(n => n.file === me) || {title: me};
@@ -12,7 +13,7 @@
 
   const views = [...document.querySelectorAll("[data-view]")], pick = bar.querySelector(".pick");
   const show = id => {
-    const now = views.find(v => v.dataset.view === id) || views[0];
+    const now = views.find(v => v.dataset.view === id.split("/")[0]) || views[0];
     views.forEach(v => { v.hidden = v !== now; });
     [...pick.children].forEach(b => b.setAttribute("aria-pressed", b.dataset.to === now.dataset.view));
   };

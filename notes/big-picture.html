@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The big picture</title>
+<link rel="icon" href="../assets/logo.svg"><link rel="stylesheet" href="../assets/theme.css">
+<style>
+.stage{padding-block:1.05em}
+.mapbox{overflow-x:auto;margin-bottom:.7em}
+.map{display:block;width:100%;min-width:860px;height:auto;font-family:Figtree,system-ui,sans-serif}
+.map text{fill:var(--ink);text-anchor:middle}.map .t{font-size:16.5px;font-weight:650}.map .s{font-size:13.5px;fill:var(--soft)}
+.node{cursor:pointer;outline:none;transition:opacity .2s}.node rect{fill:var(--sunk);stroke:var(--line-strong);stroke-width:1.2}
+.node.person rect{fill:var(--person-tint);stroke:var(--person)}.node.ai rect{fill:var(--ai-tint);stroke:var(--ai)}
+.node.rules rect{fill:var(--ink);stroke:var(--ink)}.node.rules .t{fill:#fff}.node.rules .s{fill:#c3cad6}
+.node.outside rect{stroke-dasharray:5 4}
+.node:hover rect{stroke-width:2.4}.node:focus-visible rect,.node.on rect{stroke-width:3.4}
+.node.rules:focus-visible rect,.node.rules.on rect{stroke:var(--mark-deep)}
+.group{fill:none;stroke:var(--line);stroke-width:1.5}
+.edge{fill:none;stroke:var(--line-strong);stroke-width:1.5;transition:opacity .2s}
+.inner{stroke:var(--line-strong);stroke-width:1.2}
+.follow .node:not(.on){opacity:.32}.follow .edge:not(.on){opacity:.25}.follow .node{cursor:default}
+.edge.on{stroke:var(--ink);stroke-width:3;stroke-dasharray:9 6;animation:go .7s linear infinite}
+@keyframes go{to{stroke-dashoffset:-15}}
+.key{font-size:13px}.key text{text-anchor:start}
+
+.panel{margin-top:auto;padding:.8em 1.2em;border-radius:12px;background:var(--sunk);display:grid;gap:.4em 1.8em;min-height:9.2em}
+.panel h2{font-size:1.3em}.panel h3{font-size:.95em;margin-bottom:.15em}.panel p{font-size:.94em;line-height:1.38}
+.panel .what p{margin-top:.3em}.panel a{font-weight:600}
+#part{grid-template-columns:1.15fr 1.15fr 1fr}
+#step{grid-template-columns:15em 1fr auto;align-items:start}
+#step h2{margin-bottom:.35em}#step #text{font-size:1.02em;max-width:44em}
+.tales{display:grid;gap:.2em;padding:.25em;border-radius:14px;background:#d9e0ea}
+.tales button{border:0;border-radius:10px;background:none;padding:.16em .8em;text-align:left;font-weight:600;font-size:.94em}
+.tales button:hover{background:#ffffff80}.tales button[aria-pressed=true]{background:var(--sheet)}
+.move{display:grid;gap:.5em;justify-items:stretch;min-width:7.5em}
+.move .next{border:0;border-radius:99px;background:var(--ai);color:#fff;font-weight:650;padding:.4em 1.3em;min-height:2.5em}.move .next:hover{background:var(--ai-deep)}
+.move .plain:disabled{opacity:.4;cursor:default}
+.move span{text-align:center;font-size:.88em;color:var(--soft);font-variant-numeric:tabular-nums}
+@media(max-width:760px){#part,#step{grid-template-columns:1fr}.move{grid-template-columns:auto 1fr 1fr;align-items:center}}
+</style>
+</head>
+<body>
+<section class="stage" data-view="parts" data-name="The parts">
+  <div class="mapbox" id="map-parts"></div>
+  <div class="panel" id="part" aria-live="polite"></div>
+</section>
+
+<section class="stage" data-view="follow" data-name="Follow a message" hidden>
+  <div class="mapbox" id="map-follow"></div>
+  <div class="panel" id="step">
+    <div class="tales" role="group" aria-label="What the customer writes" id="tales"></div>
+    <div aria-live="polite"><h2 id="head"></h2><p id="text"></p><p style="margin-top:.4em"><a id="proof">See the code</a></p></div>
+    <div class="move"><button class="next" type="button" id="next">Next</button><button class="plain" type="button" id="back">Back</button><span id="count"></span></div>
+  </div>
+</section>
+
+<section class="stage" data-view="code" data-name="In the code" hidden></section>
+
+<script src="../notes.js"></script><script src="../code/big-picture.js"></script><script src="../assets/note.js"></script><script src="../assets/code.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+
+/* ---- the parts. [x, y, width, height, look, title, lines below it, details] */
+const NODES = {
+  customer: [0, 0, 130, 64, "person", "Customer", ["chat page"], "customer"],
+  staff: [0, 236, 130, 64, "person", "Shop staff", ["approve, set up"], "staff"],
+  api: [174, 0, 110, 300, "", "API", ["checks login,", "saves, answers", "at once"], "api"],
+  minute: [174, 336, 110, 64, "", "Clock", ["every minute"], "minute"],
+  db: [328, 0, 140, 400, "", "Database", ["chats and runs", "orders", "refunds", "approvals", "audit log", "outbox"], "db"],
+  qchat: [518, 0, 160, 64, "", "Chat queue", ["messages to answer"], "queues"],
+  gate: [518, 116, 160, 80, "rules", "Tool gate", ["rules in plain code"], "gate"],
+  qyes: [518, 236, 160, 64, "", "Approval queue", ["approved, emails"], "queues"],
+  qpay: [518, 336, 160, 64, "", "Payment queue", ["refunds to pay"], "queues"],
+  checks: [740, 10, 216, 44, "ai", "AI checks", [], "checks"],
+  boss: [740, 74, 216, 40, "ai", "Supervisor", [], "agents"],
+  orders: [740, 138, 68, 40, "ai", "Order", [], "agents"],
+  refunds: [814, 138, 68, 40, "ai", "Refund", [], "agents"],
+  helper: [888, 138, 68, 40, "ai", "Help", [], "agents"],
+  wyes: [728, 236, 240, 64, "", "Approval worker", ["carries out a person's yes"], "wyes"],
+  wpay: [728, 336, 240, 64, "", "Payment worker", ["pays each refund once"], "wpay"],
+  models: [1018, 22, 160, 64, "ai outside", "AI models", ["main and backup"], "models"],
+  help: [1018, 122, 160, 64, "", "Help documents", ["search"], "help"],
+  mail: [1018, 236, 160, 64, "outside", "Email", ["Resend"], "mail"],
+  bank: [1018, 336, 160, 64, "outside", "Bank", ["pretend"], "bank"]};
+const EDGES = {
+  "customer-api": ["M136 32H168", 2], "staff-api": ["M136 268H168", 2], "api-db": ["M290 150H322", 2], "minute-db": ["M284 368H322"],
+  "db-qchat": ["M468 32H511"], "db-qyes": ["M468 268H511"], "db-qpay": ["M468 368H511"],
+  "qchat-work": ["M678 32H733"], "qyes-wyes": ["M678 268H721"], "qpay-wpay": ["M678 368H721"],
+  "work-gate": ["M728 158H685"], "gate-db": ["M518 156H475"], "wyes-gate": ["M790 236V216H598V203"],
+  "work-models": ["M974 54H1012", 2], "work-help": ["M974 154H1012", 2], "wyes-mail": ["M968 268H1011"], "wpay-bank": ["M968 368H1011"]};
+
+function drawMap(box, id) {
+  const text = (x, y, t, c) => `<text x="${x}" y="${y}" class="${c}">${t}</text>`;
+  const node = ([key, [x, y, w, h, look, title, sub]]) => {
+    const step = 19, top = y + h / 2 - sub.length * step / 2 + 5.5;
+    return `<g class="node ${look}" data-n="${key}" ${id === "a" ? `role="button" tabindex="0" aria-label="${title}"` : ""}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/>${text(x + w / 2, top, title, "t")}${sub.map((s, i) => text(x + w / 2, top + 1 + step * (i + 1), s, "s")).join("")}</g>`;
+  };
+  box.innerHTML = `<svg class="map ${id === "b" ? "follow" : ""}" viewBox="-3 -3 1184 406" role="group" aria-label="Map of the platform">
+    <defs>${["", "on"].map(s => `<marker id="arrow${id}${s}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="${s ? 11 : 9}" markerHeight="${s ? 11 : 9}" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--${s ? "ink" : "line-strong"})"/></marker>`).join("")}</defs>
+    <rect class="group" x="728" y="0" width="240" height="190" rx="14"/>
+    <path class="inner" fill="none" d="M848 114V126M774 138V126H922V138M848 126V138"/>
+    ${Object.entries(EDGES).map(([k, [d, both]]) => `<path class="edge" data-e="${k}" d="${d}" marker-end="url(#arrow${id})" ${both ? `marker-start="url(#arrow${id})"` : ""}/>`).join("")}
+    ${Object.entries(NODES).map(node).join("")}
+    <g class="key">${[["person", "a person", 0], ["ai", "AI", 0], ["rules", "rules", 72], ["", "our code", 0], ["outside", "another company", 0]].map(([k, t, dx], i) => { const y = 318 + [0, 22, 22, 44, 66][i];
+      return `<g class="node ${k}" style="pointer-events:none;opacity:1"><rect x="${dx}" y="${y}" width="16" height="16" rx="4" style="stroke-width:1.2"/></g><text class="s" x="${dx + 23}" y="${y + 13}">${t}</text>`; }).join("")}</g></svg>`;
+  return (nodes, edges) => {
+    box.querySelectorAll("[data-n]").forEach(n => n.classList.toggle("on", nodes.includes(n.dataset.n)));
+    box.querySelectorAll("[data-e]").forEach(e => {
+      const on = edges.includes(e.dataset.e);
+      e.classList.toggle("on", on);
+      const url = `url(#arrow${id}${on ? "on" : ""})`;
+      e.setAttribute("marker-end", url);
+      if (e.hasAttribute("marker-start")) e.setAttribute("marker-start", url);
+    });
+  };
+}
+
+/* ---- the details. [title, what it does, why it is there, laptop, AWS, code, name of the link] */
+const PARTS = {
+  customer: ["Customer", "Writes in the chat page. The page asks for news about once a second until the answer is there.", "An answer can take many seconds. Asking again and again is simple, and it survives a lost connection.", "The page opens in your browser", "The same page", "api", "How a message comes in"],
+  staff: ["Shop staff", "Approvers decide on large refunds and answer chats. Admins set up agents, logins and help documents.", "Some decisions belong to a person. <a href='who-may-do-what.html'>See who may do what</a>.", "Demo logins", "Logins in Amazon Cognito", "approve", "What a yes does"],
+  api: ["API", "Checks the login, saves the message and says \"accepted\". It never runs an agent.", "An agent needs many seconds. If the API waited for it, a few slow chats would block everybody.", "FastAPI", "API Gateway and a Lambda function", "api", "The chat route"],
+  db: ["Database", "One table remembers everything: chats, runs, orders, refunds, approvals and the audit log.", "A change and the next job (the outbox) are saved in one step. Both are there, or neither is.", "A SQLite file", "DynamoDB", "commit", "Everything in one step"],
+  minute: ["Clock", "Looks for runs that nobody is working on, and for approvals that waited too long.", "Machines crash and people forget. Something has to notice, without anybody asking.", "A loop, every few seconds", "A schedule, every minute", "recover", "Finding lost work"],
+  queues: ["Queues", "Hold jobs until a worker takes them. A fourth queue, for uploaded documents, works the same way.", "Many messages at once wait in line instead of breaking something. A failed job comes back, up to five times.", "A table in SQLite", "Amazon SQS", "outbox", "How a job gets there"],
+  checks: ["AI checks", "A small AI model answers narrow questions, such as \"is this an attack?\" or \"do the facts support this reply?\"", "The agents shouldn't judge their own work. If a check is unsure, it takes the careful side.", "Keyword rules, or a model", "gpt-6-luna", "sort", "Sorting a message"],
+  agents: ["Agents", "The supervisor talks with the customer and hands work to three specialists: order, refund and help.", "Each one has a short job and only the tools for it. That makes mistakes rarer and smaller.", "A background thread", "A Lambda function", "tools", "Who has which tools"],
+  gate: ["Tool gate", "Every tool call passes here: who is asking, what do the shop's rules say, did the customer say yes?", "<b>The agent asks, plain code decides.</b> So no clever sentence can move money.", "Inside the worker", "Inside the worker. The rules are Cedar files", "gate", "How it decides"],
+  models: ["AI models", "Write the text and choose the next tool. If the main model fails, the backup answers.", "AI providers have outages too. Each shop also has a daily limit, so costs can't run away.", "An offline stand-in, or a real model", "gpt-6.2-sol, backup gpt-oss-120b", "models", "Main and backup"],
+  help: ["Help documents", "Finds the 50 closest parts, sorts them again, and keeps the best 5.", "The answer comes from the shop's own articles, not from what the model remembers.", "The same database", "Amazon S3 Vectors", "faq", "Answering from articles"],
+  wyes: ["Approval worker", "After a person approves, it makes the change through the same tool gate. It also sends the emails.", "The approver's click only saves a decision. The work can then be tried again if something fails.", "A background thread", "A Lambda function", "carry-out", "Carrying out a yes"],
+  wpay: ["Payment worker", "Takes one saved refund and tells the bank to pay it.", "Paying is slow and can fail, so it is a job of its own. The payment number never changes, so the bank pays once.", "A background thread", "A Lambda function", "pay", "Paying once"],
+  bank: ["Bank", "A pretend payment company. Like a real one, it remembers every payment number.", "The course shouldn't move real money. The same number twice means one payment.", "In our code", "In our code", "pay", "Paying once"],
+  mail: ["Email", "Tells the customer about a refund or a decision, even when the chat page is closed.", "A person's answer can take hours. Nobody waits in a chat that long.", "Off, unless you add a key", "Resend, over MCP", "approve", "Where the job starts"]};
+
+/* ---- the stories. [title, text, parts, arrows, code] */
+const START = [
+  ["The message arrives", "The API checks the login. Then it saves the message and answers \"accepted\". No agent has started yet.", ["customer", "api", "db"], ["customer-api", "api-db"], "api"],
+  ["A worker takes the job", "The message was saved together with a note: \"this must be answered\". The note goes to the queue, and one worker takes it.", ["db", "qchat", "checks"], ["db-qchat", "qchat-work"], "claim"]];
+const TALES = [
+  ["A general question", [...START,
+    ["It is a general question", "\"Do you ship abroad?\" is not about one order. The check sends it the short way, without the agents.", ["checks"], [], "sort"],
+    ["Search, then write", "If the shop has already answered this question, that answer is used again. If not, we search the help documents and one model call writes the answer.", ["help", "models"], ["work-help", "work-models"], "faq"],
+    ["Check, then send", "Do the articles support the answer? Only then is it saved. The page finds it when it asks the next time.", ["checks", "db", "api", "customer"], ["api-db", "customer-api"], "faq"]]],
+  ["A small return", [...START,
+    ["The supervisor hands over", "It is about an order, so the supervisor gives the work to the refund agent. The model picks the tool; our code runs it.", ["boss", "refunds", "models"], ["work-models"], "team"],
+    ["The gate says: allowed, ask the customer", "The return is under the shop's limit, so the rules allow it. The customer still has to see the exact change and say yes.", ["refunds", "gate"], ["work-gate"], "gate"],
+    ["Waiting costs nothing", "The question is saved and the worker is free again. When the customer says yes, the run goes back to the queue and continues where it stopped.", ["db", "api", "customer"], ["api-db", "customer-api"], "pause"],
+    ["One step saves it all", "The order, the refund, the payment job and the audit entry are saved together. The bank has done nothing yet.", ["gate", "db"], ["gate-db"], "commit"],
+    ["The bank pays", "The payment worker takes the job. If it has to try again, the payment number is the same, so the money moves once.", ["db", "qpay", "wpay", "bank"], ["db-qpay", "qpay-wpay", "wpay-bank"], "pay"]]],
+  ["A large return", [...START,
+    ["The gate says: a person must decide", "$1,635.75 is over Urban Nest's $200 limit. The agent can't change that. It can only ask for approval, and the customer confirms the exact request.", ["refunds", "gate", "db"], ["work-gate", "gate-db"], "gate"],
+    ["The approver decides", "The request waits in the database, for hours if needed. Amy sees facts from the system, not the agent's words. Her yes is saved together with the next job.", ["staff", "api", "db"], ["staff-api", "api-db"], "approve"],
+    ["The yes is carried out", "The approval worker makes the change through the same gate. The rules are checked once more, because the order may have changed.", ["db", "qyes", "wyes", "gate"], ["db-qyes", "qyes-wyes", "wyes-gate", "gate-db"], "carry-out"],
+    ["The bank pays", "From here it is the same as a small return: one job, one payment number, one payment.", ["db", "qpay", "wpay", "bank"], ["db-qpay", "qpay-wpay", "wpay-bank"], "pay"]]],
+  ["A server crash", [
+    ["A worker has the run", "It holds a lease: \"this run is mine for 45 seconds\". While it is healthy, it keeps extending the lease.", ["boss", "refunds", "gate", "db"], ["work-gate", "gate-db"], "claim"],
+    ["The machine dies", "The worst moment: the refund is saved, but the customer has no answer. Nothing is lost, because everything important is in the database.", ["db"], [], "commit"],
+    ["The clock notices", "The lease runs out, because nobody extends it. The next check finds the run and puts it back in the queue.", ["minute", "db", "qchat"], ["minute-db", "db-qchat"], "recover"],
+    ["Another worker continues", "It starts at the last saved step, not at the beginning. If the first worker wakes up, its old number is refused.", ["qchat", "boss", "refunds"], ["qchat-work"], "claim"],
+    ["No second refund", "The agent asks for the same refund again. The gate finds the \"done\" mark and returns the old result.", ["refunds", "gate", "db"], ["work-gate", "gate-db"], "gate"]]]];
+
+/* ---- the first view */
+const lightParts = drawMap($("map-parts"), "a");
+function choose(key) {
+  const part = NODES[key][7], [title, what, why, laptop, aws, code, link] = PARTS[part];
+  lightParts(Object.keys(NODES).filter(k => NODES[k][7] === part), []);
+  $("part").innerHTML = `<div class="what"><h2>${title}</h2><p>${what}</p></div><div><h3>Why it is there</h3><p>${why}</p></div>
+    <div><h3>On a laptop</h3><p>${laptop}</p><h3 style="margin-top:.35em">On AWS</h3><p>${aws}</p><p style="margin-top:.35em"><a href="#code/${code}">${link}, in the code</a></p></div>`;
+}
+$("map-parts").onclick = e => { const n = e.target.closest("[data-n]"); if (n) choose(n.dataset.n); };
+$("map-parts").onkeydown = e => { const n = e.target.closest("[data-n]"); if (n && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); choose(n.dataset.n); } };
+choose("gate");
+
+/* ---- the second view */
+const lightSteps = drawMap($("map-follow"), "b");
+let tale = 0, at = 0;
+function step() {
+  const steps = TALES[tale][1], [title, text, nodes, edges, code] = steps[at];
+  lightSteps(nodes, edges);
+  $("head").textContent = title; $("text").textContent = text; $("proof").href = "#code/" + code;
+  $("count").textContent = `Step ${at + 1} of ${steps.length}`;
+  $("back").disabled = at === 0; $("next").textContent = at === steps.length - 1 ? "Start again" : "Next";
+  [...$("tales").children].forEach((b, i) => b.setAttribute("aria-pressed", i === tale));
+}
+const move = by => { const n = TALES[tale][1].length; at = by > 0 && at === n - 1 ? 0 : Math.max(0, at + by); step(); };
+TALES.forEach(([name], i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = name; b.onclick = () => { tale = i; at = 0; step(); }; $("tales").append(b); });
+$("next").onclick = () => move(1); $("back").onclick = () => move(-1);
+addEventListener("keydown", e => {                       /* the arrow keys help while recording */
+  if ($("map-follow").closest("section").hidden || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === "ArrowRight") move(1); else if (e.key === "ArrowLeft") move(-1);
+});
+step();
+</script>
+</body>
+</html>
