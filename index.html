@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multi-agent system design · Course notes</title>
+<meta name="description" content="Interactive visuals for the multi-agent system design course.">
+<link rel="icon" href="assets/logo.svg"><link rel="stylesheet" href="assets/theme.css">
+<style>
+main{width:min(60rem,100%);margin:0 auto;padding:clamp(28px,6vw,72px) 20px 80px}
+header img{width:3.2em;height:3.2em}
+h1{font-size:clamp(30px,4.4vw,52px);margin:.35em 0 .3em}
+header p{max-width:36em}
+h2{font-size:1.15em;margin:2.2em 0 .7em}
+ul{list-style:none;margin:0;padding:0;border-radius:16px;overflow:hidden;background:var(--sheet)}
+li+li{border-top:1px solid var(--line)}
+li a{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.2em 1em;padding:1em 1.2em;color:inherit;text-decoration:none}
+li a:hover{background:var(--ai-tint)}li a:focus-visible{outline-offset:-3px}
+li b{font-weight:650}li span{grid-column:1;color:var(--soft)}
+li small{grid-column:2;grid-row:1/3;font-size:.85em;font-weight:600;padding:.15em .8em;border-radius:99px;background:var(--person-tint);color:var(--person-ink)}
+footer{margin-top:3em}
+</style>
+</head>
+<body>
+<main>
+  <header><img src="assets/logo.svg" alt=""><h1>Multi-agent system design: course notes</h1>
+    <p class="soft">Interactive visuals for the AgentScale project, a customer support platform run by AI agents.</p></header>
+  <div id="list"></div>
+  <footer class="soft"><a href="https://github.com/yashprogrammer/support-platform-course">Project code</a> · <a href="https://yashprogrammer.github.io/support-platform-course/architecture.html">Interactive architecture</a></footer>
+</main>
+<script src="notes.js"></script>
+<script>
+const el = (tag, text) => Object.assign(document.createElement(tag), {textContent: text || ""});
+for (const m of COURSE.modules) {
+  const notes = COURSE.notes.filter(n => n.module === m.id);
+  if (!notes.length) continue;
+  const ul = el("ul");
+  for (const n of notes) {
+    const li = el("li"), a = el("a");
+    a.href = `notes/${n.file}.html`;
+    a.append(el("b", n.title), el("span", n.summary));
+    if (n.draft) a.append(el("small", "Draft"));
+    li.append(a); ul.append(li);
+  }
+  list.append(el("h2", m.name), ul);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+/* The look of every note, taken from the app.
+   Blue is the AI. Orange is a person. Dark is plain code. */
+@font-face{font-family:Figtree;src:url(font.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{
+  color-scheme:light;
+  --canvas:#e9edf3;--sheet:#fff;--sunk:#f5f7fa;--line:#dfe4ec;--line-strong:#8a94a6;
+  --ink:#171c2b;--soft:#596275;
+  --ai:#2f4be0;--ai-deep:#2239b4;--ai-tint:#ecefff;
+  --person:#f58235;--person-ink:#a04206;--person-tint:#fff0e5;
+  --good:#17714a;--good-tint:#e2f5ea;--bad:#b3261e;--bad-tint:#fdeceb;
+  --text:clamp(16px,.55vw + 10px,24px);          /* grows with the screen, so it stays readable on video */
+}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:var(--canvas);color:var(--ink);font:400 var(--text)/1.45 Figtree,system-ui,sans-serif}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:700;letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
+a{color:var(--ai)}button,input{font:inherit;color:inherit}button{cursor:pointer}
+code{font:500 .88em ui-monospace,Menlo,monospace}
+:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+.soft{color:var(--soft)}
+
+/* the bar on top of a note, made by note.js */
+.topbar{display:flex;align-items:center;flex-wrap:wrap;gap:.5em 1em;padding:.8em 1.4em}
+.topbar h1{font-size:1.25em}.topbar .home{display:grid}.topbar .home img{width:2em;height:2em;display:block}
+.pick{display:flex;flex-wrap:wrap;gap:.25em;padding:.25em;border-radius:99px;background:#d9e0ea}
+.pick button{border:0;border-radius:99px;background:none;padding:.35em 1em;font-weight:600;min-height:2.4em}
+.pick button:hover{background:#ffffff80}.pick button[aria-pressed=true]{background:var(--sheet)}
+.topbar .pick{margin-left:auto}
+.plain{border:1px solid var(--line-strong);border-radius:99px;background:none;padding:.35em 1em;font-weight:600;min-height:2.4em}.plain:hover{background:var(--sheet)}
+:root:fullscreen .home,:root:fullscreen .plain{display:none}
+.stage{flex:1;display:flex;flex-direction:column;margin:0 1.4em 1.4em;padding:1.6em;border-radius:16px;background:var(--sheet)}
+@media(max-width:760px){.topbar{padding:.8em 1em}.topbar .pick{margin-left:0;order:3}.stage{margin:0;border-radius:16px 16px 0 0;padding:1.2em 1em}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who may do what</title>
+<link rel="icon" href="../assets/logo.svg"><link rel="stylesheet" href="../assets/theme.css">
+<style>
+/* the five roles */
+.scroll{overflow-x:auto;flex:1;display:flex}
+table{border-collapse:collapse;width:100%;min-width:760px;table-layout:fixed}
+col.what{width:31%}
+th,td{padding:.35em .5em;text-align:center;border-top:1px solid var(--line)}
+thead th{border:0;padding:0 .2em .5em;vertical-align:bottom}
+tbody th{text-align:left;font-weight:500;padding-left:0}
+thead button{width:100%;border:0;border-radius:12px;background:none;padding:.6em .3em;line-height:1.25}
+thead button:hover{background:var(--sunk)}
+thead i{display:grid;place-items:center;width:2.3em;height:2.3em;margin:0 auto .35em;border-radius:50%;background:#dbe1ea;font-style:normal;font-weight:700}
+thead b{display:block;font-weight:700}thead span{display:block;font-size:.88em;font-weight:500;color:var(--soft)}
+td.on{background:var(--person-tint)}
+thead button[aria-pressed=true]{background:var(--person-tint)}thead button[aria-pressed=true] i{background:var(--person)}
+.yes{font-weight:650;color:var(--good)}.yes svg{width:1.3em;height:1.3em;vertical-align:-.3em;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.yes small{font-size:.82em;margin-left:.35em}.no{color:var(--line-strong)}
+.idea{text-align:left;vertical-align:top;padding:.3em 1.2em .8em 0;border:0}
+.idea h2{font-size:1.45em}.idea p{margin-top:.4em;font-size:.88em;line-height:1.35;color:var(--soft)}
+.about{display:grid;grid-template-columns:minmax(9em,31%) 1fr 1fr;gap:.4em 1.6em;margin-top:.9em;padding:1em 1.2em;border-radius:12px;background:var(--person-tint);min-height:8.6em}
+.about h3{font-size:1.15em}.about h3+p{margin-top:.3em;font-size:.92em;line-height:1.35}
+.about h4{margin:0 0 .15em;font-size:.95em;font-weight:700}.about h4.can{color:var(--good)}.about h4.cannot{color:var(--bad)}
+.about ul{margin:0;padding-left:1.1em;font-size:.92em;line-height:1.35}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+
+/* follow a refund */
+.refund{flex:1;display:grid;grid-template-columns:minmax(15em,19em) 1fr;gap:2.4em}
+.controls{display:flex;flex-direction:column;gap:1.5em;justify-content:center}
+.controls label,.controls .label{display:flex;justify-content:space-between;gap:1em;font-weight:600;margin-bottom:.45em}
+.controls output{font-variant-numeric:tabular-nums;font-weight:700}
+.controls input{width:100%;height:1.6em;accent-color:var(--ai);cursor:pointer}
+.controls .off{opacity:.45}.controls .pick{border-radius:14px}.controls .pick button{flex:1;border-radius:11px;padding:.35em .5em}
+.result{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.result h2{font-size:clamp(28px,3.5vw,58px);min-height:1.15em}
+.result .why{margin:.6em 0 2em;font-size:1.12em;max-width:34em;min-height:2.9em}
+.path{display:grid;grid-template-columns:repeat(5,1fr);margin:0;padding:0;list-style:none}
+.path li{position:relative;padding:3.4em .5em 0 0}
+.path li::before{content:"";position:absolute;top:1.2em;left:0;right:0;height:3px;background:var(--line)}
+.path li:last-child::before{right:auto;width:1em}
+.path li::after{content:"";position:absolute;top:0;left:0;width:2.55em;height:2.55em;border-radius:50%;background:var(--c);transition:background .2s}
+.path b{display:block;line-height:1.2}.path span{display:block;font-size:.88em;line-height:1.3;color:var(--soft);margin-top:.25em}
+.path svg{position:absolute;z-index:1;top:.6em;left:.6em;width:1.35em;height:1.35em;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.path .person{--c:var(--person)}.path .person svg{stroke:var(--ink)}.path .ai{--c:var(--ai)}.path .code{--c:var(--ink)}.path .paid{--c:var(--good)}
+.path .stop{--c:var(--bad)}.path .stop svg{stroke:#fff}
+.others{margin-top:1.8em;padding-top:1em;border-top:1px solid var(--line);font-size:.95em;color:var(--soft)}
+.path .skip,.path .wait{--c:#dbe1ea}.path .skip svg,.path .wait svg{stroke:var(--soft)}.path .skip b,.path .wait b{color:var(--soft)}
+/* in the code */
+.where{margin:auto 0;padding:0;list-style:none}
+.where li{display:grid;grid-template-columns:18em 1fr 20em;gap:.3em 1.6em;align-items:baseline;padding:1em 0;border-top:1px solid var(--line)}
+.where li:first-child{border:0}.where b{font-weight:700;font-size:1.1em}.where a{font-weight:600}
+@media(max-width:900px){
+  .where li{grid-template-columns:1fr}
+  .refund{grid-template-columns:1fr;gap:1.8em}
+  .path{grid-template-columns:1fr;gap:1.1em}.path li{padding:0 0 .2em 3.4em;min-height:2.6em}
+  .path li::before{top:0;bottom:-1.2em;left:1.2em;right:auto;width:3px;height:auto}.path li:last-child::before{display:none}
+}
+</style>
+</head>
+<body>
+<section class="stage" data-view="roles" data-name="The five roles">
+  <div class="scroll"><table>
+    <colgroup><col class="what"><col span="5"></colgroup>
+    <thead><tr id="people"><td class="idea"><h2>No role can do everything</h2><p>This is called separation of duties: one stolen login can't both ask for a refund and approve it.</p></td></tr></thead>
+    <tbody id="rights"></tbody>
+  </table></div>
+  <div class="about" id="about" aria-live="polite"></div>
+</section>
+
+<section class="stage" data-view="refund" data-name="Follow a refund" hidden>
+  <div class="refund">
+    <div class="controls">
+      <div><div class="label" id="shop-label">Shop</div><div class="pick" role="group" aria-labelledby="shop-label" id="shop">
+        <button type="button" data-shop="urban" aria-pressed="true">Urban Nest</button><button type="button" data-shop="everyday" aria-pressed="false">Everyday Store</button></div></div>
+      <div><label for="amount">Refund <output id="amount-out" for="amount"></output></label><input id="amount" type="range" min="0" step="1"></div>
+      <div><label for="days">Delivered <output id="days-out" for="days"></output></label><input id="days" type="range" min="1" max="60" value="12"></div>
+      <div><div class="label" id="agent-label">Refund agent, set by Ada</div><div class="pick" role="group" aria-labelledby="agent-label" id="agent">
+        <button type="button" data-agent="on" aria-pressed="true">On</button><button type="button" data-agent="off" aria-pressed="false">Off</button></div></div>
+      <div id="wait-box"><label for="hours">No answer for <output id="hours-out" for="hours"></output></label><input id="hours" type="range" min="0" max="36" value="0"></div>
+    </div>
+    <div class="result">
+      <div aria-live="polite"><h2 id="headline"></h2><p class="why" id="why"></p></div>
+      <ol class="path" id="path"></ol>
+      <p class="others">Ada can't approve a refund, only stop the agent. Pia isn't involved: that role looks after help documents.</p>
+    </div>
+  </div>
+</section>
+
+<section class="stage" data-view="code" data-name="In the code" hidden><ol class="where" id="code"></ol></section>
+
+<script src="../notes.js"></script><script src="../assets/note.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4.5 4.5L19 7"/></svg>';
+const CROSS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const DOTS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg>';
+const DASH = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg>';
+
+/* ---- the five roles. Checked against the API of branch 20. */
+const PEOPLE = [
+  ["Chen", "Customer", "Asks for help with their own orders. Fatima and Isabella are customers too.",
+    ["Chat, and ask for a person", "See their own orders and gift card balance"],
+    ["See anyone else's data: another customer's order looks as if it doesn't exist"]],
+  ["Amy", "Approver", "Answers chats and decides on large refunds.",
+    ["Take over chats that need a person", "Approve or reject refunds. A no needs a reason, which the customer sees"],
+    ["Switch agents off or manage logins", "Decide once a request has moved up to Sam"]],
+  ["Sam", "Senior approver", "Does Amy's job, plus the requests that nobody answered in time.",
+    ["Decide on any waiting request at any time", "Decide alone when nobody answered for 24 hours"],
+    ["Switch agents off or manage logins"]],
+  ["Ada", "Shop admin", "Runs the setup of one shop: agents, staff and help documents.",
+    ["Switch an agent off", "Add or block staff, and change their roles", "Publish help documents"],
+    ["Approve refunds or read customer chats", "Change their own login, or anything in another shop"]],
+  ["Pia", "Admin for all shops", "Sounds powerful, but this role covers documents only.",
+    ["Upload and publish help documents for any shop"],
+    ["Approve refunds", "Manage staff or switch agents off"]]];
+const RIGHTS = [
+  ["Chat with the assistant", [1, 0, 0, 0, 0]],
+  ["Take over a chat", [0, 1, 1, 0, 0]],
+  ["Decide on a large refund", [0, 1, 1, 0, 0]],
+  ["Decide after 24 hours", [0, 0, 1, 0, 0]],
+  ["Switch an AI agent off", [0, 0, 0, "own shop", 0]],
+  ["Manage staff logins", [0, 0, 0, "own shop", 0]],
+  ["Publish help documents", [0, 0, 0, "own shop", "every shop"]]];
+
+PEOPLE.forEach(([name, role], i) => {
+  const th = document.createElement("th");
+  th.scope = "col";
+  th.innerHTML = `<button type="button"><i aria-hidden="true">${name[0]}</i><b>${name}</b><span>${role}</span></button>`;
+  th.firstChild.onclick = () => choose(i);
+  $("people").append(th);
+});
+$("rights").innerHTML = RIGHTS.map(([what, who]) => `<tr><th scope="row">${what}</th>${who.map(w => w
+  ? `<td class="yes" aria-label="${w === 1 ? "Yes" : `Yes, ${w}`}">${CHECK}${w === 1 ? "" : `<small>${w}</small>`}</td>`
+  : '<td class="no" aria-label="No">–</td>').join("")}</tr>`).join("");
+function choose(i) {
+  document.querySelectorAll("#people button").forEach((b, n) => b.setAttribute("aria-pressed", n === i));
+  document.querySelectorAll("#rights tr").forEach(r => [...r.children].forEach((c, n) => c.classList.toggle("on", n === i + 1)));
+  const [name, role, job, can, cannot] = PEOPLE[i], items = x => `<ul>${x.map(t => `<li>${t}</li>`).join("")}</ul>`;
+  $("about").innerHTML = `<div><h3>${name}, ${role.toLowerCase()}</h3><p>${job}</p></div>
+    <div><h4 class="can">Can</h4>${items(can)}</div><div><h4 class="cannot">Can't</h4>${items(cannot)}</div>`;
+}
+choose(0);
+
+/* ---- follow a refund. The same limits as policies/*.cedar, for one refund on that day. */
+const AMOUNTS = [20, 46, 100, 200, 241.06, 500, 1000, 1635.75, 2500, 5000, 5200, 6000];
+const usd = n => "$" + n.toLocaleString("en-US", {minimumFractionDigits: n % 1 ? 2 : 0});
+let shop = "urban", agent = "on";
+function rule(amount, days) {
+  if (agent === "off") return "off";
+  if (shop === "urban" && days > 30) return "closed";
+  if (shop === "urban" && amount > 200) return "limit";
+  return amount > 5000 ? "safety" : "";
+}
+function draw() {
+  const amount = AMOUNTS[$("amount").value], days = +$("days").value, hours = +$("hours").value;
+  $("amount-out").textContent = usd(amount);
+  $("days-out").textContent = days === 1 ? "1 day ago" : `${days} days ago`;
+  $("hours-out").textContent = hours === 1 ? "1 hour" : `${hours} hours`;
+  const r = rule(amount, days), person = r === "limit" || r === "safety", late = hours >= 24;
+  $("wait-box").classList.toggle("off", !person); $("hours").disabled = !person;
+  const [headline, why] = r === "off" ? ["The support team takes over", "Ada switched the refund agent off, in this shop only. It stops at once, and Chen's chat goes to the inbox of Amy and Sam."]
+    : r === "closed" ? ["Refused", "Urban Nest takes returns for 30 days after delivery. Nobody can approve past this rule, not even Sam."]
+    : !person ? ["Paid without a person", shop === "urban" ? "It is within Urban Nest's $200 limit, so the rules allow it. All refunds of the last 24 hours count together."
+        : "Everyday Store has no limit of its own. Only the platform's safety limit of $5,000 applies."]
+    : [late ? "Only Sam can decide" : "Amy or Sam decides",
+       (r === "limit" ? "It is above Urban Nest's $200 limit" : "It is above the safety limit of $5,000 that every shop has")
+       + (late ? ". Nobody answered for 24 hours, so it moved up to the senior approver." : ", so a person has to approve it.")];
+  $("headline").textContent = headline; $("why").textContent = why;
+  const steps = r === "off" ? [
+    ["person", "Chen", "Asks for a refund", CHECK],
+    ["stop", "Refund agent", "Switched off", CROSS],
+    ["skip", "Rules in code", "Not reached", DASH],
+    ["person", "Amy or Sam", "Answers the chat", DOTS],
+    ["skip", "Payment", "Nothing is paid", DASH]] : [
+    ["person", "Chen", "Asks, and says yes", CHECK],
+    ["ai", "Refund agent", "Asks for the refund. It cannot decide", CHECK],
+    r === "closed" ? ["stop", "Rules in code", "Say no", CROSS] : ["code", "Rules in code", person ? "Ask for a person" : "Say yes", CHECK],
+    r === "closed" ? ["skip", "Approver", "Never asked", DASH] : !person ? ["skip", "Approver", "Not needed", DASH]
+      : ["person", late ? "Sam" : "Amy or Sam", late ? "Senior approver" : "First one to answer", DOTS],
+    r === "closed" ? ["skip", "Payment", "No refund", DASH] : person ? ["wait", "Payment", "Only after a yes", DASH] : ["paid", "Payment", `${usd(amount)} back to Chen`, CHECK]];
+  $("path").innerHTML = steps.map(([k, b, s, icon]) => `<li class="${k}">${icon}<b>${b}</b><span>${s}</span></li>`).join("");
+}
+$("amount").max = AMOUNTS.length - 1; $("amount").value = AMOUNTS.indexOf(1635.75);
+["amount", "days", "hours"].forEach(id => $(id).addEventListener("input", draw));
+const choice = (id, set) => { $(id).onclick = e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  set(b.dataset[id]);
+  [...$(id).children].forEach(x => x.setAttribute("aria-pressed", x === b));
+  draw();
+}; };
+choice("shop", v => { shop = v; });
+choice("agent", v => { agent = v; });
+draw();
+
+/* ---- in the code */
+const CODE = [
+  ["The list of roles", "A login token with any other role is refused", "identity.py", 16],
+  ["Who decides on refunds", "Role, own request, moved up, already decided, reason", "approvals.py", 49],
+  ["The $200 limit and the 30 days", "Hard rules, outside the agents", "policies/urban-nest.cedar", 7],
+  ["What the shop admin manages", "Logins and roles, in their own shop only", "people.py", 49],
+  ["Who manages documents", "One shop for Ada, any shop for Pia", "documents.py", 57]];
+$("code").innerHTML = CODE.map(([what, how, file, line]) => `<li><b>${what}</b><span class="soft">${how}</span>
+  <a href="https://github.com/yashprogrammer/support-platform-course/blob/main/src/support_platform/${file}#L${line}"><code>${file}</code>, line ${line}</a></li>`).join("");
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "who-may-do-what": {
+    "src/support_platform/approvals.py": "60f10708960814c9",
+    "src/support_platform/documents.py": "21c0a3ad0b713aea",
+    "src/support_platform/helpdesk.py": "555e74d6aa1618a1",
+    "src/support_platform/identity.py": "d2945f2d80797046",
+    "src/support_platform/people.py": "35f626772350bc00",
+    "src/support_platform/policies/shared.cedar": "78114b7881538709",
+    "src/support_platform/policies/urban-nest.cedar": "2a13b03c2cc50fa5",
+    "src/support_platform/switches.py": "7bbfbca72bcc1008",
+    "src/support_platform/tenants.py": "cb69e9c89d888a09"
+  }
+}
