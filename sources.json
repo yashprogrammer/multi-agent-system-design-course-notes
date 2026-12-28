@@ -14,6 +14,13 @@
     "src/support_platform/toolgate.py": "41d8b1c6cda549f5",
     "src/support_platform/worker.py": "4b2dcf8777fe4db0"
   },
+  "three-agents": {
+    "src/support_platform/agents.py": "178945c28fbf8d03",
+    "src/support_platform/checks.py": "eb46eff7289376e9",
+    "src/support_platform/engine.py": "ca191c78155ae7a2",
+    "src/support_platform/shop.py": "fb9379ad969c5645",
+    "src/support_platform/toolgate.py": "41d8b1c6cda549f5"
+  },
   "who-may-do-what": {
     "src/support_platform/agents.py": "178945c28fbf8d03",
     "src/support_platform/approvals.py": "60f10708960814c9",

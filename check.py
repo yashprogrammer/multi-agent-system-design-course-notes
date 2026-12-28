@@ -1,7 +1,10 @@
+# /// script
+# dependencies = ["jedi==0.19.2"]
+# ///
 """Check the notes before they are published, and copy the code they show.
 
-    python3 check.py                       everything in order? which notes are out of date?
-    python3 check.py --accept <note>       this note was compared with today's code
+    uv run check.py                       everything in order? which notes are out of date?
+    uv run check.py --accept <note>       this note was compared with today's code
 
 A note names the code files it explains (in notes.js). We keep a fingerprint of
 each file in sources.json. When the code changes, the fingerprint no longer
@@ -10,6 +13,9 @@ fits, and the note is listed here as out of date.
 The code a note shows is never typed by hand. code/<note>.json says which block
 and which lines to explain, by their text. --accept copies them, with today's
 line numbers, from the main branch of the project into code/<note>.js.
+
+It also finds where the names in a block are defined. jedi, the tool many
+editors use for "go to definition", reads the project for that.
 """
 import hashlib
 import json
@@ -17,7 +23,13 @@ import pathlib
 import re
 import subprocess
 import sys
+import tempfile
 import textwrap
+
+try:
+    import jedi
+except ImportError:
+    sys.exit("Please run it like this: uv run check.py")
 
 HERE = pathlib.Path(__file__).resolve().parent
 CODE, PACKAGE = HERE.parent / "support-platform-course", "src/support_platform/"
@@ -29,6 +41,39 @@ def source(path: str) -> str | None:
     """A file as it is on the project's main branch, whatever is checked out."""
     r = subprocess.run(["git", "-C", str(CODE), "show", f"main:{path}"], capture_output=True, text=True)
     return r.stdout if r.returncode == 0 else None
+
+
+def checkout(folder: str) -> pathlib.Path:
+    """The code of the main branch in a folder, so that jedi can read all of it."""
+    tar = subprocess.run(["git", "-C", str(CODE), "archive", "main", PACKAGE], capture_output=True, check=True).stdout
+    subprocess.run(["tar", "x", "-C", folder], input=tar, check=True)
+    return pathlib.Path(folder).resolve() / PACKAGE
+
+
+def definitions(package: pathlib.Path, block: dict) -> list[dict]:
+    """Where the functions, classes and constants used in this block are defined.
+    Left out: what the block defines itself, and names with more than one place."""
+    if not block["file"].endswith(".py"):
+        return []
+    script = jedi.Script(path=package / block["file"], project=jedi.Project(package.parent.parent, sys_path=[str(package.parent)], smart_sys_path=False))
+    shown, found = {no for no, _ in block["code"]}, {}
+    for n in script.get_names(all_scopes=True, references=True, definitions=False):
+        if n.line not in shown or n.name in found:
+            continue
+        places = {}
+        for d in n.goto(follow_imports=True):
+            constant = d.type == "statement" and d.name[0].isupper() and d.parent().type == "module"
+            if d.module_path and package in d.module_path.parents and (d.type in ("function", "class", "property") or constant):
+                places[d.module_path, d.line] = d
+        if len(places) != 1:
+            continue
+        d, = places.values()
+        file, (end, column) = str(d.module_path.relative_to(package)), d.get_definition_end_position()
+        end -= column == 0                             # it ends before this line begins
+        if file == block["file"] and block["from"] <= d.line <= block["to"]:
+            continue
+        found[n.name] = {"name": n.name, "file": file, "from": d.line, "to": end if end - d.line < 25 else d.line}
+    return list(found.values())
 
 
 def excerpt(x: dict) -> dict:
@@ -63,7 +108,7 @@ def excerpt(x: dict) -> dict:
             "code": [[start + 1 + n, line] for n, line in enumerate(plain) if start + n not in skipped]}
 
 
-def main() -> int:
+def main(package: pathlib.Path) -> int:
     course = json.loads((HERE / "notes.js").read_text().removeprefix("window.COURSE = ").strip().rstrip(";"))
     kept = HERE / "sources.json"
     seen = json.loads(kept.read_text()) if kept.exists() else {}
@@ -85,7 +130,7 @@ def main() -> int:
             continue
         blocks = json.loads(spec.read_text())
         try:
-            code = "window.CODE = " + json.dumps([excerpt(x) for x in blocks], indent=1, ensure_ascii=False) + ";\n"
+            code = "window.CODE = " + json.dumps([{**b, "defs": definitions(package, b)} for b in map(excerpt, blocks)], indent=1, ensure_ascii=False) + ";\n"
         except ValueError as e:
             wrong.append(f"{name}: {e}")
             continue
@@ -113,4 +158,5 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    with tempfile.TemporaryDirectory() as folder:
+        sys.exit(main(checkout(folder)))

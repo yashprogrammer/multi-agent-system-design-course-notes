@@ -9,12 +9,14 @@
 .mapbox{overflow-x:auto;margin-bottom:.7em}
 .map{display:block;width:100%;min-width:860px;height:auto;font-family:Figtree,system-ui,sans-serif}
 .map text{fill:var(--ink);text-anchor:middle}.map .t{font-size:16.5px;font-weight:650}.map .s{font-size:13.5px;fill:var(--soft)}
-.node{cursor:pointer;outline:none;transition:opacity .2s}.node rect{fill:var(--sunk);stroke:var(--line-strong);stroke-width:1.2}
-.node.person rect{fill:var(--person-tint);stroke:var(--person)}.node.ai rect{fill:var(--ai-tint);stroke:var(--ai)}
-.node.rules rect{fill:var(--ink);stroke:var(--ink)}.node.rules .t{fill:#fff}.node.rules .s{fill:#c3cad6}
-.node.outside rect{stroke-dasharray:5 4}
-.node:hover rect{stroke-width:2.4}.node:focus-visible rect,.node.on rect{stroke-width:3.4}
-.node.rules:focus-visible rect,.node.rules.on rect{stroke:var(--mark-deep)}
+.node{cursor:pointer;outline:none;transition:opacity .2s}.node>rect{fill:var(--sunk);stroke:var(--line-strong);stroke-width:1.2}
+.node.person>rect{fill:var(--person-tint);stroke:var(--person)}.node.ai>rect{fill:var(--ai-tint);stroke:var(--ai)}
+.node.rules>rect{fill:var(--ink);stroke:var(--ink)}.node.rules .t{fill:#fff}.node.rules .s{fill:#c3cad6}
+.node.outside>rect{stroke-dasharray:5 4}
+.node:hover>rect{stroke-width:2.4}.node:focus-visible>rect,.node.on>rect{stroke-width:3.4}
+.node.rules:focus-visible>rect,.node.rules.on>rect{stroke:var(--mark-deep)}
+.i{fill:none;stroke:var(--soft);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.person .i{stroke:var(--person-ink)}.ai .i{stroke:var(--ai)}.rules .i{stroke:#fff}
 .group{fill:none;stroke:var(--line);stroke-width:1.5}
 .edge{fill:none;stroke:var(--line-strong);stroke-width:1.5;transition:opacity .2s}
 .inner{stroke:var(--line-strong);stroke-width:1.2}
@@ -56,32 +58,32 @@
 
 <section class="stage" data-view="code" data-name="In the code" hidden></section>
 
-<script src="../notes.js"></script><script src="../code/big-picture.js"></script><script src="../assets/note.js"></script><script src="../assets/code.js"></script>
+<script src="../notes.js"></script><script src="../code/big-picture.js"></script><script src="../assets/icons.js"></script><script src="../assets/note.js"></script><script src="../assets/stackblitz.js"></script><script src="../assets/code.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 
-/* ---- the parts. [x, y, width, height, look, title, lines below it, details] */
+/* ---- the parts. [x, y, width, height, look, title, lines below it, details, icon] */
 const NODES = {
-  customer: [0, 0, 130, 64, "person", "Customer", ["chat page"], "customer"],
-  staff: [0, 236, 130, 64, "person", "Shop staff", ["approve, set up"], "staff"],
-  api: [174, 0, 110, 300, "", "API", ["checks login,", "saves, answers", "at once"], "api"],
-  minute: [174, 336, 110, 64, "", "Clock", ["every minute"], "minute"],
-  db: [328, 0, 140, 400, "", "Database", ["chats and runs", "orders", "refunds", "approvals", "audit log", "outbox"], "db"],
-  qchat: [518, 0, 160, 64, "", "Chat queue", ["messages to answer"], "queues"],
-  gate: [518, 116, 160, 80, "rules", "Tool gate", ["rules in plain code"], "gate"],
-  qyes: [518, 236, 160, 64, "", "Approval queue", ["approved, emails"], "queues"],
-  qpay: [518, 336, 160, 64, "", "Payment queue", ["refunds to pay"], "queues"],
-  checks: [740, 10, 216, 44, "ai", "AI checks", [], "checks"],
-  boss: [740, 74, 216, 40, "ai", "Supervisor", [], "agents"],
-  orders: [740, 138, 68, 40, "ai", "Order", [], "agents"],
-  refunds: [814, 138, 68, 40, "ai", "Refund", [], "agents"],
-  helper: [888, 138, 68, 40, "ai", "Help", [], "agents"],
-  wyes: [728, 236, 240, 64, "", "Approval worker", ["carries out a person's yes"], "wyes"],
-  wpay: [728, 336, 240, 64, "", "Payment worker", ["pays each refund once"], "wpay"],
-  models: [1018, 22, 160, 64, "ai outside", "AI models", ["main and backup"], "models"],
-  help: [1018, 122, 160, 64, "", "Help documents", ["search"], "help"],
-  mail: [1018, 236, 160, 64, "outside", "Email", ["Resend"], "mail"],
-  bank: [1018, 336, 160, 64, "outside", "Bank", ["pretend"], "bank"]};
+  customer: [0, 0, 130, 64, "person", "Customer", ["chat page"], "customer", "user"],
+  staff: [0, 236, 130, 64, "person", "Shop staff", ["approve, set up"], "staff", "users"],
+  api: [174, 0, 110, 300, "", "API", ["checks login,", "saves, answers", "at once"], "api", "server"],
+  minute: [174, 336, 110, 64, "", "Clock", ["every minute"], "minute", "clock"],
+  db: [328, 0, 140, 400, "", "Database", ["chats and runs", "orders", "refunds", "approvals", "audit log", "outbox"], "db", "database"],
+  qchat: [518, 0, 160, 64, "", "Chat queue", ["messages to answer"], "queues", "messages-square"],
+  gate: [518, 116, 160, 80, "rules", "Tool gate", ["rules in plain code"], "gate", "shield-check"],
+  qyes: [518, 236, 160, 64, "", "Approval queue", ["approved, emails"], "queues", "stamp"],
+  qpay: [518, 336, 160, 64, "", "Payment queue", ["refunds to pay"], "queues", "credit-card"],
+  checks: [740, 10, 216, 40, "ai", "AI checks", [], "checks", "scan-search"],
+  boss: [740, 62, 216, 40, "ai", "Supervisor", [], "agents", "waypoints"],
+  orders: [740, 122, 68, 58, "ai", "Order", [], "agents", "package"],
+  refunds: [814, 122, 68, 58, "ai", "Refund", [], "agents", "undo-2"],
+  helper: [888, 122, 68, 58, "ai", "Help", [], "agents", "book-open"],
+  wyes: [728, 236, 240, 64, "", "Approval worker", ["carries out a person's yes"], "wyes", "badge-check"],
+  wpay: [728, 336, 240, 64, "", "Payment worker", ["pays each refund once"], "wpay", "banknote"],
+  models: [1018, 22, 160, 64, "ai outside", "AI models", ["main and backup"], "models", "sparkles"],
+  help: [1018, 122, 160, 64, "", "Help documents", ["search"], "help", "file-search"],
+  mail: [1018, 236, 160, 64, "outside", "Email", ["Resend"], "mail", "mail"],
+  bank: [1018, 336, 160, 64, "outside", "Bank", ["pretend"], "bank", "landmark"]};
 const EDGES = {
   "customer-api": ["M136 32H168", 2], "staff-api": ["M136 268H168", 2], "api-db": ["M290 150H322", 2], "minute-db": ["M284 368H322"],
   "db-qchat": ["M468 32H511"], "db-qyes": ["M468 268H511"], "db-qpay": ["M468 368H511"],
@@ -89,16 +91,21 @@ const EDGES = {
   "work-gate": ["M728 158H685"], "gate-db": ["M518 156H475"], "wyes-gate": ["M790 236V216H598V203"],
   "work-models": ["M974 54H1012", 2], "work-help": ["M974 154H1012", 2], "wyes-mail": ["M968 268H1011"], "wpay-bank": ["M968 368H1011"]};
 
+const pen = document.createElement("canvas").getContext("2d");
+const wideOf = t => { pen.font = "650 16.5px Figtree, system-ui, sans-serif"; return pen.measureText(t).width; };
 function drawMap(box, id) {
   const text = (x, y, t, c) => `<text x="${x}" y="${y}" class="${c}">${t}</text>`;
-  const node = ([key, [x, y, w, h, look, title, sub]]) => {
-    const step = 19, top = y + h / 2 - sub.length * step / 2 + 5.5;
-    return `<g class="node ${look}" data-n="${key}" ${id === "a" ? `role="button" tabindex="0" aria-label="${title}"` : ""}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/>${text(x + w / 2, top, title, "t")}${sub.map((s, i) => text(x + w / 2, top + 1 + step * (i + 1), s, "s")).join("")}</g>`;
+  const node = ([key, [x, y, w, h, look, title, sub, , icon]]) => {
+    /* the icon stands beside the title, or above it in a tall or narrow box */
+    const step = 19, above = h > 90 || w < 80, size = !above ? 18 : h > 90 ? 26 : 20;
+    const top = y + h / 2 - sub.length * step / 2 + (above ? size / 2 + 7 : 5.5), mid = x + w / 2;
+    const wide = above ? 0 : wideOf(title), at = above ? [mid - size / 2, top - size - 16] : [mid - (wide + size + 7) / 2, top - 15];
+    return `<g class="node ${look}" data-n="${key}" ${id === "a" ? `role="button" tabindex="0" aria-label="${title}"` : ""}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10"/><g class="i" transform="translate(${at}) scale(${size / 24})">${ICONS[icon]}</g>${text(above ? mid : mid + (size + 7) / 2, top, title, "t")}${sub.map((s, i) => text(mid, top + 1 + step * (i + 1), s, "s")).join("")}</g>`;
   };
   box.innerHTML = `<svg class="map ${id === "b" ? "follow" : ""}" viewBox="-3 -3 1184 406" role="group" aria-label="Map of the platform">
     <defs>${["", "on"].map(s => `<marker id="arrow${id}${s}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="${s ? 11 : 9}" markerHeight="${s ? 11 : 9}" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--${s ? "ink" : "line-strong"})"/></marker>`).join("")}</defs>
     <rect class="group" x="728" y="0" width="240" height="190" rx="14"/>
-    <path class="inner" fill="none" d="M848 114V126M774 138V126H922V138M848 126V138"/>
+    <path class="inner" fill="none" d="M848 102V122M774 122V112H922V122"/>
     ${Object.entries(EDGES).map(([k, [d, both]]) => `<path class="edge" data-e="${k}" d="${d}" marker-end="url(#arrow${id})" ${both ? `marker-start="url(#arrow${id})"` : ""}/>`).join("")}
     ${Object.entries(NODES).map(node).join("")}
     <g class="key">${[["person", "a person", 0], ["ai", "AI", 0], ["rules", "rules", 72], ["", "our code", 0], ["outside", "another company", 0]].map(([k, t, dx], i) => { const y = 318 + [0, 22, 22, 44, 66][i];
@@ -161,6 +168,8 @@ const TALES = [
     ["No second refund", "The agent asks for the same refund again. The gate finds the \"done\" mark and returns the old result.", ["refunds", "gate", "db"], ["work-gate", "gate-db"], "gate"]]]];
 
 /* ---- the first view */
+(async () => {
+await document.fonts.load("650 16.5px Figtree").catch(() => {});
 const lightParts = drawMap($("map-parts"), "a");
 function choose(key) {
   const part = NODES[key][7], [title, what, why, laptop, aws, code, link] = PARTS[part];
@@ -191,6 +200,7 @@ addEventListener("keydown", e => {                       /* the arrow keys help 
   if (e.key === "ArrowRight") move(1); else if (e.key === "ArrowLeft") move(-1);
 });
 step();
+})();
 </script>
 </body>
 </html>

@@ -77,7 +77,8 @@ window.CODE = [
     68,
     "        return who"
    ]
-  ]
+  ],
+  "defs": []
  },
  {
   "id": "own-orders",
@@ -153,6 +154,38 @@ window.CODE = [
     159,
     "    return order"
    ]
+  ],
+  "defs": [
+   {
+    "name": "Handoff",
+    "file": "identity.py",
+    "from": 31,
+    "to": 38
+   },
+   {
+    "name": "_get",
+    "file": "toolgate.py",
+    "from": 135,
+    "to": 140
+   },
+   {
+    "name": "NotPossible",
+    "file": "shop.py",
+    "from": 27,
+    "to": 28
+   },
+   {
+    "name": "_allowed",
+    "file": "toolgate.py",
+    "from": 122,
+    "to": 126
+   },
+   {
+    "name": "_refuse",
+    "file": "toolgate.py",
+    "from": 128,
+    "to": 132
+   }
   ]
  },
  {
@@ -264,6 +297,38 @@ window.CODE = [
     61,
     "        raise NotPossible(\"Give a reason, because the customer will see it.\")"
    ]
+  ],
+  "defs": [
+   {
+    "name": "Principal",
+    "file": "identity.py",
+    "from": 24,
+    "to": 27
+   },
+   {
+    "name": "NotAllowed",
+    "file": "identity.py",
+    "from": 19,
+    "to": 20
+   },
+   {
+    "name": "get",
+    "file": "ports.py",
+    "from": 45,
+    "to": 45
+   },
+   {
+    "name": "shop",
+    "file": "keys.py",
+    "from": 10,
+    "to": 11
+   },
+   {
+    "name": "NotPossible",
+    "file": "shop.py",
+    "from": 27,
+    "to": 28
+   }
   ]
  },
  {
@@ -340,7 +405,8 @@ window.CODE = [
     17,
     "when { context has days_since_delivery && context.days_since_delivery > 30 };"
    ]
-  ]
+  ],
+  "defs": []
  },
  {
   "id": "late",
@@ -424,6 +490,62 @@ window.CODE = [
     110,
     "    return len(late)"
    ]
+  ],
+  "defs": [
+   {
+    "name": "due",
+    "file": "ports.py",
+    "from": 48,
+    "to": 48
+   },
+   {
+    "name": "stamp",
+    "file": "clock.py",
+    "from": 25,
+    "to": 27
+   },
+   {
+    "name": "now",
+    "file": "clock.py",
+    "from": 10,
+    "to": 11
+   },
+   {
+    "name": "TENANTS",
+    "file": "tenants.py",
+    "from": 31,
+    "to": 34
+   },
+   {
+    "name": "HOUR",
+    "file": "approvals.py",
+    "from": 22,
+    "to": 22
+   },
+   {
+    "name": "write",
+    "file": "ports.py",
+    "from": 49,
+    "to": 49
+   },
+   {
+    "name": "Put",
+    "file": "ports.py",
+    "from": 25,
+    "to": 27
+   },
+   {
+    "name": "ops",
+    "file": "journal.py",
+    "from": 59,
+    "to": 68
+   },
+   {
+    "name": "Conflict",
+    "file": "ports.py",
+    "from": 20,
+    "to": 21
+   }
   ]
  },
  {
@@ -520,6 +642,38 @@ window.CODE = [
     114,
     "    return p"
    ]
+  ],
+  "defs": [
+   {
+    "name": "Principal",
+    "file": "identity.py",
+    "from": 24,
+    "to": 27
+   },
+   {
+    "name": "NotAllowed",
+    "file": "identity.py",
+    "from": 19,
+    "to": 20
+   },
+   {
+    "name": "STAFF_ROLES",
+    "file": "people.py",
+    "from": 23,
+    "to": 23
+   },
+   {
+    "name": "NotPossible",
+    "file": "shop.py",
+    "from": 27,
+    "to": 28
+   },
+   {
+    "name": "list",
+    "file": "people.py",
+    "from": 63,
+    "to": 68
+   }
   ]
  },
  {
@@ -588,6 +742,32 @@ window.CODE = [
     65,
     "    return who.tenant"
    ]
+  ],
+  "defs": [
+   {
+    "name": "Principal",
+    "file": "identity.py",
+    "from": 24,
+    "to": 27
+   },
+   {
+    "name": "TENANTS",
+    "file": "tenants.py",
+    "from": 31,
+    "to": 34
+   },
+   {
+    "name": "NotPossible",
+    "file": "shop.py",
+    "from": 27,
+    "to": 28
+   },
+   {
+    "name": "NotAllowed",
+    "file": "identity.py",
+    "from": 19,
+    "to": 20
+   }
   ]
  },
  {
@@ -640,6 +820,26 @@ window.CODE = [
     259,
     "        raise AgentOff(name)"
    ]
+  ],
+  "defs": [
+   {
+    "name": "open_handoff",
+    "file": "identity.py",
+    "from": 73,
+    "to": 74
+   },
+   {
+    "name": "is_off",
+    "file": "switches.py",
+    "from": 17,
+    "to": 18
+   },
+   {
+    "name": "AgentOff",
+    "file": "switches.py",
+    "from": 13,
+    "to": 14
+   }
   ]
  }
 ];

@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The three agents</title>
+<link rel="icon" href="../assets/logo.svg"><link rel="stylesheet" href="../assets/theme.css">
+<style>
+.stage{padding-block:1.1em}
+.i{width:1.35em;height:1.35em;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* the agents: two sets of tools that overlap, and one on its own */
+.sets{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr .3fr 1fr;column-gap:1.3em;grid-template-rows:auto 1fr}
+.set{grid-row:1/3;border:2px solid var(--ai);border-radius:18px;background:#2f4be00f;transition:border-width .1s}
+.set.order{grid-column:1/3;margin-right:-.65em}.set.refund{grid-column:2/4;margin-left:-.65em}.set.help{grid-column:5}
+.set.on{box-shadow:0 0 0 2px var(--ai)}
+.head{grid-row:1;position:relative;display:flex;align-items:center;gap:.6em;margin:.75em .75em .55em;padding:.35em .6em;border:0;border-radius:10px;background:none;text-align:left;min-height:3.4em}
+.head b{display:block;font-size:1.12em;line-height:1.2}.head span span{display:block;font-size:.88em;line-height:1.25;color:var(--soft)}
+.head .i{width:1.7em;height:1.7em;color:var(--ai)}
+button.head:hover{background:#ffffffa0}button.head[aria-pressed=true]{background:var(--ai);color:#fff}
+button.head[aria-pressed=true] .i,button.head[aria-pressed=true] span span{color:#fff}
+.tools{grid-row:2;position:relative;display:grid;align-content:start;gap:.35em;margin:0 .75em .85em;padding:0;list-style:none}
+.tools button{display:flex;align-items:center;gap:.6em;width:100%;min-height:2.35em;padding:.2em .7em;border:1px solid var(--line-strong);border-radius:9px;background:var(--sheet);text-align:left;font-weight:600;font-size:.96em}
+.tools button:hover{border-color:var(--ai)}.tools button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.tools .i{color:var(--ai)}.tools [aria-pressed=true] .i{color:#fff}
+.tools .mine{border-color:var(--ai)}
+.about{flex:1;display:grid;grid-template-columns:1.1fr 1.1fr 1fr;gap:.4em 2em;align-content:start;margin-top:1em;padding:.9em 1.2em;border-radius:12px;background:var(--sunk);min-height:9.4em}
+.about h2{font-size:1.3em}.about h3{font-size:.95em;margin-bottom:.2em}.about p,.about ul{font-size:.95em;line-height:1.4}.about h2+p{margin-top:.35em}
+.about ul{margin:0;padding:0;list-style:none}.about a{font-weight:600}.about code{overflow-wrap:anywhere}
+
+/* who answers? */
+.who{flex:1;display:grid;grid-template-columns:18em minmax(0,1fr);gap:1.8em}
+.asks{display:grid;gap:.5em;align-content:start}
+.asks h2{font-size:1.1em;margin-bottom:.1em}
+.asks button{padding:.6em .9em;border:1.5px solid transparent;border-radius:14px 14px 14px 4px;background:var(--person-tint);text-align:left;font-weight:550;line-height:1.3}
+.asks button:hover{border-color:var(--person)}.asks button[aria-pressed=true]{background:var(--person);border-color:var(--person)}
+.way{display:flex;flex-direction:column;min-width:0}
+.mapbox{overflow-x:auto}
+.map{display:block;width:100%;min-width:640px;height:auto;font-family:Figtree,system-ui,sans-serif}
+.map text{fill:var(--ink);font-size:16px;font-weight:650}
+.map .n>rect{fill:var(--sunk);stroke:var(--line-strong);stroke-width:1.2}
+.map .person>rect{fill:var(--person-tint);stroke:var(--person)}.map .ai>rect{fill:var(--ai-tint);stroke:var(--ai)}
+.map .n .i{color:var(--soft)}.map .ai .i{color:var(--ai)}.map .person .i{color:var(--person-ink)}
+.map .n{transition:opacity .2s}.map .n:not(.on){opacity:.3}.map .n.on>rect{stroke-width:2.6}
+.edge{fill:none;stroke:var(--line);stroke-width:2}
+.edge.on{stroke:var(--ink);stroke-width:3;stroke-dasharray:9 6;animation:go .7s linear infinite}
+@keyframes go{to{stroke-dashoffset:-15}}
+.told{flex:1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:.4em 1.8em;align-content:start;margin-top:.8em;padding:1em 1.2em;border-radius:12px;background:var(--sunk)}
+.told h3{font-size:1em;margin-bottom:.4em}.told ol{margin:0;padding:0;list-style:none;display:grid;gap:.42em}
+.told li{display:grid;grid-template-columns:1.7em 1fr;gap:.1em .5em;line-height:1.36;font-size:.96em}
+.told li>i{grid-row:1/3;display:grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:var(--ink);color:#fff;font:700 .82em/1 Figtree,system-ui,sans-serif}
+.told li.ai>i{background:var(--ai)}.told li.person>i{background:var(--person);color:var(--ink)}
+.told q{display:block;padding:.6em .9em;border-radius:14px 14px 4px 14px;background:var(--ai-tint);font-size:.94em;line-height:1.38;quotes:none}
+.told .cost{margin-top:.8em;font-size:.94em}.told .cost b{font-size:1.5em;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.told .soft{font-size:.86em;margin-top:.3em}.told a{font-weight:600;white-space:nowrap}
+@media(max-width:900px){
+  .who,.told,.about{grid-template-columns:minmax(0,1fr)}
+  .sets{display:flex;flex-direction:column}.set{display:none}.head{margin:.9em 0 .4em;border:1.5px solid var(--ai)}div.head{border-color:transparent;padding-left:0}.tools{margin:0}
+}
+</style>
+</head>
+<body>
+<section class="stage" data-view="agents" data-name="The agents">
+  <div class="sets" id="sets">
+    <div class="set order" aria-hidden="true"></div><div class="set refund" aria-hidden="true"></div><div class="set help" aria-hidden="true"></div>
+  </div>
+  <div class="about" id="about" aria-live="polite"></div>
+</section>
+
+<section class="stage" data-view="who" data-name="Who answers?" hidden>
+  <div class="who">
+    <div class="asks" id="asks"><h2>Pick a question</h2></div>
+    <div class="way">
+      <div class="mapbox"><svg class="map" id="map" viewBox="0 0 880 236" role="img" aria-label="The way of the chosen question through the platform"></svg></div>
+      <div class="told" id="told" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="stage" data-view="code" data-name="In the code" hidden></section>
+
+<script src="../notes.js"></script><script src="../code/three-agents.js"></script><script src="../assets/icons.js"></script><script src="../assets/note.js"></script><script src="../assets/stackblitz.js"></script><script src="../assets/code.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const icon = name => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
+
+/* ---- the agents and their tools. Checked against agents.py, shop.py and toolgate.py. */
+const AGENTS = {
+  order: {name: "Order agent", icon: "package", short: "Parcels, products, changes", col: 1,
+    what: "Answers questions about orders, parcels and products, and changes an order that isn't shipped yet.",
+    asks: ["Where is my parcel?", "Send it to my other address", "Is this lamp in stock in white?"],
+    cant: "It can't cancel, return or refund anything. That is the refund agent's job.", code: ["order-tools", "See its own tools in the code"]},
+  both: {name: "Six shared tools", icon: "users", short: "Only looking, no changes", col: 2,
+    what: "The order and the refund agent both have to look before they change something, so both have these.",
+    asks: ["Which orders do I have?", "How much do I get back?", "Is it in stock in white?"],
+    last: "Why sharing is safe", cant: "None of the six can change an order or move money. Each change belongs to one agent only.", code: ["tools", "See who has which tools"]},
+  refund: {name: "Refund agent", icon: "undo-2", short: "Everything that sends money back", col: 3,
+    what: "Cancels an order before shipping, and returns or exchanges it after delivery.",
+    asks: ["Cancel my order", "Return the tea kettle", "Swap this for a bigger size"],
+    cant: "It can't approve a refund. Above the limit a person decides.", code: ["refund-tools", "See its own tools in the code"]},
+  help: {name: "Help agent", icon: "book-open", short: "Questions about the shop", col: 5,
+    what: "Reads the shop's help articles and answers from them, with the article's title.",
+    asks: ["Return the shoes, <b>and how do I clean the tea kettle?</b>"],
+    cant: "It can't see any order. And a simple general question doesn't need it: the platform answers that without agents.", code: ["help", "See how it works in the code"]}};
+const TOOLS = [
+  ["order", "Change the items", "pencil-line", "modify_pending_order_items", "Swaps items for another size or colour of the same product.", "Make the shirt a size M", "Only before shipping, and only once per order.", "order-rules"],
+  ["order", "Change the payment", "credit-card", "modify_pending_order_payment", "Pays the order with another card or gift card on the account.", "Use my gift card instead", "Only before shipping, and only once per order.", "order-rules"],
+  ["order", "Change the delivery address", "truck", "modify_pending_order_address", "Sends one order to another address.", "Send it to my other address", "Only before shipping.", "order-rules"],
+  ["order", "Change the default address", "house", "modify_user_address", "Changes the address on the account, for later orders.", "I moved, please save my new address", "Orders already placed keep their old address.", "order-tools"],
+  ["both", "Look at the account", "user", "get_my_profile", "Shows the customer's order numbers, address and payment methods.", "Which orders do I have?", "The agent sees labels such as [credit card 1], never the real card or address.", "look"],
+  ["both", "Look at an order", "package", "get_order_details", "Shows the items, prices, status and payment of one order.", "What did I order last week?", "Only the customer's own orders. Any other order looks as if it doesn't exist.", "look"],
+  ["both", "Find a product", "search", "find_products", "Searches the shop's products by name.", "Do you sell desk lamps?", "It only looks.", "look"],
+  ["both", "See the options", "tag", "get_product_details", "Shows sizes, colours, prices and stock of one product.", "Is it in stock in white?", "It only looks.", "look"],
+  ["both", "Track the parcel", "map-pin", "track_parcel", "Asks the courier company where the parcel is.", "Where is my parcel?", "The courier is another company, so its text is checked for hidden instructions.", "look"],
+  ["both", "Calculate", "calculator", "calculate", "Works out a total or a price difference.", "How much do I get back?", "AI models make mistakes with sums. So the agents must use this, or the reply is refused.", "look"],
+  ["refund", "Cancel an order", "x", "cancel_pending_order", "Cancels the whole order and pays it back.", "Cancel my order", "Only before shipping. The reason must be 'no longer needed' or 'ordered by mistake'.", "refund-rules"],
+  ["refund", "Return items", "undo-2", "return_delivered_order_items", "Takes items back and refunds them.", "Return the tea kettle", "Only after delivery, and only once per order.", "refund-rules"],
+  ["refund", "Exchange items", "arrow-left-right", "exchange_delivered_order_items", "Swaps an item for another option of the same product.", "Swap this for a bigger size", "Only after delivery, and only once per order.", "refund-rules"],
+  ["refund", "Ask a person to approve", "stamp", "request_refund_approval", "Sends a refund to a person who may approve it.", "Return my $938.92 tablet", "Only after the shop's limit stopped the refund.", "refund-tools"],
+  ["help", "Search the help articles", "file-search", "search_help", "Finds the articles that fit the question.", "How do I clean the tea kettle?", "If the articles don't answer the question, the agent has to say so.", "search"]];
+
+const sets = $("sets");
+for (const [id, a] of Object.entries(AGENTS)) {
+  group(id, a.col, `<button type="button" class="head" data-agent="${id}">${icon(a.icon)}<span><b>${a.name}</b><span>${a.short}</span></span></button>`);
+}
+function group(owner, col, head) {
+  sets.insertAdjacentHTML("beforeend", `${head}<ul class="tools">${TOOLS.map((t, i) => t[0] !== owner ? "" : `<li><button type="button" data-tool="${i}"${owner === "both" ? "" : ' class="mine"'}>${icon(t[2])}${t[1]}</button></li>`).join("")}</ul>`);
+  [...sets.children].slice(-2).forEach(e => { e.style.gridColumn = col; });
+}
+const see = (id, words) => `<p style="margin-top:.5em"><a href="#code/${id}">${words}</a></p>`;
+function choose(agent, tool) {
+  sets.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", tool === undefined ? b.dataset.agent === agent : b.dataset.tool === String(tool)));
+  const t = TOOLS[tool], who = t ? t[0] : agent;
+  for (const id of ["order", "refund", "help"]) sets.querySelector(".set." + id).classList.toggle("on", who === id || (who === "both" && id !== "help"));
+  if (!t) {
+    const a = AGENTS[agent];
+    $("about").innerHTML = `<div><h2>${a.name}</h2><p>${a.what}</p></div>
+      <div><h3>Customers ask</h3><ul>${a.asks.map(q => `<li>“${q}”</li>`).join("")}</ul></div>
+      <div><h3>${a.last || "What it can't do"}</h3><p>${a.cant}</p>${see(...a.code)}</div>`;
+    return;
+  }
+  const change = t[0] === "order" || t[0] === "refund";
+  $("about").innerHTML = `<div><h2>${t[1]}</h2><p>${t[4]}</p><p><code>${t[3]}</code></p></div>
+    <div><h3>For example</h3><p>“${t[5]}”</p><p class="soft" style="margin-top:.4em">${change ? "The customer sees the exact change and must say yes first." : "Nothing changes, so nobody has to say yes."}</p></div>
+    <div><h3>The limit</h3><p>${t[6]}</p>${see(t[7], "See the code")}</div>`;
+}
+sets.onclick = e => {
+  const b = e.target.closest("button");
+  if (b) b.dataset.agent ? choose(b.dataset.agent) : choose(null, +b.dataset.tool);
+};
+choose("order");
+
+/* ---- who answers? Real runs of branch 20 on 28 December 2026, with the demo shop Urban Nest,
+   gpt-6.2-sol for the agents and gpt-6-luna for the checks. Tokens are those of the agents' model. */
+const NODES = {
+  ask: ["Question", "user", 2, 92, 122, "person"], sort: ["Sorting check", "scan-search", 158, 92, 160, "ai"],
+  boss: ["Supervisor", "waypoints", 408, 92, 144, "ai"],
+  order: ["Order agent", "package", 230, 4, 152, "ai"], refund: ["Refund agent", "undo-2", 400, 4, 160, "ai"], help: ["Help agent", "book-open", 578, 4, 144, "ai"],
+  short: ["Search + one AI call", "sparkles", 372, 182, 216, "ai"],
+  check: ["Answer check", "shield-check", 594, 92, 160, "ai"], reply: ["Reply", "mail", 780, 92, 98, "person"]};
+const EDGES = {"ask-sort": "M124 118H158", "sort-boss": "M318 118H408", "boss-check": "M552 118H594", "check-reply": "M754 118H780",
+  "boss-order": "M436 92C436 70 306 80 306 56", "boss-refund": "M480 92V56", "boss-help": "M524 92C524 70 650 80 650 56",
+  "sort-short": "M238 144V198Q238 208 248 208H372", "short-check": "M588 208H664Q674 208 674 198V144"};
+const RUNS = [
+  {q: "How do I clean my tea kettle?", way: ["short"], tokens: 261,
+   steps: [["ai", "Sorting check", "A general question. So <b>no agent</b> is used.", "sort"], ["ai", "Search + one AI call", "Finds the article “Tea Kettle care” and writes the answer from it.", "faq"], ["ai", "Answer check", "The article supports the answer."]],
+   reply: "Boil equal parts water and white vinegar in your tea kettle for 10 minutes, then rinse it twice. [Tea Kettle care: Cleaning] Repeat once a month. [Tea Kettle care: Cleaning]"},
+  {q: "Where is my parcel?", way: ["order"], tokens: 38684,
+   steps: [["ai", "Sorting check", "About this customer's own order.", "sort"], ["ai", "Order agent", "Looks at the account and all four orders, then tracks four parcels.", "look"], ["ai", "Answer check", "The reply matches what the tools said."]],
+   reply: "The courier marked all four parcels as delivered and noted that each was left in the parcel locker. …"},
+  {q: "Send order #W6779827 to the address of my other order #W9552705", way: ["order"], tokens: 16064,
+   steps: [["ai", "Sorting check", "About this customer's own order.", "sort"], ["ai", "Order agent", "Looks at both orders and prepares the new address.", "order-tools"], ["person", "The customer", "Sees the exact address and says yes."], ["ai", "Answer check", "The reply matches what was done."]],
+   reply: "Order #W6779827 will now ship to 211 Cedar Avenue, Suite 570, San Jose, CA, 95156, the same address as order #W9552705."},
+  {q: "Return the tea kettle, please", way: ["refund"], tokens: 24533,
+   steps: [["ai", "Sorting check", "About this customer's own order.", "sort"], ["ai", "Refund agent", "Finds the order with the kettle and prepares the return.", "refund-tools"], ["person", "The customer", "Sees “refund $94.01 to your Mastercard” and says yes."], ["ai", "Answer check", "The reply matches what was done."]],
+   reply: "Your return for the tea kettle from order #W8595443 has been requested. You’ll receive an email with return instructions, and the $94.01 refund will go to Mastercard ending 2732."},
+  {q: "Return the tablet from order #W3508684", way: ["refund"], tokens: 17547,
+   steps: [["ai", "Sorting check", "About this customer's own order.", "sort"], ["ai", "Refund agent", "Tries to return the tablet for $938.92.", "refund-tools"], ["", "The rules", "Above the shop's $200 limit, so a person has to approve."], ["ai", "Refund agent", "Uses its fourth tool: ask a person to approve."], ["person", "The customer", "Agrees to send the request."], ["ai", "Answer check", "The reply doesn't claim a refund that didn't happen."]],
+   reply: "I’ve requested approval to return the tablet from order #W3508684 and refund $938.92 to Mastercard ending 2732. The refund hasn’t been issued yet. …"},
+  {q: "Return the running shoes, and how do I clean the tea kettle?", way: ["refund", "help"], tokens: 27539,
+   steps: [["ai", "Sorting check", "Two things, and one is about an order. So the agents take both.", "sort"], ["ai", "Refund agent", "Goes first: finds the order and prepares the return.", "refund-tools"], ["person", "The customer", "Sees “refund $147.05” and says yes."], ["ai", "Help agent", "Then: searches the help articles for the kettle.", "help"], ["ai", "Answer check", "Both parts of the reply match what the agents found."]],
+   reply: "Your return was requested for the running shoes from order #W8595443. … To clean your tea kettle, boil equal parts water and white vinegar for 10 minutes, then rinse it twice. …"}];
+
+RUNS.forEach((r, i) => { $("asks").insertAdjacentHTML("beforeend", `<button type="button" data-run="${i}">${r.q}</button>`); });
+$("asks").insertAdjacentHTML("beforeend", `<p class="soft" style="font-size:.9em;margin-top:.3em">When the sorting check isn't sure, a person answers. “How do I clean <b>this</b> kettle?” had that result. <a href="#code/unsure">Code</a></p>`);
+$("map").innerHTML = Object.entries(EDGES).map(([id, d]) => `<path class="edge" data-e="${id}" d="${d}"/>`).join("")
+  + Object.entries(NODES).map(([id, [name, ic, x, y, w, kind]]) => `<g class="n ${kind}" data-n="${id}" transform="translate(${x},${y})"><rect width="${w}" height="52" rx="12"/><g class="i" transform="translate(12,15) scale(.92)">${ICONS[ic]}</g><text x="42" y="32">${name}</text></g>`).join("");
+function run(i) {
+  const r = RUNS[i], skip = r.way[0] === "short";
+  document.querySelectorAll("#asks button").forEach((b, n) => b.setAttribute("aria-pressed", n === i));
+  const on = new Set(["ask", "sort", "check", "reply", ...r.way, ...(skip ? [] : ["boss"])]);
+  const lines = new Set(["ask-sort", "check-reply", ...(skip ? ["sort-short", "short-check"] : ["sort-boss", "boss-check", ...r.way.map(a => "boss-" + a)])]);
+  $("map").querySelectorAll("[data-n]").forEach(n => n.classList.toggle("on", on.has(n.dataset.n)));
+  $("map").querySelectorAll("[data-e]").forEach(e => e.classList.toggle("on", lines.has(e.dataset.e)));
+  $("told").innerHTML = `<div><h3>What happens</h3><ol>${r.steps.map(([k, who, what, code], n) => `<li class="${k}"><i>${n + 1}</i><span><b>${who}.</b> ${what}${code ? ` <a href="#code/${code}">Code</a>` : ""}</span></li>`).join("")}</ol></div>
+    <div><h3>The reply</h3><q>${r.reply}</q><p class="cost"><b>${r.tokens.toLocaleString("en-US")}</b> AI tokens</p><p class="soft">${skip ? "About 100 times fewer than the last question. Asked again, the saved answer is used." : "From a real run with the demo shop, 28 December 2026."}</p></div>`;
+}
+$("asks").onclick = e => { const b = e.target.closest("button"); if (b) run(+b.dataset.run); };
+run(0);
+</script>
+</body>
+</html>

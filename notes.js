@@ -32,6 +32,20 @@ window.COURSE = {
       ]
     },
     {
+      "file": "three-agents",
+      "title": "The three agents",
+      "summary": "What each agent is for, which tools it has, and which questions skip the agents.",
+      "module": "app",
+      "draft": true,
+      "sources": [
+        "src/support_platform/agents.py",
+        "src/support_platform/checks.py",
+        "src/support_platform/engine.py",
+        "src/support_platform/shop.py",
+        "src/support_platform/toolgate.py"
+      ]
+    },
+    {
       "file": "who-may-do-what",
       "title": "Who may do what",
       "summary": "The five roles in the app, and who decides on a refund.",

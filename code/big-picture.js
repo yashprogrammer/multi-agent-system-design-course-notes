@@ -57,6 +57,38 @@ window.CODE = [
     196,
     "    return {\"run_id\": run[\"id\"], \"conversation_id\": run[\"conversation_id\"]}"
    ]
+  ],
+  "defs": [
+   {
+    "name": "ChatIn",
+    "file": "api.py",
+    "from": 130,
+    "to": 133
+   },
+   {
+    "name": "Who",
+    "file": "api.py",
+    "from": 127,
+    "to": 127
+   },
+   {
+    "name": "P",
+    "file": "api.py",
+    "from": 113,
+    "to": 113
+   },
+   {
+    "name": "NotAllowed",
+    "file": "identity.py",
+    "from": 19,
+    "to": 20
+   },
+   {
+    "name": "start",
+    "file": "runs.py",
+    "from": 45,
+    "to": 69
+   }
   ]
  },
  {
@@ -125,6 +157,50 @@ window.CODE = [
     64,
     "        message(tenant, conversation[\"id\"], \"customer\", text))"
    ]
+  ],
+  "defs": [
+   {
+    "name": "run",
+    "file": "keys.py",
+    "from": 22,
+    "to": 23
+   },
+   {
+    "name": "now",
+    "file": "clock.py",
+    "from": 10,
+    "to": 11
+   },
+   {
+    "name": "write",
+    "file": "ports.py",
+    "from": 49,
+    "to": 49
+   },
+   {
+    "name": "Put",
+    "file": "ports.py",
+    "from": 25,
+    "to": 27
+   },
+   {
+    "name": "_queue",
+    "file": "runs.py",
+    "from": 79,
+    "to": 80
+   },
+   {
+    "name": "user",
+    "file": "keys.py",
+    "from": 14,
+    "to": 15
+   },
+   {
+    "name": "message",
+    "file": "journal.py",
+    "from": 26,
+    "to": 29
+   }
   ]
  },
  {
@@ -189,6 +265,50 @@ window.CODE = [
     28,
     "    return len(waiting)"
    ]
+  ],
+  "defs": [
+   {
+    "name": "Table",
+    "file": "ports.py",
+    "from": 44,
+    "to": 51
+   },
+   {
+    "name": "Queue",
+    "file": "ports.py",
+    "from": 74,
+    "to": 81
+   },
+   {
+    "name": "due",
+    "file": "ports.py",
+    "from": 48,
+    "to": 48
+   },
+   {
+    "name": "stamp",
+    "file": "clock.py",
+    "from": 25,
+    "to": 27
+   },
+   {
+    "name": "send",
+    "file": "ports.py",
+    "from": 77,
+    "to": 77
+   },
+   {
+    "name": "write",
+    "file": "ports.py",
+    "from": 49,
+    "to": 49
+   },
+   {
+    "name": "Delete",
+    "file": "ports.py",
+    "from": 31,
+    "to": 33
+   }
   ]
  },
  {
@@ -277,6 +397,50 @@ window.CODE = [
     109,
     "    except Conflict:"
    ]
+  ],
+  "defs": [
+   {
+    "name": "get",
+    "file": "runs.py",
+    "from": 75,
+    "to": 76
+   },
+   {
+    "name": "_park",
+    "file": "runs.py",
+    "from": 165,
+    "to": 173
+   },
+   {
+    "name": "stamp",
+    "file": "clock.py",
+    "from": 25,
+    "to": 27
+   },
+   {
+    "name": "now",
+    "file": "clock.py",
+    "from": 10,
+    "to": 11
+   },
+   {
+    "name": "write",
+    "file": "ports.py",
+    "from": 49,
+    "to": 49
+   },
+   {
+    "name": "Put",
+    "file": "ports.py",
+    "from": 25,
+    "to": 27
+   },
+   {
+    "name": "Conflict",
+    "file": "ports.py",
+    "from": 20,
+    "to": 21
+   }
   ]
  },
  {
@@ -359,6 +523,44 @@ window.CODE = [
     99,
     "    step = {\"messages\": [*_unanswered(snapshot), HumanMessage(text, id=run[\"id\"])]}"
    ]
+  ],
+  "defs": [
+   {
+    "name": "intake",
+    "file": "checks.py",
+    "from": 180,
+    "to": 181
+   },
+   {
+    "name": "_finish",
+    "file": "engine.py",
+    "from": 227,
+    "to": 247
+   },
+   {
+    "name": "REFUSAL",
+    "file": "engine.py",
+    "from": 38,
+    "to": 38
+   },
+   {
+    "name": "TO_PERSON",
+    "file": "engine.py",
+    "from": 39,
+    "to": 39
+   },
+   {
+    "name": "_faq",
+    "file": "engine.py",
+    "from": 142,
+    "to": 142
+   },
+   {
+    "name": "_unanswered",
+    "file": "engine.py",
+    "from": 250,
+    "to": 256
+   }
   ]
  },
  {
@@ -450,6 +652,86 @@ window.CODE = [
     173,
     "return self._finish(run, reply, config=config, kind=\"faq\", found=found, unsolved=bool(missing))"
    ]
+  ],
+  "defs": [
+   {
+    "name": "cached",
+    "file": "search.py",
+    "from": 249,
+    "to": 256
+   },
+   {
+    "name": "write",
+    "file": "ports.py",
+    "from": 49,
+    "to": 49
+   },
+   {
+    "name": "event",
+    "file": "journal.py",
+    "from": 32,
+    "to": 34
+   },
+   {
+    "name": "_finish",
+    "file": "engine.py",
+    "from": 227,
+    "to": 247
+   },
+   {
+    "name": "_questions",
+    "file": "engine.py",
+    "from": 175,
+    "to": 184
+   },
+   {
+    "name": "find",
+    "file": "search.py",
+    "from": 235,
+    "to": 246
+   },
+   {
+    "name": "evidence",
+    "file": "checks.py",
+    "from": 186,
+    "to": 191
+   },
+   {
+    "name": "model",
+    "file": "models.py",
+    "from": 127,
+    "to": 129
+   },
+   {
+    "name": "traced",
+    "file": "tracing.py",
+    "from": 40,
+    "to": 46
+   },
+   {
+    "name": "answer_unsupported",
+    "file": "checks.py",
+    "from": 196,
+    "to": 202
+   },
+   {
+    "name": "TO_PERSON",
+    "file": "engine.py",
+    "from": 39,
+    "to": 39
+   },
+   {
+    "name": "articles",
+    "file": "citations.py",
+    "from": 16,
+    "to": 18
+   },
+   {
+    "name": "remember",
+    "file": "search.py",
+    "from": 258,
+    "to": 263
+   }
   ]
  },
  {
@@ -526,6 +808,32 @@ window.CODE = [
     292,
     "    return str(out[\"messages\"][-1].text)       # only the report comes back"
    ]
+  ],
+  "defs": [
+   {
+    "name": "TEAM",
+    "file": "agents.py",
+    "from": 41,
+    "to": 49
+   },
+   {
+    "name": "Acting",
+    "file": "agents.py",
+    "from": 35,
+    "to": 38
+   },
+   {
+    "name": "open_handoff",
+    "file": "identity.py",
+    "from": 73,
+    "to": 74
+   },
+   {
+    "name": "sign_handoff",
+    "file": "identity.py",
+    "from": 70,
+    "to": 71
+   }
   ]
  },
  {
@@ -594,7 +902,8 @@ window.CODE = [
     236,
     "    \"knowledge_agent\": (\"search_help\",),"
    ]
-  ]
+  ],
+  "defs": []
  },
  {
   "id": "models",
@@ -709,6 +1018,44 @@ window.CODE = [
     177,
     "raise NoModel(\"; \".join(errors))"
    ]
+  ],
+  "defs": [
+   {
+    "name": "pick",
+    "file": "models.py",
+    "from": 67,
+    "to": 71
+   },
+   {
+    "name": "open",
+    "file": "models.py",
+    "from": 81,
+    "to": 82
+   },
+   {
+    "name": "_get",
+    "file": "models.py",
+    "from": 131,
+    "to": 134
+   },
+   {
+    "name": "record",
+    "file": "models.py",
+    "from": 84,
+    "to": 87
+   },
+   {
+    "name": "plain",
+    "file": "text.py",
+    "from": 10,
+    "to": 17
+   },
+   {
+    "name": "NoModel",
+    "file": "models.py",
+    "from": 57,
+    "to": 58
+   }
   ]
  },
  {
@@ -830,6 +1177,98 @@ window.CODE = [
     251,
     "                           chain=who.conversation_id, idempotency=(pk, done_key), who=who)"
    ]
+  ],
+  "defs": [
+   {
+    "name": "Handoff",
+    "file": "identity.py",
+    "from": 31,
+    "to": 38
+   },
+   {
+    "name": "Confirm",
+    "file": "toolgate.py",
+    "from": 59,
+    "to": 59
+   },
+   {
+    "name": "Vault",
+    "file": "privacy.py",
+    "from": 45,
+    "to": 45
+   },
+   {
+    "name": "run",
+    "file": "keys.py",
+    "from": 22,
+    "to": 23
+   },
+   {
+    "name": "digest",
+    "file": "keys.py",
+    "from": 46,
+    "to": 49
+   },
+   {
+    "name": "get",
+    "file": "ports.py",
+    "from": 45,
+    "to": 45
+   },
+   {
+    "name": "_plan",
+    "file": "toolgate.py",
+    "from": 255,
+    "to": 257
+   },
+   {
+    "name": "_allowed",
+    "file": "toolgate.py",
+    "from": 122,
+    "to": 126
+   },
+   {
+    "name": "_facts",
+    "file": "toolgate.py",
+    "from": 265,
+    "to": 270
+   },
+   {
+    "name": "needs_person",
+    "file": "gate.py",
+    "from": 55,
+    "to": 56
+   },
+   {
+    "name": "_propose",
+    "file": "toolgate.py",
+    "from": 376,
+    "to": 385
+   },
+   {
+    "name": "_refuse",
+    "file": "toolgate.py",
+    "from": 128,
+    "to": 132
+   },
+   {
+    "name": "_risky",
+    "file": "toolgate.py",
+    "from": 278,
+    "to": 285
+   },
+   {
+    "name": "_ask_customer",
+    "file": "toolgate.py",
+    "from": 290,
+    "to": 303
+   },
+   {
+    "name": "commit",
+    "file": "toolgate.py",
+    "from": 305,
+    "to": 305
+   }
   ]
  },
  {
@@ -894,6 +1333,32 @@ window.CODE = [
     140,
     "    return \"waiting_confirmation\""
    ]
+  ],
+  "defs": [
+   {
+    "name": "get",
+    "file": "ports.py",
+    "from": 45,
+    "to": 45
+   },
+   {
+    "name": "run",
+    "file": "keys.py",
+    "from": 22,
+    "to": 23
+   },
+   {
+    "name": "update",
+    "file": "runs.py",
+    "from": 112,
+    "to": 126
+   },
+   {
+    "name": "message",
+    "file": "journal.py",
+    "from": 26,
+    "to": 29
+   }
   ]
  },
  {
@@ -988,6 +1453,50 @@ window.CODE = [
     348,
     "    self.table.write(*ops)"
    ]
+  ],
+  "defs": [
+   {
+    "name": "Put",
+    "file": "ports.py",
+    "from": 25,
+    "to": 27
+   },
+   {
+    "name": "Check",
+    "file": "ports.py",
+    "from": 37,
+    "to": 41
+   },
+   {
+    "name": "run",
+    "file": "keys.py",
+    "from": 22,
+    "to": 23
+   },
+   {
+    "name": "_refund_ops",
+    "file": "toolgate.py",
+    "from": 362,
+    "to": 373
+   },
+   {
+    "name": "ops",
+    "file": "journal.py",
+    "from": 59,
+    "to": 68
+   },
+   {
+    "name": "usd",
+    "file": "shop.py",
+    "from": 46,
+    "to": 47
+   },
+   {
+    "name": "write",
+    "file": "ports.py",
+    "from": 49,
+    "to": 49
+   }
   ]
  },
  {
@@ -1068,6 +1577,50 @@ window.CODE = [
     73,
     "    self.table.write(*ops)"
    ]
+  ],
+  "defs": [
+   {
+    "name": "now",
+    "file": "clock.py",
+    "from": 10,
+    "to": 11
+   },
+   {
+    "name": "Put",
+    "file": "ports.py",
+    "from": 25,
+    "to": 27
+   },
+   {
+    "name": "ops",
+    "file": "journal.py",
+    "from": 59,
+    "to": 68
+   },
+   {
+    "name": "outbox",
+    "file": "journal.py",
+    "from": 37,
+    "to": 40
+   },
+   {
+    "name": "message",
+    "file": "journal.py",
+    "from": 26,
+    "to": 29
+   },
+   {
+    "name": "email",
+    "file": "mail.py",
+    "from": 50,
+    "to": 54
+   },
+   {
+    "name": "write",
+    "file": "ports.py",
+    "from": 49,
+    "to": 49
+   }
   ]
  },
  {
@@ -1140,6 +1693,26 @@ window.CODE = [
     87,
     "                    idempotency=(pk, f\"DONE#{approval_id}\"), approval=a)"
    ]
+  ],
+  "defs": [
+   {
+    "name": "shop",
+    "file": "keys.py",
+    "from": 10,
+    "to": 11
+   },
+   {
+    "name": "get",
+    "file": "ports.py",
+    "from": 45,
+    "to": 45
+   },
+   {
+    "name": "commit",
+    "file": "toolgate.py",
+    "from": 305,
+    "to": 305
+   }
   ]
  },
  {
@@ -1197,6 +1770,26 @@ window.CODE = [
     69,
     "            self.provider.move(f\"{refund['id']}-{i}\", m[\"method\"], m[\"cents\"])"
    ]
+  ],
+  "defs": [
+   {
+    "name": "get",
+    "file": "ports.py",
+    "from": 45,
+    "to": 45
+   },
+   {
+    "name": "shop",
+    "file": "keys.py",
+    "from": 10,
+    "to": 11
+   },
+   {
+    "name": "move",
+    "file": "payments.py",
+    "from": 35,
+    "to": 35
+   }
   ]
  },
  {
@@ -1280,6 +1873,44 @@ window.CODE = [
     122,
     "return self._finish(run, reply)"
    ]
+  ],
+  "defs": [
+   {
+    "name": "_evidence",
+    "file": "engine.py",
+    "from": 208,
+    "to": 216
+   },
+   {
+    "name": "answer_unsupported",
+    "file": "checks.py",
+    "from": 196,
+    "to": 202
+   },
+   {
+    "name": "wrong_numbers",
+    "file": "checks.py",
+    "from": 222,
+    "to": 232
+   },
+   {
+    "name": "_run_team",
+    "file": "engine.py",
+    "from": 124,
+    "to": 131
+   },
+   {
+    "name": "_finish",
+    "file": "engine.py",
+    "from": 227,
+    "to": 247
+   },
+   {
+    "name": "TO_PERSON",
+    "file": "engine.py",
+    "from": 39,
+    "to": 39
+   }
   ]
  },
  {
@@ -1360,6 +1991,50 @@ window.CODE = [
     163,
     "    return len(expired)"
    ]
+  ],
+  "defs": [
+   {
+    "name": "due",
+    "file": "ports.py",
+    "from": 48,
+    "to": 48
+   },
+   {
+    "name": "stamp",
+    "file": "clock.py",
+    "from": 25,
+    "to": 27
+   },
+   {
+    "name": "write",
+    "file": "ports.py",
+    "from": 49,
+    "to": 49
+   },
+   {
+    "name": "Put",
+    "file": "ports.py",
+    "from": 25,
+    "to": 27
+   },
+   {
+    "name": "_queue",
+    "file": "runs.py",
+    "from": 79,
+    "to": 80
+   },
+   {
+    "name": "event",
+    "file": "journal.py",
+    "from": 32,
+    "to": 34
+   },
+   {
+    "name": "Conflict",
+    "file": "ports.py",
+    "from": 20,
+    "to": 21
+   }
   ]
  }
 ];
