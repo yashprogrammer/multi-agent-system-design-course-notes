@@ -2,7 +2,7 @@ window.CODE = [
  {
   "id": "roles",
   "title": "The five roles",
-  "file": "identity.py",
+  "file": "security/identity.py",
   "from": 16,
   "to": 68,
   "marks": [
@@ -83,7 +83,7 @@ window.CODE = [
  {
   "id": "own-orders",
   "title": "Only your own orders",
-  "file": "toolgate.py",
+  "file": "agents/toolgate.py",
   "from": 149,
   "to": 159,
   "marks": [
@@ -158,31 +158,31 @@ window.CODE = [
   "defs": [
    {
     "name": "Handoff",
-    "file": "identity.py",
+    "file": "security/identity.py",
     "from": 31,
     "to": 38
    },
    {
     "name": "_get",
-    "file": "toolgate.py",
+    "file": "agents/toolgate.py",
     "from": 135,
     "to": 140
    },
    {
     "name": "NotPossible",
-    "file": "shop.py",
+    "file": "shop/shop.py",
     "from": 27,
     "to": 28
    },
    {
     "name": "_allowed",
-    "file": "toolgate.py",
+    "file": "agents/toolgate.py",
     "from": 122,
     "to": 126
    },
    {
     "name": "_refuse",
-    "file": "toolgate.py",
+    "file": "agents/toolgate.py",
     "from": 128,
     "to": 132
    }
@@ -191,7 +191,7 @@ window.CODE = [
  {
   "id": "decide",
   "title": "Who decides on a refund",
-  "file": "approvals.py",
+  "file": "shop/approvals.py",
   "from": 44,
   "to": 61,
   "marks": [
@@ -301,31 +301,31 @@ window.CODE = [
   "defs": [
    {
     "name": "Principal",
-    "file": "identity.py",
+    "file": "security/identity.py",
     "from": 24,
     "to": 27
    },
    {
     "name": "NotAllowed",
-    "file": "identity.py",
+    "file": "security/identity.py",
     "from": 19,
     "to": 20
    },
    {
     "name": "get",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 45,
     "to": 45
    },
    {
     "name": "shop",
-    "file": "keys.py",
+    "file": "core/keys.py",
     "from": 10,
     "to": 11
    },
    {
     "name": "NotPossible",
-    "file": "shop.py",
+    "file": "shop/shop.py",
     "from": 27,
     "to": 28
    }
@@ -334,7 +334,7 @@ window.CODE = [
  {
   "id": "limits",
   "title": "The $200 limit and the 30 days",
-  "file": "policies/urban-nest.cedar",
+  "file": "security/policies/urban-nest.cedar",
   "from": 7,
   "to": 17,
   "marks": [
@@ -411,7 +411,7 @@ window.CODE = [
  {
   "id": "late",
   "title": "Moving up after 24 hours",
-  "file": "approvals.py",
+  "file": "shop/approvals.py",
   "from": 98,
   "to": 110,
   "marks": [
@@ -494,55 +494,55 @@ window.CODE = [
   "defs": [
    {
     "name": "due",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 48,
     "to": 48
    },
    {
     "name": "stamp",
-    "file": "clock.py",
+    "file": "core/clock.py",
     "from": 25,
     "to": 27
    },
    {
     "name": "now",
-    "file": "clock.py",
+    "file": "core/clock.py",
     "from": 10,
     "to": 11
    },
    {
     "name": "TENANTS",
-    "file": "tenants.py",
-    "from": 31,
-    "to": 34
+    "file": "core/tenants.py",
+    "from": 33,
+    "to": 37
    },
    {
     "name": "HOUR",
-    "file": "approvals.py",
+    "file": "shop/approvals.py",
     "from": 22,
     "to": 22
    },
    {
     "name": "write",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 49,
     "to": 49
    },
    {
     "name": "Put",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 25,
     "to": 27
    },
    {
     "name": "ops",
-    "file": "journal.py",
+    "file": "core/journal.py",
     "from": 59,
     "to": 68
    },
    {
     "name": "Conflict",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 20,
     "to": 21
    }
@@ -551,7 +551,7 @@ window.CODE = [
  {
   "id": "admin",
   "title": "What a shop admin can't change",
-  "file": "people.py",
+  "file": "security/people.py",
   "from": 99,
   "to": 114,
   "marks": [
@@ -646,31 +646,31 @@ window.CODE = [
   "defs": [
    {
     "name": "Principal",
-    "file": "identity.py",
+    "file": "security/identity.py",
     "from": 24,
     "to": 27
    },
    {
     "name": "NotAllowed",
-    "file": "identity.py",
+    "file": "security/identity.py",
     "from": 19,
     "to": 20
    },
    {
     "name": "STAFF_ROLES",
-    "file": "people.py",
+    "file": "security/people.py",
     "from": 23,
     "to": 23
    },
    {
     "name": "NotPossible",
-    "file": "shop.py",
+    "file": "shop/shop.py",
     "from": 27,
     "to": 28
    },
    {
     "name": "list",
-    "file": "people.py",
+    "file": "security/people.py",
     "from": 63,
     "to": 68
    }
@@ -679,7 +679,7 @@ window.CODE = [
  {
   "id": "documents",
   "title": "Who manages documents",
-  "file": "documents.py",
+  "file": "knowledge/documents.py",
   "from": 57,
   "to": 65,
   "marks": [
@@ -746,25 +746,25 @@ window.CODE = [
   "defs": [
    {
     "name": "Principal",
-    "file": "identity.py",
+    "file": "security/identity.py",
     "from": 24,
     "to": 27
    },
    {
     "name": "TENANTS",
-    "file": "tenants.py",
-    "from": 31,
-    "to": 34
+    "file": "core/tenants.py",
+    "from": 33,
+    "to": 37
    },
    {
     "name": "NotPossible",
-    "file": "shop.py",
+    "file": "shop/shop.py",
     "from": 27,
     "to": 28
    },
    {
     "name": "NotAllowed",
-    "file": "identity.py",
+    "file": "security/identity.py",
     "from": 19,
     "to": 20
    }
@@ -773,7 +773,7 @@ window.CODE = [
  {
   "id": "off-switch",
   "title": "The off switch",
-  "file": "agents.py",
+  "file": "agents/agents.py",
   "from": 255,
   "to": 259,
   "marks": [
@@ -824,19 +824,19 @@ window.CODE = [
   "defs": [
    {
     "name": "open_handoff",
-    "file": "identity.py",
+    "file": "security/identity.py",
     "from": 73,
     "to": 74
    },
    {
     "name": "is_off",
-    "file": "switches.py",
+    "file": "security/switches.py",
     "from": 17,
     "to": 18
    },
    {
     "name": "AgentOff",
-    "file": "switches.py",
+    "file": "security/switches.py",
     "from": 13,
     "to": 14
    }
@@ -845,7 +845,7 @@ window.CODE = [
  {
   "id": "deny",
   "title": "Nothing is allowed without a rule",
-  "file": "policies/shared.cedar",
+  "file": "security/policies/shared.cedar",
   "from": 1,
   "to": 19,
   "marks": [
@@ -1001,7 +1001,7 @@ window.CODE = [
  {
   "id": "audit",
   "title": "Each log entry holds the fingerprint of the last",
-  "file": "journal.py",
+  "file": "core/journal.py",
   "from": 59,
   "to": 68,
   "marks": [
@@ -1065,31 +1065,31 @@ window.CODE = [
   "defs": [
    {
     "name": "Put",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 25,
     "to": 27
    },
    {
     "name": "_pk",
-    "file": "journal.py",
+    "file": "core/journal.py",
     "from": 51,
     "to": 52
    },
    {
     "name": "get",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 45,
     "to": 45
    },
    {
     "name": "stamp",
-    "file": "clock.py",
+    "file": "core/clock.py",
     "from": 25,
     "to": 27
    },
    {
     "name": "_hash",
-    "file": "journal.py",
+    "file": "core/journal.py",
     "from": 55,
     "to": 57
    }

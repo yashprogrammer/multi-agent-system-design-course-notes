@@ -2,7 +2,7 @@
  {
   "id": "api",
   "title": "The API accepts a message",
-  "file": "api.py",
+  "file": "app/api.py",
   "from": "@app.post(\"/v1/chat\"",
   "to": "return {\"run_id\": run[\"id\"], \"conversation_id\": run[\"conversation_id\"]}",
   "skip": [
@@ -29,7 +29,7 @@
  {
   "id": "save",
   "title": "Message and job are saved together",
-  "file": "runs.py",
+  "file": "agents/runs.py",
   "from": "run = {\"pk\": keys.run(tenant, run_id)",
   "to": "message(tenant, conversation[\"id\"], \"customer\", text))",
   "explain": [
@@ -50,7 +50,7 @@
  {
   "id": "outbox",
   "title": "Saved notes go to their queue",
-  "file": "payments.py",
+  "file": "shop/payments.py",
   "from": "def relay(",
   "to": "return len(waiting)",
   "explain": [
@@ -71,7 +71,7 @@
  {
   "id": "claim",
   "title": "One worker takes the run",
-  "file": "runs.py",
+  "file": "agents/runs.py",
   "from": "def claim(",
   "to": "except Conflict:",
   "explain": [
@@ -95,7 +95,7 @@
  {
   "id": "sort",
   "title": "A check sorts the message",
-  "file": "engine.py",
+  "file": "agents/engine.py",
   "from": "if not started:",
   "to": "HumanMessage(text, id=run[\"id\"])",
   "explain": [
@@ -133,7 +133,7 @@
  {
   "id": "faq",
   "title": "The short way for general questions",
-  "file": "engine.py",
+  "file": "agents/engine.py",
   "from": "if hit := self.search.cached(",
   "to": "return self._finish(run, reply, config=config, kind=\"faq\"",
   "skip": [
@@ -171,7 +171,7 @@
  {
   "id": "team",
   "title": "The supervisor hands over work",
-  "file": "agents.py",
+  "file": "agents/agents.py",
   "from": "@tool(f\"ask_{name}\"",
   "to": "return str(out[\"messages\"][-1].text)",
   "skip": [
@@ -201,7 +201,7 @@
  {
   "id": "tools",
   "title": "Which agent has which tools",
-  "file": "agents.py",
+  "file": "agents/agents.py",
   "from": "READING = (",
   "to": "\"knowledge_agent\": (\"search_help\"",
   "explain": [
@@ -225,7 +225,7 @@
  {
   "id": "models",
   "title": "If one AI model fails",
-  "file": "models.py",
+  "file": "ai/models.py",
   "from": "for name in self.routes[route].pick(",
   "to": "raise NoModel(",
   "skip": [
@@ -262,7 +262,7 @@
  {
   "id": "gate",
   "title": "The tool gate decides",
-  "file": "toolgate.py",
+  "file": "agents/toolgate.py",
   "from": "def _change(",
   "to": "chain=who.conversation_id, idempotency=(pk, done_key), who=who)",
   "skip": [
@@ -307,7 +307,7 @@
  {
   "id": "pause",
   "title": "Waiting without a server",
-  "file": "engine.py",
+  "file": "agents/engine.py",
   "from": "def _wait(",
   "to": "return \"waiting_confirmation\"",
   "explain": [
@@ -328,7 +328,7 @@
  {
   "id": "commit",
   "title": "Everything is saved in one step",
-  "file": "toolgate.py",
+  "file": "agents/toolgate.py",
   "from": "result = f\"DONE: {p.summary}\"",
   "to": "self.table.write(*ops)",
   "skip": [
@@ -367,7 +367,7 @@
  {
   "id": "approve",
   "title": "A person says yes",
-  "file": "approvals.py",
+  "file": "shop/approvals.py",
   "from": "a = {k: v for k, v in a.items()",
   "to": "self.table.write(*ops)",
   "explain": [
@@ -388,7 +388,7 @@
  {
   "id": "carry-out",
   "title": "The approved change is made",
-  "file": "approvals.py",
+  "file": "shop/approvals.py",
   "from": "def carry_out(",
   "to": "idempotency=(pk, f\"DONE#{approval_id}\")",
   "explain": [
@@ -412,7 +412,7 @@
  {
   "id": "pay",
   "title": "The money moves once",
-  "file": "payments.py",
+  "file": "shop/payments.py",
   "from": "def handle(self, body",
   "to": "self.provider.move(",
   "explain": [
@@ -432,7 +432,7 @@
  {
   "id": "answer-check",
   "title": "The reply is checked before it is sent",
-  "file": "engine.py",
+  "file": "agents/engine.py",
   "from": "evidence, actions = self._evidence(run)",
   "to": "return self._finish(run, reply)",
   "explain": [
@@ -457,7 +457,7 @@
  {
   "id": "recover",
   "title": "Finding work that was left behind",
-  "file": "runs.py",
+  "file": "agents/runs.py",
   "from": "def recover(",
   "to": "return len(expired)",
   "explain": [
@@ -481,7 +481,7 @@
  {
   "id": "checkpoint",
   "title": "The agents save after every step",
-  "file": "engine.py",
+  "file": "agents/engine.py",
   "from": "def _run_team(self",
   "to": "return waiting[0]",
   "explain": [

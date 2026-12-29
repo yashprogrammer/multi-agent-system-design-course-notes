@@ -2,7 +2,7 @@ window.CODE = [
  {
   "id": "save",
   "title": "The message and its job are saved together",
-  "file": "runs.py",
+  "file": "agents/runs.py",
   "from": 56,
   "to": 64,
   "marks": [
@@ -69,43 +69,43 @@ window.CODE = [
   "defs": [
    {
     "name": "run",
-    "file": "keys.py",
+    "file": "core/keys.py",
     "from": 22,
     "to": 23
    },
    {
     "name": "now",
-    "file": "clock.py",
+    "file": "core/clock.py",
     "from": 10,
     "to": 11
    },
    {
     "name": "write",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 49,
     "to": 49
    },
    {
     "name": "Put",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 25,
     "to": 27
    },
    {
     "name": "_queue",
-    "file": "runs.py",
+    "file": "agents/runs.py",
     "from": 79,
     "to": 80
    },
    {
     "name": "user",
-    "file": "keys.py",
+    "file": "core/keys.py",
     "from": 14,
     "to": 15
    },
    {
     "name": "message",
-    "file": "journal.py",
+    "file": "core/journal.py",
     "from": 26,
     "to": 29
    }
@@ -114,7 +114,7 @@ window.CODE = [
  {
   "id": "commit",
   "title": "Everything is saved in one step",
-  "file": "toolgate.py",
+  "file": "agents/toolgate.py",
   "from": 328,
   "to": 348,
   "marks": [
@@ -207,43 +207,43 @@ window.CODE = [
   "defs": [
    {
     "name": "Put",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 25,
     "to": 27
    },
    {
     "name": "Check",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 37,
     "to": 41
    },
    {
     "name": "run",
-    "file": "keys.py",
+    "file": "core/keys.py",
     "from": 22,
     "to": 23
    },
    {
     "name": "_refund_ops",
-    "file": "toolgate.py",
+    "file": "agents/toolgate.py",
     "from": 362,
     "to": 373
    },
    {
     "name": "ops",
-    "file": "journal.py",
+    "file": "core/journal.py",
     "from": 59,
     "to": 68
    },
    {
     "name": "usd",
-    "file": "shop.py",
+    "file": "shop/shop.py",
     "from": 46,
     "to": 47
    },
    {
     "name": "write",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 49,
     "to": 49
    }
@@ -252,7 +252,7 @@ window.CODE = [
  {
   "id": "approve",
   "title": "The yes and its job are saved together",
-  "file": "approvals.py",
+  "file": "shop/approvals.py",
   "from": 62,
   "to": 73,
   "marks": [
@@ -331,43 +331,43 @@ window.CODE = [
   "defs": [
    {
     "name": "now",
-    "file": "clock.py",
+    "file": "core/clock.py",
     "from": 10,
     "to": 11
    },
    {
     "name": "Put",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 25,
     "to": 27
    },
    {
     "name": "ops",
-    "file": "journal.py",
+    "file": "core/journal.py",
     "from": 59,
     "to": 68
    },
    {
     "name": "outbox",
-    "file": "journal.py",
+    "file": "core/journal.py",
     "from": 37,
     "to": 40
    },
    {
     "name": "message",
-    "file": "journal.py",
+    "file": "core/journal.py",
     "from": 26,
     "to": 29
    },
    {
     "name": "email",
-    "file": "mail.py",
+    "file": "integrations/mail.py",
     "from": 50,
     "to": 54
    },
    {
     "name": "write",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 49,
     "to": 49
    }
@@ -376,7 +376,7 @@ window.CODE = [
  {
   "id": "paid",
   "title": "Paid, chat message and email are saved together",
-  "file": "payments.py",
+  "file": "shop/payments.py",
   "from": 86,
   "to": 93,
   "marks": [
@@ -439,37 +439,37 @@ window.CODE = [
   "defs": [
    {
     "name": "Put",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 25,
     "to": 27
    },
    {
     "name": "now",
-    "file": "clock.py",
+    "file": "core/clock.py",
     "from": 10,
     "to": 11
    },
    {
     "name": "message",
-    "file": "journal.py",
+    "file": "core/journal.py",
     "from": 26,
     "to": 29
    },
    {
     "name": "email",
-    "file": "mail.py",
+    "file": "integrations/mail.py",
     "from": 50,
     "to": 54
    },
    {
     "name": "usd",
-    "file": "shop.py",
+    "file": "shop/shop.py",
     "from": 46,
     "to": 47
    },
    {
     "name": "write",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 49,
     "to": 49
    }
@@ -478,7 +478,7 @@ window.CODE = [
  {
   "id": "uploaded",
   "title": "The upload and its job are saved together",
-  "file": "documents.py",
+  "file": "knowledge/documents.py",
   "from": 113,
   "to": 119,
   "marks": [
@@ -530,55 +530,55 @@ window.CODE = [
   "defs": [
    {
     "name": "Principal",
-    "file": "identity.py",
+    "file": "security/identity.py",
     "from": 24,
     "to": 27
    },
    {
     "name": "_item",
-    "file": "documents.py",
+    "file": "knowledge/documents.py",
     "from": 288,
     "to": 291
    },
    {
     "name": "has",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 66,
     "to": 66
    },
    {
     "name": "_original",
-    "file": "documents.py",
+    "file": "knowledge/documents.py",
     "from": 298,
     "to": 299
    },
    {
     "name": "NotPossible",
-    "file": "shop.py",
+    "file": "shop/shop.py",
     "from": 27,
     "to": 28
    },
    {
     "name": "write",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 49,
     "to": 49
    },
    {
     "name": "Put",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 25,
     "to": 27
    },
    {
     "name": "now",
-    "file": "clock.py",
+    "file": "core/clock.py",
     "from": 10,
     "to": 11
    },
    {
     "name": "outbox",
-    "file": "journal.py",
+    "file": "core/journal.py",
     "from": 37,
     "to": 40
    }
@@ -587,7 +587,7 @@ window.CODE = [
  {
   "id": "outbox",
   "title": "Saved notes go to their queue",
-  "file": "payments.py",
+  "file": "shop/payments.py",
   "from": 21,
   "to": 28,
   "marks": [
@@ -650,43 +650,43 @@ window.CODE = [
   "defs": [
    {
     "name": "Table",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 44,
     "to": 51
    },
    {
     "name": "Queue",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 74,
     "to": 81
    },
    {
     "name": "due",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 48,
     "to": 48
    },
    {
     "name": "stamp",
-    "file": "clock.py",
+    "file": "core/clock.py",
     "from": 25,
     "to": 27
    },
    {
     "name": "send",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 77,
     "to": 77
    },
    {
     "name": "write",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 49,
     "to": 49
    },
    {
     "name": "Delete",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 31,
     "to": 33
    }
@@ -695,7 +695,7 @@ window.CODE = [
  {
   "id": "stream",
   "title": "The same on AWS, moments after the save",
-  "file": "lambdas.py",
+  "file": "app/lambdas.py",
   "from": 109,
   "to": 112,
   "marks": [
@@ -748,19 +748,19 @@ window.CODE = [
    },
    {
     "name": "send",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 77,
     "to": 77
    },
    {
     "name": "write",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 49,
     "to": 49
    },
    {
     "name": "Delete",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 31,
     "to": 33
    }
@@ -983,13 +983,13 @@ window.CODE = [
    },
    {
     "name": "now",
-    "file": "clock.py",
+    "file": "core/clock.py",
     "from": 10,
     "to": 11
    },
    {
     "name": "Message",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 55,
     "to": 59
    }
@@ -998,7 +998,7 @@ window.CODE = [
  {
   "id": "step",
   "title": "A worker handles one job",
-  "file": "worker.py",
+  "file": "app/worker.py",
   "from": 44,
   "to": 54,
   "marks": [
@@ -1073,37 +1073,37 @@ window.CODE = [
   "defs": [
    {
     "name": "receive",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 78,
     "to": 78
    },
    {
     "name": "do_run",
-    "file": "worker.py",
+    "file": "app/worker.py",
     "from": 26,
     "to": 27
    },
    {
     "name": "do_payment",
-    "file": "worker.py",
+    "file": "app/worker.py",
     "from": 29,
     "to": 30
    },
    {
     "name": "do_event",
-    "file": "worker.py",
+    "file": "app/worker.py",
     "from": 32,
     "to": 36
    },
    {
     "name": "do_document",
-    "file": "worker.py",
+    "file": "app/worker.py",
     "from": 38,
     "to": 39
    },
    {
     "name": "ack",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 79,
     "to": 79
    }
@@ -1112,7 +1112,7 @@ window.CODE = [
  {
   "id": "wait",
   "title": "The waiting time grows after each failure",
-  "file": "lambdas.py",
+  "file": "app/lambdas.py",
   "from": 66,
   "to": 78,
   "marks": [
@@ -1197,7 +1197,7 @@ window.CODE = [
  {
   "id": "claim",
   "title": "One worker takes the run",
-  "file": "runs.py",
+  "file": "agents/runs.py",
   "from": 96,
   "to": 109,
   "marks": [
@@ -1284,43 +1284,43 @@ window.CODE = [
   "defs": [
    {
     "name": "get",
-    "file": "runs.py",
+    "file": "agents/runs.py",
     "from": 75,
     "to": 76
    },
    {
     "name": "_park",
-    "file": "runs.py",
+    "file": "agents/runs.py",
     "from": 165,
     "to": 173
    },
    {
     "name": "stamp",
-    "file": "clock.py",
+    "file": "core/clock.py",
     "from": 25,
     "to": 27
    },
    {
     "name": "now",
-    "file": "clock.py",
+    "file": "core/clock.py",
     "from": 10,
     "to": 11
    },
    {
     "name": "write",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 49,
     "to": 49
    },
    {
     "name": "Put",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 25,
     "to": 27
    },
    {
     "name": "Conflict",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 20,
     "to": 21
    }
@@ -1329,40 +1329,40 @@ window.CODE = [
  {
   "id": "again",
   "title": "Our own error: the chat goes back at once",
-  "file": "engine.py",
-  "from": 72,
-  "to": 75,
+  "file": "agents/engine.py",
+  "from": 73,
+  "to": 76,
   "marks": [
    {
     "lines": [
-     74,
-     74
+     75,
+     75
     ],
     "say": "The chat is set back to <b>queued</b> with a new job, so another worker can continue it at once."
    }
   ],
   "code": [
    [
-    72,
+    73,
     "except Exception:"
    ],
    [
-    73,
+    74,
     "    log.exception(\"run %s failed on attempt %s\", run_id, run[\"attempts\"])"
    ],
    [
-    74,
+    75,
     "    self.runs.retry_later(run)"
    ],
    [
-    75,
+    76,
     "    return \"retry\""
    ]
   ],
   "defs": [
    {
     "name": "retry_later",
-    "file": "runs.py",
+    "file": "agents/runs.py",
     "from": 147,
     "to": 149
    }
@@ -1371,7 +1371,7 @@ window.CODE = [
  {
   "id": "recover",
   "title": "Finding a chat whose worker crashed",
-  "file": "runs.py",
+  "file": "agents/runs.py",
   "from": 152,
   "to": 163,
   "marks": [
@@ -1450,43 +1450,43 @@ window.CODE = [
   "defs": [
    {
     "name": "due",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 48,
     "to": 48
    },
    {
     "name": "stamp",
-    "file": "clock.py",
+    "file": "core/clock.py",
     "from": 25,
     "to": 27
    },
    {
     "name": "write",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 49,
     "to": 49
    },
    {
     "name": "Put",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 25,
     "to": 27
    },
    {
     "name": "_queue",
-    "file": "runs.py",
+    "file": "agents/runs.py",
     "from": 79,
     "to": 80
    },
    {
     "name": "event",
-    "file": "journal.py",
+    "file": "core/journal.py",
     "from": 32,
     "to": 34
    },
    {
     "name": "Conflict",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 20,
     "to": 21
    }
@@ -1495,7 +1495,7 @@ window.CODE = [
  {
   "id": "minute",
   "title": "The timer, once a minute",
-  "file": "lambdas.py",
+  "file": "app/lambdas.py",
   "from": 124,
   "to": 127,
   "marks": [
@@ -1542,55 +1542,55 @@ window.CODE = [
   "defs": [
    {
     "name": "storage",
-    "file": "lambdas.py",
+    "file": "app/lambdas.py",
     "from": 42,
     "to": 43
    },
    {
     "name": "Settings",
-    "file": "config.py",
+    "file": "core/config.py",
     "from": 26,
     "to": 26
    },
    {
     "name": "from_env",
-    "file": "config.py",
+    "file": "core/config.py",
     "from": 88,
     "to": 96
    },
    {
     "name": "Runs",
-    "file": "runs.py",
+    "file": "agents/runs.py",
     "from": 31,
     "to": 31
    },
    {
     "name": "recover",
-    "file": "runs.py",
+    "file": "agents/runs.py",
     "from": 152,
     "to": 163
    },
    {
     "name": "Approvals",
-    "file": "approvals.py",
+    "file": "shop/approvals.py",
     "from": 35,
     "to": 35
    },
    {
     "name": "Audit",
-    "file": "journal.py",
+    "file": "core/journal.py",
     "from": 43,
     "to": 43
    },
    {
     "name": "move_up_late_ones",
-    "file": "approvals.py",
+    "file": "shop/approvals.py",
     "from": 98,
     "to": 110
    },
    {
     "name": "relay",
-    "file": "payments.py",
+    "file": "shop/payments.py",
     "from": 21,
     "to": 28
    }
@@ -1599,7 +1599,7 @@ window.CODE = [
  {
   "id": "park",
   "title": "A chat stops after three tries",
-  "file": "runs.py",
+  "file": "agents/runs.py",
   "from": 165,
   "to": 173,
   "marks": [
@@ -1666,37 +1666,37 @@ window.CODE = [
   "defs": [
    {
     "name": "Conflict",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 20,
     "to": 21
    },
    {
     "name": "write",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 49,
     "to": 49
    },
    {
     "name": "Put",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 25,
     "to": 27
    },
    {
     "name": "event",
-    "file": "journal.py",
+    "file": "core/journal.py",
     "from": 32,
     "to": 34
    },
    {
     "name": "message",
-    "file": "journal.py",
+    "file": "core/journal.py",
     "from": 26,
     "to": 29
    },
    {
     "name": "ticket",
-    "file": "runs.py",
+    "file": "agents/runs.py",
     "from": 176,
     "to": 180
    }
@@ -1705,7 +1705,7 @@ window.CODE = [
  {
   "id": "pay",
   "title": "The money moves once",
-  "file": "payments.py",
+  "file": "shop/payments.py",
   "from": 62,
   "to": 69,
   "marks": [
@@ -1761,19 +1761,19 @@ window.CODE = [
   "defs": [
    {
     "name": "get",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 45,
     "to": 45
    },
    {
     "name": "shop",
-    "file": "keys.py",
+    "file": "core/keys.py",
     "from": 10,
     "to": 11
    },
    {
     "name": "move",
-    "file": "payments.py",
+    "file": "shop/payments.py",
     "from": 35,
     "to": 35
    }
@@ -1782,7 +1782,7 @@ window.CODE = [
  {
   "id": "carry-out",
   "title": "The approved change is made",
-  "file": "approvals.py",
+  "file": "shop/approvals.py",
   "from": 78,
   "to": 87,
   "marks": [
@@ -1853,19 +1853,19 @@ window.CODE = [
   "defs": [
    {
     "name": "shop",
-    "file": "keys.py",
+    "file": "core/keys.py",
     "from": 10,
     "to": 11
    },
    {
     "name": "get",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 45,
     "to": 45
    },
    {
     "name": "commit",
-    "file": "toolgate.py",
+    "file": "agents/toolgate.py",
     "from": 305,
     "to": 305
    }
@@ -1874,7 +1874,7 @@ window.CODE = [
  {
   "id": "email",
   "title": "One email, even after two tries",
-  "file": "mail.py",
+  "file": "integrations/mail.py",
   "from": 81,
   "to": 88,
   "marks": [
@@ -1930,13 +1930,13 @@ window.CODE = [
   "defs": [
    {
     "name": "ask",
-    "file": "outside.py",
+    "file": "integrations/outside.py",
     "from": 48,
     "to": 62
    },
    {
     "name": "OutsideDown",
-    "file": "outside.py",
+    "file": "integrations/outside.py",
     "from": 33,
     "to": 34
    }
@@ -1945,7 +1945,7 @@ window.CODE = [
  {
   "id": "document",
   "title": "Reading a document",
-  "file": "documents.py",
+  "file": "knowledge/documents.py",
   "from": 190,
   "to": 207,
   "marks": [
@@ -2055,37 +2055,37 @@ window.CODE = [
   "defs": [
    {
     "name": "_reading",
-    "file": "documents.py",
+    "file": "knowledge/documents.py",
     "from": 214,
     "to": 222
    },
    {
     "name": "send",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 77,
     "to": 77
    },
    {
     "name": "_save",
-    "file": "documents.py",
+    "file": "knowledge/documents.py",
     "from": 293,
     "to": 295
    },
    {
     "name": "_learn",
-    "file": "documents.py",
+    "file": "knowledge/documents.py",
     "from": 224,
     "to": 224
    },
    {
     "name": "Unreadable",
-    "file": "reader.py",
+    "file": "knowledge/reader.py",
     "from": 29,
     "to": 30
    },
    {
     "name": "Conflict",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 20,
     "to": 21
    }

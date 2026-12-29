@@ -2,7 +2,7 @@
  {
   "id": "roles",
   "title": "The five roles",
-  "file": "identity.py",
+  "file": "security/identity.py",
   "from": "ROLES = (",
   "to": "return who",
   "skip": [
@@ -32,7 +32,7 @@
  {
   "id": "own-orders",
   "title": "Only your own orders",
-  "file": "toolgate.py",
+  "file": "agents/toolgate.py",
   "from": "def _order(",
   "to": "return order",
   "explain": [
@@ -56,7 +56,7 @@
  {
   "id": "decide",
   "title": "Who decides on a refund",
-  "file": "approvals.py",
+  "file": "shop/approvals.py",
   "from": "@staticmethod",
   "to": "Give a reason, because",
   "explain": [
@@ -93,7 +93,7 @@
  {
   "id": "limits",
   "title": "The $200 limit and the 30 days",
-  "file": "policies/urban-nest.cedar",
+  "file": "security/policies/urban-nest.cedar",
   "from": "@id(\"refund-limit\")",
   "to": "context.days_since_delivery > 30",
   "explain": [
@@ -114,7 +114,7 @@
  {
   "id": "late",
   "title": "Moving up after 24 hours",
-  "file": "approvals.py",
+  "file": "shop/approvals.py",
   "from": "def move_up_late_ones",
   "to": "return len(late)",
   "explain": [
@@ -138,7 +138,7 @@
  {
   "id": "admin",
   "title": "What a shop admin can't change",
-  "file": "people.py",
+  "file": "security/people.py",
   "from": "def _admin(",
   "to": "return p",
   "explain": [
@@ -165,7 +165,7 @@
  {
   "id": "documents",
   "title": "Who manages documents",
-  "file": "documents.py",
+  "file": "knowledge/documents.py",
   "from": "def shop_for(",
   "to": "return who.tenant",
   "explain": [
@@ -192,7 +192,7 @@
  {
   "id": "off-switch",
   "title": "The off switch",
-  "file": "agents.py",
+  "file": "agents/agents.py",
   "from": "@before_model",
   "to": "raise AgentOff(name)",
   "explain": [
@@ -213,7 +213,7 @@
  {
   "id": "deny",
   "title": "Nothing is allowed without a rule",
-  "file": "policies/shared.cedar",
+  "file": "security/policies/shared.cedar",
   "from": "What each agent may do",
   "to": "Action::\"SendMoneyBack\"",
   "explain": [
@@ -250,7 +250,7 @@
  {
   "id": "audit",
   "title": "Each log entry holds the fingerprint of the last",
-  "file": "journal.py",
+  "file": "core/journal.py",
   "from": "def ops(self, tenant",
   "to": "\"hash\": entry[\"hash\"]})]",
   "explain": [

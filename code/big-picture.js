@@ -2,7 +2,7 @@ window.CODE = [
  {
   "id": "api",
   "title": "The API accepts a message",
-  "file": "api.py",
+  "file": "app/api.py",
   "from": 177,
   "to": 196,
   "marks": [
@@ -61,31 +61,31 @@ window.CODE = [
   "defs": [
    {
     "name": "ChatIn",
-    "file": "api.py",
+    "file": "app/api.py",
     "from": 130,
     "to": 133
    },
    {
     "name": "Who",
-    "file": "api.py",
+    "file": "app/api.py",
     "from": 127,
     "to": 127
    },
    {
     "name": "P",
-    "file": "api.py",
+    "file": "app/api.py",
     "from": 113,
     "to": 113
    },
    {
     "name": "NotAllowed",
-    "file": "identity.py",
+    "file": "security/identity.py",
     "from": 19,
     "to": 20
    },
    {
     "name": "start",
-    "file": "runs.py",
+    "file": "agents/runs.py",
     "from": 45,
     "to": 69
    }
@@ -94,7 +94,7 @@ window.CODE = [
  {
   "id": "save",
   "title": "Message and job are saved together",
-  "file": "runs.py",
+  "file": "agents/runs.py",
   "from": 56,
   "to": 64,
   "marks": [
@@ -161,43 +161,43 @@ window.CODE = [
   "defs": [
    {
     "name": "run",
-    "file": "keys.py",
+    "file": "core/keys.py",
     "from": 22,
     "to": 23
    },
    {
     "name": "now",
-    "file": "clock.py",
+    "file": "core/clock.py",
     "from": 10,
     "to": 11
    },
    {
     "name": "write",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 49,
     "to": 49
    },
    {
     "name": "Put",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 25,
     "to": 27
    },
    {
     "name": "_queue",
-    "file": "runs.py",
+    "file": "agents/runs.py",
     "from": 79,
     "to": 80
    },
    {
     "name": "user",
-    "file": "keys.py",
+    "file": "core/keys.py",
     "from": 14,
     "to": 15
    },
    {
     "name": "message",
-    "file": "journal.py",
+    "file": "core/journal.py",
     "from": 26,
     "to": 29
    }
@@ -206,7 +206,7 @@ window.CODE = [
  {
   "id": "outbox",
   "title": "Saved notes go to their queue",
-  "file": "payments.py",
+  "file": "shop/payments.py",
   "from": 21,
   "to": 28,
   "marks": [
@@ -269,43 +269,43 @@ window.CODE = [
   "defs": [
    {
     "name": "Table",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 44,
     "to": 51
    },
    {
     "name": "Queue",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 74,
     "to": 81
    },
    {
     "name": "due",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 48,
     "to": 48
    },
    {
     "name": "stamp",
-    "file": "clock.py",
+    "file": "core/clock.py",
     "from": 25,
     "to": 27
    },
    {
     "name": "send",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 77,
     "to": 77
    },
    {
     "name": "write",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 49,
     "to": 49
    },
    {
     "name": "Delete",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 31,
     "to": 33
    }
@@ -314,7 +314,7 @@ window.CODE = [
  {
   "id": "claim",
   "title": "One worker takes the run",
-  "file": "runs.py",
+  "file": "agents/runs.py",
   "from": 96,
   "to": 109,
   "marks": [
@@ -401,43 +401,43 @@ window.CODE = [
   "defs": [
    {
     "name": "get",
-    "file": "runs.py",
+    "file": "agents/runs.py",
     "from": 75,
     "to": 76
    },
    {
     "name": "_park",
-    "file": "runs.py",
+    "file": "agents/runs.py",
     "from": 165,
     "to": 173
    },
    {
     "name": "stamp",
-    "file": "clock.py",
+    "file": "core/clock.py",
     "from": 25,
     "to": 27
    },
    {
     "name": "now",
-    "file": "clock.py",
+    "file": "core/clock.py",
     "from": 10,
     "to": 11
    },
    {
     "name": "write",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 49,
     "to": 49
    },
    {
     "name": "Put",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 25,
     "to": 27
    },
    {
     "name": "Conflict",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 20,
     "to": 21
    }
@@ -446,289 +446,289 @@ window.CODE = [
  {
   "id": "sort",
   "title": "A check sorts the message",
-  "file": "engine.py",
-  "from": 91,
-  "to": 99,
+  "file": "agents/engine.py",
+  "from": 92,
+  "to": 100,
   "marks": [
    {
     "lines": [
-     92,
-     92
+     93,
+     93
     ],
     "say": "A small AI model answers one question: what kind of message is this?"
    },
    {
     "lines": [
-     93,
-     94
+     94,
+     95
     ],
     "say": "An attack is refused at once. No agent works on it."
    },
    {
     "lines": [
-     95,
-     96
+     96,
+     97
     ],
     "say": "Someone who needs a person gets one at once."
    },
    {
     "lines": [
-     97,
-     98
+     98,
+     99
     ],
     "say": "A general question takes the short way, without agents."
    },
    {
     "lines": [
-     99,
-     99
+     100,
+     100
     ],
     "say": "Everything else goes to the team of agents."
    }
   ],
   "code": [
    [
-    91,
+    92,
     "if not started:"
    ],
    [
-    92,
+    93,
     "    kind = self.checks.intake(text)"
    ],
    [
-    93,
+    94,
     "    if kind == \"attack\":"
    ],
    [
-    94,
+    95,
     "        return self._finish(run, REFUSAL, config=config)"
    ],
    [
-    95,
+    96,
     "    if kind == \"person\":"
    ],
    [
-    96,
+    97,
     "        return self._finish(run, TO_PERSON, person=\"intake\", config=config)"
    ],
    [
-    97,
+    98,
     "    if kind == \"faq\":"
    ],
    [
-    98,
+    99,
     "        return self._faq(run, text, config)"
    ],
    [
-    99,
+    100,
     "    step = {\"messages\": [*_unanswered(snapshot), HumanMessage(text, id=run[\"id\"])]}"
    ]
   ],
   "defs": [
    {
     "name": "intake",
-    "file": "checks.py",
+    "file": "ai/checks.py",
     "from": 180,
     "to": 181
    },
    {
     "name": "_finish",
-    "file": "engine.py",
-    "from": 227,
-    "to": 247
+    "file": "agents/engine.py",
+    "from": 228,
+    "to": 248
    },
    {
     "name": "REFUSAL",
-    "file": "engine.py",
-    "from": 38,
-    "to": 38
-   },
-   {
-    "name": "TO_PERSON",
-    "file": "engine.py",
+    "file": "agents/engine.py",
     "from": 39,
     "to": 39
    },
    {
+    "name": "TO_PERSON",
+    "file": "agents/engine.py",
+    "from": 40,
+    "to": 40
+   },
+   {
     "name": "_faq",
-    "file": "engine.py",
-    "from": 142,
-    "to": 142
+    "file": "agents/engine.py",
+    "from": 143,
+    "to": 143
    },
    {
     "name": "_unanswered",
-    "file": "engine.py",
-    "from": 250,
-    "to": 256
+    "file": "agents/engine.py",
+    "from": 251,
+    "to": 257
    }
   ]
  },
  {
   "id": "faq",
   "title": "The short way for general questions",
-  "file": "engine.py",
-  "from": 148,
-  "to": 173,
+  "file": "agents/engine.py",
+  "from": 149,
+  "to": 174,
   "marks": [
    {
     "lines": [
-     148,
-     150
+     149,
+     151
     ],
     "say": "If this shop answered a question with the same meaning before, that answer is used again."
    },
    {
     "lines": [
-     153,
-     153
+     154,
+     154
     ],
     "say": "Otherwise: search the shop's help documents."
    },
    {
     "lines": [
-     167,
-     167
+     168,
+     168
     ],
     "say": "<b>One</b> model call writes the answer from the articles."
    },
    {
     "lines": [
-     168,
-     169
+     169,
+     170
     ],
     "say": "If the articles don't support the answer, it isn't sent. A person takes over."
    }
   ],
   "code": [
    [
-    148,
+    149,
     "if hit := self.search.cached(tenant, text):"
    ],
    [
-    149,
+    150,
     "    self.table.write(event(tenant, run[\"id\"], \"step\", \"Found a ready answer\", cache=\"hit\"))"
    ],
    [
-    150,
+    151,
     "    return self._finish(run, hit[\"answer\"], config=config, kind=\"faq\", found=hit.get(\"found\", []))"
    ],
    [
-    152,
+    153,
     "questions = self._questions(run, text)"
    ],
    [
-    153,
+    154,
     "hits = {q: self.search.find(tenant, q) for q in questions}"
    ],
    [
-    154,
+    155,
     "known = [q for q in questions if self.checks.evidence(q, hits[q])]"
    ],
    [
-    167,
+    168,
     "reply = str(self.models.model(\"specialist\").invoke([HumanMessage(prompt)], traced(run)).text)"
    ],
    [
-    168,
+    169,
     "if self.checks.answer_unsupported(reply, articles, []):"
    ],
    [
-    169,
+    170,
     "    return self._finish(run, TO_PERSON, person=\"answer_check\", config=config)"
    ],
    [
-    170,
+    171,
     "found = citations.articles(articles)"
    ],
    [
-    171,
+    172,
     "if not missing:"
    ],
    [
-    172,
+    173,
     "    self.search.remember(tenant, text, reply, found)"
    ],
    [
-    173,
+    174,
     "return self._finish(run, reply, config=config, kind=\"faq\", found=found, unsolved=bool(missing))"
    ]
   ],
   "defs": [
    {
     "name": "cached",
-    "file": "search.py",
+    "file": "knowledge/search.py",
     "from": 249,
     "to": 256
    },
    {
     "name": "write",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 49,
     "to": 49
    },
    {
     "name": "event",
-    "file": "journal.py",
+    "file": "core/journal.py",
     "from": 32,
     "to": 34
    },
    {
     "name": "_finish",
-    "file": "engine.py",
-    "from": 227,
-    "to": 247
+    "file": "agents/engine.py",
+    "from": 228,
+    "to": 248
    },
    {
     "name": "_questions",
-    "file": "engine.py",
-    "from": 175,
-    "to": 184
+    "file": "agents/engine.py",
+    "from": 176,
+    "to": 185
    },
    {
     "name": "find",
-    "file": "search.py",
+    "file": "knowledge/search.py",
     "from": 235,
     "to": 246
    },
    {
     "name": "evidence",
-    "file": "checks.py",
+    "file": "ai/checks.py",
     "from": 186,
     "to": 191
    },
    {
     "name": "model",
-    "file": "models.py",
-    "from": 127,
-    "to": 129
+    "file": "ai/models.py",
+    "from": 128,
+    "to": 130
    },
    {
     "name": "traced",
-    "file": "tracing.py",
+    "file": "core/tracing.py",
     "from": 40,
     "to": 46
    },
    {
     "name": "answer_unsupported",
-    "file": "checks.py",
+    "file": "ai/checks.py",
     "from": 196,
     "to": 202
    },
    {
     "name": "TO_PERSON",
-    "file": "engine.py",
-    "from": 39,
-    "to": 39
+    "file": "agents/engine.py",
+    "from": 40,
+    "to": 40
    },
    {
     "name": "articles",
-    "file": "citations.py",
+    "file": "knowledge/citations.py",
     "from": 16,
     "to": 18
    },
    {
     "name": "remember",
-    "file": "search.py",
+    "file": "knowledge/search.py",
     "from": 258,
     "to": 263
    }
@@ -737,7 +737,7 @@ window.CODE = [
  {
   "id": "team",
   "title": "The supervisor hands over work",
-  "file": "agents.py",
+  "file": "agents/agents.py",
   "from": 278,
   "to": 292,
   "marks": [
@@ -812,25 +812,25 @@ window.CODE = [
   "defs": [
    {
     "name": "TEAM",
-    "file": "agents.py",
+    "file": "agents/agents.py",
     "from": 41,
     "to": 49
    },
    {
     "name": "Acting",
-    "file": "agents.py",
+    "file": "agents/agents.py",
     "from": 35,
     "to": 38
    },
    {
     "name": "open_handoff",
-    "file": "identity.py",
+    "file": "security/identity.py",
     "from": 73,
     "to": 74
    },
    {
     "name": "sign_handoff",
-    "file": "identity.py",
+    "file": "security/identity.py",
     "from": 70,
     "to": 71
    }
@@ -839,7 +839,7 @@ window.CODE = [
  {
   "id": "tools",
   "title": "Which agent has which tools",
-  "file": "agents.py",
+  "file": "agents/agents.py",
   "from": 228,
   "to": 236,
   "marks": [
@@ -908,160 +908,184 @@ window.CODE = [
  {
   "id": "models",
   "title": "If one AI model fails",
-  "file": "models.py",
-  "from": 156,
-  "to": 177,
+  "file": "ai/models.py",
+  "from": 157,
+  "to": 181,
   "marks": [
    {
     "lines": [
-     156,
-     156
+     157,
+     157
     ],
     "say": "The list of models: the main one first, then the backup."
    },
    {
     "lines": [
-     157,
-     159
+     158,
+     160
     ],
     "say": "A model that failed three times in a row is skipped for 30 seconds."
    },
    {
     "lines": [
-     166,
-     170
+     167,
+     171
     ],
     "say": "It failed? Try the next model. The customer notices nothing."
    },
    {
     "lines": [
-     177,
-     177
+     181,
+     181
     ],
     "say": "All of them failed: the chat goes to a person."
    }
   ],
   "code": [
    [
-    156,
+    157,
     "for name in self.routes[route].pick(who.conversation_id):"
    ],
    [
-    157,
+    158,
     "    if self.breaker.open(name):"
    ],
    [
-    158,
+    159,
     "        errors.append(f\"{name}: paused\")"
    ],
    [
-    159,
-    "        continue"
-   ],
-   [
     160,
-    "    start = time.monotonic()"
+    "        continue"
    ],
    [
     161,
-    "    try:"
+    "    start = time.monotonic()"
    ],
    [
     162,
-    "        model = self._get(name)"
+    "    try:"
    ],
    [
     163,
-    "        if bound:"
+    "        model = self._get(name)"
    ],
    [
     164,
-    "            model = model.bind_tools(**bound)"
+    "        if bound:"
    ],
    [
     165,
-    "        reply = model.invoke(messages, **kw)"
+    "            model = model.bind_tools(**bound)"
    ],
    [
     166,
-    "    except Exception as e:  # noqa: BLE001 - try the next model"
+    "        reply = model.invoke(messages, **kw)"
    ],
    [
     167,
-    "        log.warning(\"model %s failed: %s\", name, e)"
+    "    except Exception as e:  # noqa: BLE001 - try the next model"
    ],
    [
     168,
-    "        self.breaker.record(name, False)"
+    "        log.warning(\"model %s failed: %s\", name, e)"
    ],
    [
     169,
-    "        errors.append(f\"{name}: {type(e).__name__}\")"
+    "        self.breaker.record(name, False)"
    ],
    [
     170,
-    "        continue"
+    "        errors.append(f\"{name}: {type(e).__name__}\")"
    ],
    [
     171,
+    "        continue"
+   ],
+   [
+    172,
     "    self.breaker.record(name, True)"
    ],
    [
-    175,
-    "    return reply.model_copy(update={"
-   ],
-   [
     176,
-    "        \"content\": plain(reply.content), \"tool_calls\": plain(reply.tool_calls)})"
+    "               usage.get(\"output_tokens\") or 0)"
    ],
    [
     177,
+    "    if who.tenant in TENANTS and TENANTS[who.tenant].evaluation:"
+   ],
+   [
+    178,
+    "        self._keep(who, messages)"
+   ],
+   [
+    179,
+    "    return reply.model_copy(update={"
+   ],
+   [
+    180,
+    "        \"content\": plain(reply.content), \"tool_calls\": plain(reply.tool_calls)})"
+   ],
+   [
+    181,
     "raise NoModel(\"; \".join(errors))"
    ]
   ],
   "defs": [
    {
     "name": "pick",
-    "file": "models.py",
-    "from": 67,
-    "to": 71
+    "file": "ai/models.py",
+    "from": 68,
+    "to": 72
    },
    {
     "name": "open",
-    "file": "models.py",
-    "from": 81,
-    "to": 82
+    "file": "ai/models.py",
+    "from": 82,
+    "to": 83
    },
    {
     "name": "_get",
-    "file": "models.py",
-    "from": 131,
-    "to": 134
+    "file": "ai/models.py",
+    "from": 132,
+    "to": 135
    },
    {
     "name": "record",
-    "file": "models.py",
-    "from": 84,
-    "to": 87
+    "file": "ai/models.py",
+    "from": 85,
+    "to": 88
+   },
+   {
+    "name": "TENANTS",
+    "file": "core/tenants.py",
+    "from": 33,
+    "to": 37
+   },
+   {
+    "name": "_keep",
+    "file": "ai/models.py",
+    "from": 193,
+    "to": 199
    },
    {
     "name": "plain",
-    "file": "text.py",
+    "file": "core/text.py",
     "from": 10,
     "to": 17
    },
    {
     "name": "NoModel",
-    "file": "models.py",
-    "from": 57,
-    "to": 58
+    "file": "ai/models.py",
+    "from": 58,
+    "to": 59
    }
   ]
  },
  {
   "id": "gate",
   "title": "The tool gate decides",
-  "file": "toolgate.py",
+  "file": "agents/toolgate.py",
   "from": 231,
   "to": 251,
   "marks": [
@@ -1181,91 +1205,91 @@ window.CODE = [
   "defs": [
    {
     "name": "Handoff",
-    "file": "identity.py",
+    "file": "security/identity.py",
     "from": 31,
     "to": 38
    },
    {
     "name": "Confirm",
-    "file": "toolgate.py",
+    "file": "agents/toolgate.py",
     "from": 59,
     "to": 59
    },
    {
     "name": "Vault",
-    "file": "privacy.py",
+    "file": "security/privacy.py",
     "from": 45,
     "to": 45
    },
    {
     "name": "run",
-    "file": "keys.py",
+    "file": "core/keys.py",
     "from": 22,
     "to": 23
    },
    {
     "name": "digest",
-    "file": "keys.py",
+    "file": "core/keys.py",
     "from": 46,
     "to": 49
    },
    {
     "name": "get",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 45,
     "to": 45
    },
    {
     "name": "_plan",
-    "file": "toolgate.py",
+    "file": "agents/toolgate.py",
     "from": 255,
     "to": 257
    },
    {
     "name": "_allowed",
-    "file": "toolgate.py",
+    "file": "agents/toolgate.py",
     "from": 122,
     "to": 126
    },
    {
     "name": "_facts",
-    "file": "toolgate.py",
+    "file": "agents/toolgate.py",
     "from": 265,
     "to": 270
    },
    {
     "name": "needs_person",
-    "file": "gate.py",
+    "file": "security/gate.py",
     "from": 55,
     "to": 56
    },
    {
     "name": "_propose",
-    "file": "toolgate.py",
+    "file": "agents/toolgate.py",
     "from": 376,
     "to": 385
    },
    {
     "name": "_refuse",
-    "file": "toolgate.py",
+    "file": "agents/toolgate.py",
     "from": 128,
     "to": 132
    },
    {
     "name": "_risky",
-    "file": "toolgate.py",
+    "file": "agents/toolgate.py",
     "from": 278,
     "to": 285
    },
    {
     "name": "_ask_customer",
-    "file": "toolgate.py",
+    "file": "agents/toolgate.py",
     "from": 290,
     "to": 303
    },
    {
     "name": "commit",
-    "file": "toolgate.py",
+    "file": "agents/toolgate.py",
     "from": 305,
     "to": 305
    }
@@ -1274,88 +1298,88 @@ window.CODE = [
  {
   "id": "pause",
   "title": "Waiting without a server",
-  "file": "engine.py",
-  "from": 133,
-  "to": 140,
+  "file": "agents/engine.py",
+  "from": 134,
+  "to": 141,
   "marks": [
    {
     "lines": [
-     137,
-     137
+     138,
+     138
     ],
     "say": "The question is saved as a message, so the customer sees it in the chat."
-   },
-   {
-    "lines": [
-     139,
-     139
-    ],
-    "say": "The run now waits <b>in the database</b>."
    },
    {
     "lines": [
      140,
      140
     ],
+    "say": "The run now waits <b>in the database</b>."
+   },
+   {
+    "lines": [
+     141,
+     141
+    ],
     "say": "The worker is free and helps the next customer. The yes can come a minute or a day later."
    }
   ],
   "code": [
    [
-    133,
+    134,
     "def _wait(self, run: dict, question) -> str:"
    ],
    [
-    134,
+    135,
     "    \"\"\"Save the question and free the worker. The answer may take a day.\"\"\""
    ],
    [
-    135,
+    136,
     "    saved = self.table.get(keys.run(run[\"tenant\"], run[\"id\"]), f\"QUESTION#{question.value['plan']}\")"
    ],
    [
-    136,
+    137,
     "    ask = {k: saved[k] for k in (\"summary\", \"facts\", \"plan\")} | {\"interrupt\": question.id}"
    ],
    [
-    137,
+    138,
     "    self.runs.update(run, message(run[\"tenant\"], run[\"conversation_id\"], \"assistant\","
    ],
    [
-    138,
+    139,
     "                                  f\"{ask['summary']} Shall I go ahead?\", question=ask[\"facts\"]),"
    ],
    [
-    139,
+    140,
     "                     status=\"waiting_confirmation\", question=ask)"
    ],
    [
-    140,
+    141,
     "    return \"waiting_confirmation\""
    ]
   ],
   "defs": [
    {
     "name": "get",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 45,
     "to": 45
    },
    {
     "name": "run",
-    "file": "keys.py",
+    "file": "core/keys.py",
     "from": 22,
     "to": 23
    },
    {
     "name": "update",
-    "file": "runs.py",
+    "file": "agents/runs.py",
     "from": 112,
     "to": 126
    },
    {
     "name": "message",
-    "file": "journal.py",
+    "file": "core/journal.py",
     "from": 26,
     "to": 29
    }
@@ -1364,7 +1388,7 @@ window.CODE = [
  {
   "id": "commit",
   "title": "Everything is saved in one step",
-  "file": "toolgate.py",
+  "file": "agents/toolgate.py",
   "from": 328,
   "to": 348,
   "marks": [
@@ -1457,43 +1481,43 @@ window.CODE = [
   "defs": [
    {
     "name": "Put",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 25,
     "to": 27
    },
    {
     "name": "Check",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 37,
     "to": 41
    },
    {
     "name": "run",
-    "file": "keys.py",
+    "file": "core/keys.py",
     "from": 22,
     "to": 23
    },
    {
     "name": "_refund_ops",
-    "file": "toolgate.py",
+    "file": "agents/toolgate.py",
     "from": 362,
     "to": 373
    },
    {
     "name": "ops",
-    "file": "journal.py",
+    "file": "core/journal.py",
     "from": 59,
     "to": 68
    },
    {
     "name": "usd",
-    "file": "shop.py",
+    "file": "shop/shop.py",
     "from": 46,
     "to": 47
    },
    {
     "name": "write",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 49,
     "to": 49
    }
@@ -1502,7 +1526,7 @@ window.CODE = [
  {
   "id": "approve",
   "title": "A person says yes",
-  "file": "approvals.py",
+  "file": "shop/approvals.py",
   "from": 62,
   "to": 73,
   "marks": [
@@ -1581,43 +1605,43 @@ window.CODE = [
   "defs": [
    {
     "name": "now",
-    "file": "clock.py",
+    "file": "core/clock.py",
     "from": 10,
     "to": 11
    },
    {
     "name": "Put",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 25,
     "to": 27
    },
    {
     "name": "ops",
-    "file": "journal.py",
+    "file": "core/journal.py",
     "from": 59,
     "to": 68
    },
    {
     "name": "outbox",
-    "file": "journal.py",
+    "file": "core/journal.py",
     "from": 37,
     "to": 40
    },
    {
     "name": "message",
-    "file": "journal.py",
+    "file": "core/journal.py",
     "from": 26,
     "to": 29
    },
    {
     "name": "email",
-    "file": "mail.py",
+    "file": "integrations/mail.py",
     "from": 50,
     "to": 54
    },
    {
     "name": "write",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 49,
     "to": 49
    }
@@ -1626,7 +1650,7 @@ window.CODE = [
  {
   "id": "carry-out",
   "title": "The approved change is made",
-  "file": "approvals.py",
+  "file": "shop/approvals.py",
   "from": 78,
   "to": 87,
   "marks": [
@@ -1697,19 +1721,19 @@ window.CODE = [
   "defs": [
    {
     "name": "shop",
-    "file": "keys.py",
+    "file": "core/keys.py",
     "from": 10,
     "to": 11
    },
    {
     "name": "get",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 45,
     "to": 45
    },
    {
     "name": "commit",
-    "file": "toolgate.py",
+    "file": "agents/toolgate.py",
     "from": 305,
     "to": 305
    }
@@ -1718,7 +1742,7 @@ window.CODE = [
  {
   "id": "pay",
   "title": "The money moves once",
-  "file": "payments.py",
+  "file": "shop/payments.py",
   "from": 62,
   "to": 69,
   "marks": [
@@ -1774,19 +1798,19 @@ window.CODE = [
   "defs": [
    {
     "name": "get",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 45,
     "to": 45
    },
    {
     "name": "shop",
-    "file": "keys.py",
+    "file": "core/keys.py",
     "from": 10,
     "to": 11
    },
    {
     "name": "move",
-    "file": "payments.py",
+    "file": "shop/payments.py",
     "from": 35,
     "to": 35
    }
@@ -1795,128 +1819,128 @@ window.CODE = [
  {
   "id": "answer-check",
   "title": "The reply is checked before it is sent",
-  "file": "engine.py",
-  "from": 112,
-  "to": 122,
+  "file": "agents/engine.py",
+  "from": 113,
+  "to": 123,
   "marks": [
-   {
-    "lines": [
-     112,
-     112
-    ],
-    "say": "Collects what the tools really returned."
-   },
    {
     "lines": [
      113,
      113
     ],
+    "say": "Collects what the tools really returned."
+   },
+   {
+    "lines": [
+     114,
+     114
+    ],
     "say": "Compares the reply with it. Plain code checks the numbers, then an AI check reads the rest."
    },
    {
     "lines": [
-     118,
-     118
+     119,
+     119
     ],
     "say": "Not supported? The agents get one more try."
    },
    {
     "lines": [
-     121,
-     121
+     122,
+     122
     ],
     "say": "Still wrong: it is never sent, and a person takes over."
    }
   ],
   "code": [
    [
-    112,
+    113,
     "evidence, actions = self._evidence(run)"
    ],
    [
-    113,
+    114,
     "if self.checks.answer_unsupported(reply, evidence, actions):"
    ],
    [
-    114,
+    115,
     "    bad = \", \".join(sorted(wrong_numbers(reply, evidence, actions)))"
    ],
    [
-    115,
+    116,
     "    redo = HumanMessage(\"[The last reply was not sent, because it had claims the tools do not support\""
    ],
    [
-    116,
+    117,
     "                        + (f\": the numbers {bad}\" if bad else \"\") +"
    ],
    [
-    117,
+    118,
     "                        \". Write it again using only facts from the agents' reports.]\")"
    ],
    [
-    118,
+    119,
     "    reply = self._run_team({\"messages\": [redo]}, config, context, snapshot)"
    ],
    [
-    119,
+    120,
     "    evidence, actions = self._evidence(run)"
    ],
    [
-    120,
+    121,
     "    if not isinstance(reply, str) or self.checks.answer_unsupported(reply, evidence, actions):"
    ],
    [
-    121,
+    122,
     "        return self._finish(run, TO_PERSON, person=\"answer_check\")"
    ],
    [
-    122,
+    123,
     "return self._finish(run, reply)"
    ]
   ],
   "defs": [
    {
     "name": "_evidence",
-    "file": "engine.py",
-    "from": 208,
-    "to": 216
+    "file": "agents/engine.py",
+    "from": 209,
+    "to": 217
    },
    {
     "name": "answer_unsupported",
-    "file": "checks.py",
+    "file": "ai/checks.py",
     "from": 196,
     "to": 202
    },
    {
     "name": "wrong_numbers",
-    "file": "checks.py",
+    "file": "ai/checks.py",
     "from": 222,
     "to": 232
    },
    {
     "name": "_run_team",
-    "file": "engine.py",
-    "from": 124,
-    "to": 131
+    "file": "agents/engine.py",
+    "from": 125,
+    "to": 132
    },
    {
     "name": "_finish",
-    "file": "engine.py",
-    "from": 227,
-    "to": 247
+    "file": "agents/engine.py",
+    "from": 228,
+    "to": 248
    },
    {
     "name": "TO_PERSON",
-    "file": "engine.py",
-    "from": 39,
-    "to": 39
+    "file": "agents/engine.py",
+    "from": 40,
+    "to": 40
    }
   ]
  },
  {
   "id": "recover",
   "title": "Finding work that was left behind",
-  "file": "runs.py",
+  "file": "agents/runs.py",
   "from": 152,
   "to": 163,
   "marks": [
@@ -1995,43 +2019,43 @@ window.CODE = [
   "defs": [
    {
     "name": "due",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 48,
     "to": 48
    },
    {
     "name": "stamp",
-    "file": "clock.py",
+    "file": "core/clock.py",
     "from": 25,
     "to": 27
    },
    {
     "name": "write",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 49,
     "to": 49
    },
    {
     "name": "Put",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 25,
     "to": 27
    },
    {
     "name": "_queue",
-    "file": "runs.py",
+    "file": "agents/runs.py",
     "from": 79,
     "to": 80
    },
    {
     "name": "event",
-    "file": "journal.py",
+    "file": "core/journal.py",
     "from": 32,
     "to": 34
    },
    {
     "name": "Conflict",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 20,
     "to": 21
    }
@@ -2040,52 +2064,52 @@ window.CODE = [
  {
   "id": "checkpoint",
   "title": "The agents save after every step",
-  "file": "engine.py",
-  "from": 124,
-  "to": 130,
+  "file": "agents/engine.py",
+  "from": 125,
+  "to": 131,
   "marks": [
    {
     "lines": [
-     126,
-     126
+     127,
+     127
     ],
     "say": "After a crash there may be nothing left to do. Then the saved reply is used."
    },
    {
     "lines": [
-     128,
-     128
+     129,
+     129
     ],
     "say": "<b>sync</b>: LangGraph saves a step before the next one begins. So a crash loses one step at most."
    }
   ],
   "code": [
    [
-    124,
+    125,
     "def _run_team(self, step, config, context, snapshot):"
    ],
    [
-    125,
+    126,
     "    \"\"\"Returns the reply, or the open question if the team needs a yes.\"\"\""
    ],
    [
-    126,
+    127,
     "    if step is None and not snapshot.next:          # finished before the crash"
    ],
    [
-    127,
+    128,
     "        return str(snapshot.values[\"messages\"][-1].text)"
    ],
    [
-    128,
+    129,
     "    out = self.team.supervisor.invoke(step, config, context=context, durability=\"sync\")"
    ],
    [
-    129,
+    130,
     "    if waiting := self.team.supervisor.get_state(config).interrupts:"
    ],
    [
-    130,
+    131,
     "        return waiting[0]"
    ]
   ],

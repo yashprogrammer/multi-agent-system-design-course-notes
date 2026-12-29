@@ -2,7 +2,7 @@ window.CODE = [
  {
   "id": "team",
   "title": "What each agent is for",
-  "file": "agents.py",
+  "file": "agents/agents.py",
   "from": 41,
   "to": 48,
   "marks": [
@@ -67,7 +67,7 @@ window.CODE = [
  {
   "id": "tools",
   "title": "Which agent has which tools",
-  "file": "agents.py",
+  "file": "agents/agents.py",
   "from": 228,
   "to": 236,
   "marks": [
@@ -150,7 +150,7 @@ window.CODE = [
  {
   "id": "look",
   "title": "The six shared tools",
-  "file": "agents.py",
+  "file": "agents/agents.py",
   "from": 113,
   "to": 141,
   "marks": [
@@ -311,13 +311,13 @@ window.CODE = [
   "defs": [
    {
     "name": "Acting",
-    "file": "agents.py",
+    "file": "agents/agents.py",
     "from": 35,
     "to": 38
    },
    {
     "name": "go",
-    "file": "agents.py",
+    "file": "agents/agents.py",
     "from": 104,
     "to": 105
    }
@@ -326,7 +326,7 @@ window.CODE = [
  {
   "id": "order-tools",
   "title": "What the order agent can change",
-  "file": "agents.py",
+  "file": "agents/agents.py",
   "from": 144,
   "to": 178,
   "marks": [
@@ -488,13 +488,13 @@ window.CODE = [
   "defs": [
    {
     "name": "Acting",
-    "file": "agents.py",
+    "file": "agents/agents.py",
     "from": 35,
     "to": 38
    },
    {
     "name": "go",
-    "file": "agents.py",
+    "file": "agents/agents.py",
     "from": 104,
     "to": 105
    }
@@ -503,7 +503,7 @@ window.CODE = [
  {
   "id": "order-rules",
   "title": "The rules for changing an order",
-  "file": "shop.py",
+  "file": "shop/shop.py",
   "from": 184,
   "to": 210,
   "marks": [
@@ -609,37 +609,37 @@ window.CODE = [
   "defs": [
    {
     "name": "NotPossible",
-    "file": "shop.py",
+    "file": "shop/shop.py",
     "from": 27,
     "to": 28
    },
    {
     "name": "Plan",
-    "file": "shop.py",
+    "file": "shop/shop.py",
     "from": 32,
     "to": 39
    },
    {
     "name": "_money_text",
-    "file": "shop.py",
+    "file": "shop/shop.py",
     "from": 127,
     "to": 130
    },
    {
     "name": "_named",
-    "file": "shop.py",
+    "file": "shop/shop.py",
     "from": 56,
     "to": 61
    },
    {
     "name": "_address",
-    "file": "shop.py",
+    "file": "shop/shop.py",
     "from": 222,
     "to": 223
    },
    {
     "name": "_one_line",
-    "file": "shop.py",
+    "file": "shop/shop.py",
     "from": 226,
     "to": 227
    }
@@ -648,7 +648,7 @@ window.CODE = [
  {
   "id": "refund-tools",
   "title": "What the refund agent can do",
-  "file": "agents.py",
+  "file": "agents/agents.py",
   "from": 182,
   "to": 206,
   "marks": [
@@ -786,13 +786,13 @@ window.CODE = [
   "defs": [
    {
     "name": "Acting",
-    "file": "agents.py",
+    "file": "agents/agents.py",
     "from": 35,
     "to": 38
    },
    {
     "name": "go",
-    "file": "agents.py",
+    "file": "agents/agents.py",
     "from": 104,
     "to": 105
    }
@@ -801,7 +801,7 @@ window.CODE = [
  {
   "id": "refund-rules",
   "title": "The rules for sending money back",
-  "file": "shop.py",
+  "file": "shop/shop.py",
   "from": 144,
   "to": 172,
   "marks": [
@@ -910,19 +910,19 @@ window.CODE = [
   "defs": [
    {
     "name": "NotPossible",
-    "file": "shop.py",
+    "file": "shop/shop.py",
     "from": 27,
     "to": 28
    },
    {
     "name": "CANCEL_REASONS",
-    "file": "shop.py",
+    "file": "shop/shop.py",
     "from": 19,
     "to": 19
    },
    {
     "name": "_is_gift",
-    "file": "shop.py",
+    "file": "shop/shop.py",
     "from": 50,
     "to": 53
    }
@@ -931,7 +931,7 @@ window.CODE = [
  {
   "id": "help",
   "title": "How the help agent works",
-  "file": "agents.py",
+  "file": "agents/agents.py",
   "from": 81,
   "to": 84,
   "marks": [
@@ -973,7 +973,7 @@ window.CODE = [
  {
   "id": "search",
   "title": "Searching the help articles",
-  "file": "toolgate.py",
+  "file": "agents/toolgate.py",
   "from": 181,
   "to": 186,
   "marks": [
@@ -1028,31 +1028,31 @@ window.CODE = [
   "defs": [
    {
     "name": "find",
-    "file": "search.py",
+    "file": "knowledge/search.py",
     "from": 235,
     "to": 246
    },
    {
     "name": "evidence",
-    "file": "checks.py",
+    "file": "ai/checks.py",
     "from": 186,
     "to": 191
    },
    {
     "name": "_event",
-    "file": "toolgate.py",
+    "file": "agents/toolgate.py",
     "from": 112,
     "to": 113
    },
    {
     "name": "_screen",
-    "file": "toolgate.py",
+    "file": "agents/toolgate.py",
     "from": 204,
     "to": 213
    },
    {
     "name": "cite",
-    "file": "search.py",
+    "file": "knowledge/search.py",
     "from": 39,
     "to": 40
    }
@@ -1061,7 +1061,7 @@ window.CODE = [
  {
   "id": "delegate",
   "title": "The supervisor asks an agent",
-  "file": "agents.py",
+  "file": "agents/agents.py",
   "from": 278,
   "to": 292,
   "marks": [
@@ -1136,25 +1136,25 @@ window.CODE = [
   "defs": [
    {
     "name": "TEAM",
-    "file": "agents.py",
+    "file": "agents/agents.py",
     "from": 41,
     "to": 49
    },
    {
     "name": "Acting",
-    "file": "agents.py",
+    "file": "agents/agents.py",
     "from": 35,
     "to": 38
    },
    {
     "name": "open_handoff",
-    "file": "identity.py",
+    "file": "security/identity.py",
     "from": 73,
     "to": 74
    },
    {
     "name": "sign_handoff",
-    "file": "identity.py",
+    "file": "security/identity.py",
     "from": 70,
     "to": 71
    }
@@ -1163,7 +1163,7 @@ window.CODE = [
  {
   "id": "kinds",
   "title": "The four kinds of message",
-  "file": "checks.py",
+  "file": "ai/checks.py",
   "from": 43,
   "to": 50,
   "marks": [
@@ -1235,289 +1235,289 @@ window.CODE = [
  {
   "id": "sort",
   "title": "The message takes one of four ways",
-  "file": "engine.py",
-  "from": 91,
-  "to": 99,
+  "file": "agents/engine.py",
+  "from": 92,
+  "to": 100,
   "marks": [
    {
     "lines": [
-     92,
-     92
+     93,
+     93
     ],
     "say": "A small AI model answers one question: what kind of message is this?"
    },
    {
     "lines": [
-     93,
-     94
+     94,
+     95
     ],
     "say": "An attack is refused at once. No agent works on it."
    },
    {
     "lines": [
-     95,
-     96
+     96,
+     97
     ],
     "say": "Someone who needs a person gets one at once."
    },
    {
     "lines": [
-     97,
-     98
+     98,
+     99
     ],
     "say": "A general question takes the short way, without agents."
    },
    {
     "lines": [
-     99,
-     99
+     100,
+     100
     ],
     "say": "Everything else goes to the team of agents."
    }
   ],
   "code": [
    [
-    91,
+    92,
     "if not started:"
    ],
    [
-    92,
+    93,
     "    kind = self.checks.intake(text)"
    ],
    [
-    93,
+    94,
     "    if kind == \"attack\":"
    ],
    [
-    94,
+    95,
     "        return self._finish(run, REFUSAL, config=config)"
    ],
    [
-    95,
+    96,
     "    if kind == \"person\":"
    ],
    [
-    96,
+    97,
     "        return self._finish(run, TO_PERSON, person=\"intake\", config=config)"
    ],
    [
-    97,
+    98,
     "    if kind == \"faq\":"
    ],
    [
-    98,
+    99,
     "        return self._faq(run, text, config)"
    ],
    [
-    99,
+    100,
     "    step = {\"messages\": [*_unanswered(snapshot), HumanMessage(text, id=run[\"id\"])]}"
    ]
   ],
   "defs": [
    {
     "name": "intake",
-    "file": "checks.py",
+    "file": "ai/checks.py",
     "from": 180,
     "to": 181
    },
    {
     "name": "_finish",
-    "file": "engine.py",
-    "from": 227,
-    "to": 247
+    "file": "agents/engine.py",
+    "from": 228,
+    "to": 248
    },
    {
     "name": "REFUSAL",
-    "file": "engine.py",
-    "from": 38,
-    "to": 38
-   },
-   {
-    "name": "TO_PERSON",
-    "file": "engine.py",
+    "file": "agents/engine.py",
     "from": 39,
     "to": 39
    },
    {
+    "name": "TO_PERSON",
+    "file": "agents/engine.py",
+    "from": 40,
+    "to": 40
+   },
+   {
     "name": "_faq",
-    "file": "engine.py",
-    "from": 142,
-    "to": 142
+    "file": "agents/engine.py",
+    "from": 143,
+    "to": 143
    },
    {
     "name": "_unanswered",
-    "file": "engine.py",
-    "from": 250,
-    "to": 256
+    "file": "agents/engine.py",
+    "from": 251,
+    "to": 257
    }
   ]
  },
  {
   "id": "faq",
   "title": "The short way for general questions",
-  "file": "engine.py",
-  "from": 148,
-  "to": 173,
+  "file": "agents/engine.py",
+  "from": 149,
+  "to": 174,
   "marks": [
    {
     "lines": [
-     148,
-     150
+     149,
+     151
     ],
     "say": "If this shop answered a question with the same meaning before, that answer is used again."
    },
    {
     "lines": [
-     153,
-     153
+     154,
+     154
     ],
     "say": "Otherwise: search the shop's help documents."
    },
    {
     "lines": [
-     167,
-     167
+     168,
+     168
     ],
     "say": "<b>One</b> model call writes the answer from the articles."
    },
    {
     "lines": [
-     168,
-     169
+     169,
+     170
     ],
     "say": "If the articles don't support the answer, it isn't sent. A person takes over."
    }
   ],
   "code": [
    [
-    148,
+    149,
     "if hit := self.search.cached(tenant, text):"
    ],
    [
-    149,
+    150,
     "    self.table.write(event(tenant, run[\"id\"], \"step\", \"Found a ready answer\", cache=\"hit\"))"
    ],
    [
-    150,
+    151,
     "    return self._finish(run, hit[\"answer\"], config=config, kind=\"faq\", found=hit.get(\"found\", []))"
    ],
    [
-    152,
+    153,
     "questions = self._questions(run, text)"
    ],
    [
-    153,
+    154,
     "hits = {q: self.search.find(tenant, q) for q in questions}"
    ],
    [
-    154,
+    155,
     "known = [q for q in questions if self.checks.evidence(q, hits[q])]"
    ],
    [
-    167,
+    168,
     "reply = str(self.models.model(\"specialist\").invoke([HumanMessage(prompt)], traced(run)).text)"
    ],
    [
-    168,
+    169,
     "if self.checks.answer_unsupported(reply, articles, []):"
    ],
    [
-    169,
+    170,
     "    return self._finish(run, TO_PERSON, person=\"answer_check\", config=config)"
    ],
    [
-    170,
+    171,
     "found = citations.articles(articles)"
    ],
    [
-    171,
+    172,
     "if not missing:"
    ],
    [
-    172,
+    173,
     "    self.search.remember(tenant, text, reply, found)"
    ],
    [
-    173,
+    174,
     "return self._finish(run, reply, config=config, kind=\"faq\", found=found, unsolved=bool(missing))"
    ]
   ],
   "defs": [
    {
     "name": "cached",
-    "file": "search.py",
+    "file": "knowledge/search.py",
     "from": 249,
     "to": 256
    },
    {
     "name": "write",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 49,
     "to": 49
    },
    {
     "name": "event",
-    "file": "journal.py",
+    "file": "core/journal.py",
     "from": 32,
     "to": 34
    },
    {
     "name": "_finish",
-    "file": "engine.py",
-    "from": 227,
-    "to": 247
+    "file": "agents/engine.py",
+    "from": 228,
+    "to": 248
    },
    {
     "name": "_questions",
-    "file": "engine.py",
-    "from": 175,
-    "to": 184
+    "file": "agents/engine.py",
+    "from": 176,
+    "to": 185
    },
    {
     "name": "find",
-    "file": "search.py",
+    "file": "knowledge/search.py",
     "from": 235,
     "to": 246
    },
    {
     "name": "evidence",
-    "file": "checks.py",
+    "file": "ai/checks.py",
     "from": 186,
     "to": 191
    },
    {
     "name": "model",
-    "file": "models.py",
-    "from": 127,
-    "to": 129
+    "file": "ai/models.py",
+    "from": 128,
+    "to": 130
    },
    {
     "name": "traced",
-    "file": "tracing.py",
+    "file": "core/tracing.py",
     "from": 40,
     "to": 46
    },
    {
     "name": "answer_unsupported",
-    "file": "checks.py",
+    "file": "ai/checks.py",
     "from": 196,
     "to": 202
    },
    {
     "name": "TO_PERSON",
-    "file": "engine.py",
-    "from": 39,
-    "to": 39
+    "file": "agents/engine.py",
+    "from": 40,
+    "to": 40
    },
    {
     "name": "articles",
-    "file": "citations.py",
+    "file": "knowledge/citations.py",
     "from": 16,
     "to": 18
    },
    {
     "name": "remember",
-    "file": "search.py",
+    "file": "knowledge/search.py",
     "from": 258,
     "to": 263
    }
@@ -1526,7 +1526,7 @@ window.CODE = [
  {
   "id": "unsure",
   "title": "When the sorting check isn't sure",
-  "file": "checks.py",
+  "file": "ai/checks.py",
   "from": 148,
   "to": 152,
   "marks": [
@@ -1570,13 +1570,13 @@ window.CODE = [
   "defs": [
    {
     "name": "Verdict",
-    "file": "checks.py",
+    "file": "ai/checks.py",
     "from": 125,
     "to": 129
    },
    {
     "name": "CAREFUL",
-    "file": "checks.py",
+    "file": "ai/checks.py",
     "from": 115,
     "to": 116
    }
@@ -1585,7 +1585,7 @@ window.CODE = [
  {
   "id": "screen",
   "title": "Text from outside is checked first",
-  "file": "toolgate.py",
+  "file": "agents/toolgate.py",
   "from": 204,
   "to": 211,
   "marks": [
@@ -1648,37 +1648,37 @@ window.CODE = [
   "defs": [
    {
     "name": "Handoff",
-    "file": "identity.py",
+    "file": "security/identity.py",
     "from": 31,
     "to": 38
    },
    {
     "name": "untrusted",
-    "file": "checks.py",
+    "file": "ai/checks.py",
     "from": 183,
     "to": 184
    },
    {
     "name": "run",
-    "file": "keys.py",
+    "file": "core/keys.py",
     "from": 22,
     "to": 23
    },
    {
     "name": "write",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 49,
     "to": 49
    },
    {
     "name": "Put",
-    "file": "ports.py",
+    "file": "core/ports.py",
     "from": 25,
     "to": 27
    },
    {
     "name": "add",
-    "file": "journal.py",
+    "file": "core/journal.py",
     "from": 70,
     "to": 76
    }
@@ -1687,7 +1687,7 @@ window.CODE = [
  {
   "id": "masking",
   "title": "The AI sees labels instead of private data",
-  "file": "privacy.py",
+  "file": "security/privacy.py",
   "from": 75,
   "to": 81,
   "marks": [
@@ -1739,13 +1739,13 @@ window.CODE = [
   "defs": [
    {
     "name": "_pick",
-    "file": "privacy.py",
+    "file": "security/privacy.py",
     "from": 41,
     "to": 42
    },
    {
     "name": "SAVED",
-    "file": "privacy.py",
+    "file": "security/privacy.py",
     "from": 26,
     "to": 26
    }
@@ -1754,7 +1754,7 @@ window.CODE = [
  {
   "id": "rerank",
   "title": "Search quickly, then sort carefully",
-  "file": "search.py",
+  "file": "knowledge/search.py",
   "from": 235,
   "to": 246,
   "marks": [
@@ -1833,37 +1833,37 @@ window.CODE = [
   "defs": [
    {
     "name": "Hit",
-    "file": "search.py",
+    "file": "knowledge/search.py",
     "from": 32,
     "to": 40
    },
    {
     "name": "nearest",
-    "file": "search.py",
+    "file": "knowledge/search.py",
     "from": 120,
     "to": 120
    },
    {
     "name": "live",
-    "file": "search.py",
+    "file": "knowledge/search.py",
     "from": 196,
     "to": 198
    },
    {
     "name": "models",
-    "file": "search.py",
+    "file": "knowledge/search.py",
     "from": 167,
     "to": 171
    },
    {
     "name": "embed",
-    "file": "search.py",
+    "file": "knowledge/search.py",
     "from": 47,
     "to": 47
    },
    {
     "name": "rerank",
-    "file": "search.py",
+    "file": "knowledge/search.py",
     "from": 48,
     "to": 48
    }

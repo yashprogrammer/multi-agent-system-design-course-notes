@@ -2,7 +2,7 @@
  {
   "id": "save",
   "title": "The message and its job are saved together",
-  "file": "runs.py",
+  "file": "agents/runs.py",
   "from": "run = {\"pk\": keys.run(tenant, run_id)",
   "to": "message(tenant, conversation[\"id\"], \"customer\", text))",
   "explain": [
@@ -23,7 +23,7 @@
  {
   "id": "commit",
   "title": "Everything is saved in one step",
-  "file": "toolgate.py",
+  "file": "agents/toolgate.py",
   "from": "result = f\"DONE: {p.summary}\"",
   "to": "self.table.write(*ops)",
   "skip": [
@@ -62,7 +62,7 @@
  {
   "id": "approve",
   "title": "The yes and its job are saved together",
-  "file": "approvals.py",
+  "file": "shop/approvals.py",
   "from": "a = {k: v for k, v in a.items()",
   "to": "self.table.write(*ops)",
   "explain": [
@@ -83,7 +83,7 @@
  {
   "id": "paid",
   "title": "Paid, chat message and email are saved together",
-  "file": "payments.py",
+  "file": "shop/payments.py",
   "from": "ops += [Put({**refund, \"status\": \"paid\"",
   "to": "return self.table.write(*ops)",
   "explain": [
@@ -104,7 +104,7 @@
  {
   "id": "uploaded",
   "title": "The upload and its job are saved together",
-  "file": "documents.py",
+  "file": "knowledge/documents.py",
   "from": "def uploaded(self",
   "to": "outbox(\"documents\", {\"tenant\": tenant, \"id\": doc}))",
   "explain": [
@@ -121,7 +121,7 @@
  {
   "id": "outbox",
   "title": "Saved notes go to their queue",
-  "file": "payments.py",
+  "file": "shop/payments.py",
   "from": "def relay(",
   "to": "return len(waiting)",
   "explain": [
@@ -142,7 +142,7 @@
  {
   "id": "stream",
   "title": "The same on AWS, moments after the save",
-  "file": "lambdas.py",
+  "file": "app/lambdas.py",
   "from": "item = from_dynamo({k",
   "to": "s.table.write(Delete(item[\"pk\"], item[\"sk\"]))",
   "explain": [
@@ -245,7 +245,7 @@
  {
   "id": "step",
   "title": "A worker handles one job",
-  "file": "worker.py",
+  "file": "app/worker.py",
   "from": "m = self.p.storage.queue.receive(queue)",
   "to": "self.p.storage.queue.ack(m)",
   "explain": [
@@ -272,7 +272,7 @@
  {
   "id": "wait",
   "title": "The waiting time grows after each failure",
-  "file": "lambdas.py",
+  "file": "app/lambdas.py",
   "from": "failed = []",
   "to": "return {\"batchItemFailures\": failed}",
   "explain": [
@@ -293,7 +293,7 @@
  {
   "id": "claim",
   "title": "One worker takes the run",
-  "file": "runs.py",
+  "file": "agents/runs.py",
   "from": "def claim(",
   "to": "except Conflict:",
   "explain": [
@@ -317,7 +317,7 @@
  {
   "id": "again",
   "title": "Our own error: the chat goes back at once",
-  "file": "engine.py",
+  "file": "agents/engine.py",
   "from": "except Exception:",
   "to": "return \"retry\"",
   "explain": [
@@ -330,7 +330,7 @@
  {
   "id": "recover",
   "title": "Finding a chat whose worker crashed",
-  "file": "runs.py",
+  "file": "agents/runs.py",
   "from": "def recover(",
   "to": "return len(expired)",
   "explain": [
@@ -354,7 +354,7 @@
  {
   "id": "minute",
   "title": "The timer, once a minute",
-  "file": "lambdas.py",
+  "file": "app/lambdas.py",
   "from": "s, cfg = storage(), Settings.from_env()",
   "to": "\"sent\": relay(s.table, s.queue)}",
   "explain": [
@@ -375,7 +375,7 @@
  {
   "id": "park",
   "title": "A chat stops after three tries",
-  "file": "runs.py",
+  "file": "agents/runs.py",
   "from": "def _park(self, run",
   "to": "\"run_failed\"))",
   "explain": [
@@ -396,7 +396,7 @@
  {
   "id": "pay",
   "title": "The money moves once",
-  "file": "payments.py",
+  "file": "shop/payments.py",
   "from": "def handle(self, body",
   "to": "self.provider.move(",
   "explain": [
@@ -416,7 +416,7 @@
  {
   "id": "carry-out",
   "title": "The approved change is made",
-  "file": "approvals.py",
+  "file": "shop/approvals.py",
   "from": "def carry_out(",
   "to": "idempotency=(pk, f\"DONE#{approval_id}\")",
   "explain": [
@@ -440,7 +440,7 @@
  {
   "id": "email",
   "title": "One email, even after two tries",
-  "file": "mail.py",
+  "file": "integrations/mail.py",
   "from": "worked, answer = self.ask({",
   "to": "raise OutsideDown(\"the email provider refused the email\")",
   "explain": [
@@ -460,7 +460,7 @@
  {
   "id": "document",
   "title": "Reading a document",
-  "file": "documents.py",
+  "file": "knowledge/documents.py",
   "from": "if not d or d[\"status\"] != \"reading\":",
   "to": "note=\"Reading failed several times.",
   "explain": [

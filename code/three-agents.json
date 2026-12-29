@@ -2,7 +2,7 @@
  {
   "id": "team",
   "title": "What each agent is for",
-  "file": "agents.py",
+  "file": "agents/agents.py",
   "from": "TEAM = {",
   "to": "needed before a change: the other agents",
   "explain": [
@@ -32,7 +32,7 @@
  {
   "id": "tools",
   "title": "Which agent has which tools",
-  "file": "agents.py",
+  "file": "agents/agents.py",
   "from": "READING = (",
   "to": "\"knowledge_agent\": (\"search_help\"",
   "explain": [
@@ -70,7 +70,7 @@
  {
   "id": "look",
   "title": "The six shared tools",
-  "file": "agents.py",
+  "file": "agents/agents.py",
   "from": "def get_my_profile(runtime",
   "to": "return go(runtime, \"calculate\"",
   "explain": [
@@ -102,7 +102,7 @@
  {
   "id": "order-tools",
   "title": "What the order agent can change",
-  "file": "agents.py",
+  "file": "agents/agents.py",
   "from": "def modify_pending_order_items(",
   "to": "return go(runtime, \"modify_user_address\"",
   "skip": [
@@ -141,7 +141,7 @@
  {
   "id": "order-rules",
   "title": "The rules for changing an order",
-  "file": "shop.py",
+  "file": "shop/shop.py",
   "from": "if tool == \"modify_pending_order_items\":",
   "to": "raise NotPossible(\"The payment on this order was already changed.\")",
   "skip": [
@@ -181,7 +181,7 @@
  {
   "id": "refund-tools",
   "title": "What the refund agent can do",
-  "file": "agents.py",
+  "file": "agents/agents.py",
   "from": "def cancel_pending_order(order_id",
   "to": "return go(runtime, \"request_refund_approval\"",
   "explain": [
@@ -206,7 +206,7 @@
  {
   "id": "refund-rules",
   "title": "The rules for sending money back",
-  "file": "shop.py",
+  "file": "shop/shop.py",
   "from": "if tool == \"cancel_pending_order\":",
   "to": "Only a delivered order can be exchanged.",
   "skip": [
@@ -264,7 +264,7 @@
  {
   "id": "help",
   "title": "How the help agent works",
-  "file": "agents.py",
+  "file": "agents/agents.py",
   "from": "\"knowledge_agent\": \"\"\"You answer questions",
   "to": "as [Topic: Section]. If the articles",
   "explain": [
@@ -284,7 +284,7 @@
  {
   "id": "search",
   "title": "Searching the help articles",
-  "file": "toolgate.py",
+  "file": "agents/toolgate.py",
   "from": "if tool == \"search_help\":",
   "to": "\"a help article\")",
   "explain": [
@@ -308,7 +308,7 @@
  {
   "id": "delegate",
   "title": "The supervisor asks an agent",
-  "file": "agents.py",
+  "file": "agents/agents.py",
   "from": "@tool(f\"ask_{name}\"",
   "to": "return str(out[\"messages\"][-1].text)",
   "skip": [
@@ -338,7 +338,7 @@
  {
   "id": "kinds",
   "title": "The four kinds of message",
-  "file": "checks.py",
+  "file": "ai/checks.py",
   "from": "\"intake\": Choice(",
   "to": "\"or asks for another customer's data.\"",
   "explain": [
@@ -366,7 +366,7 @@
  {
   "id": "sort",
   "title": "The message takes one of four ways",
-  "file": "engine.py",
+  "file": "agents/engine.py",
   "from": "if not started:",
   "to": "HumanMessage(text, id=run[\"id\"])",
   "explain": [
@@ -404,7 +404,7 @@
  {
   "id": "faq",
   "title": "The short way for general questions",
-  "file": "engine.py",
+  "file": "agents/engine.py",
   "from": "if hit := self.search.cached(",
   "to": "return self._finish(run, reply, config=config, kind=\"faq\"",
   "skip": [
@@ -442,7 +442,7 @@
  {
   "id": "unsure",
   "title": "When the sorting check isn't sure",
-  "file": "checks.py",
+  "file": "ai/checks.py",
   "from": "if check in r.choices:",
   "to": "v = Verdict(check, CAREFUL[check], v.p, model._provider)",
   "explain": [
@@ -462,7 +462,7 @@
  {
   "id": "screen",
   "title": "Text from outside is checked first",
-  "file": "toolgate.py",
+  "file": "agents/toolgate.py",
   "from": "def _screen(self",
   "to": "hidden instructions found",
   "explain": [
@@ -483,7 +483,7 @@
  {
   "id": "masking",
   "title": "The AI sees labels instead of private data",
-  "file": "privacy.py",
+  "file": "security/privacy.py",
   "from": "def profile(self)",
   "to": "\"address\": {\"label\": SAVED",
   "explain": [
@@ -500,7 +500,7 @@
  {
   "id": "rerank",
   "title": "Search quickly, then sort carefully",
-  "file": "search.py",
+  "file": "knowledge/search.py",
   "from": "def find(self, tenant",
   "to": "checked again before use",
   "explain": [

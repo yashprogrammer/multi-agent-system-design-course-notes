@@ -17,18 +17,18 @@ window.COURSE = {
       "draft": true,
       "sources": [
         "src/support_platform/adapters/__init__.py",
-        "src/support_platform/agents.py",
-        "src/support_platform/api.py",
-        "src/support_platform/approvals.py",
-        "src/support_platform/checks.py",
-        "src/support_platform/engine.py",
-        "src/support_platform/lambdas.py",
-        "src/support_platform/models.py",
-        "src/support_platform/payments.py",
-        "src/support_platform/runs.py",
-        "src/support_platform/search.py",
-        "src/support_platform/toolgate.py",
-        "src/support_platform/worker.py"
+        "src/support_platform/agents/agents.py",
+        "src/support_platform/app/api.py",
+        "src/support_platform/shop/approvals.py",
+        "src/support_platform/ai/checks.py",
+        "src/support_platform/agents/engine.py",
+        "src/support_platform/app/lambdas.py",
+        "src/support_platform/ai/models.py",
+        "src/support_platform/shop/payments.py",
+        "src/support_platform/agents/runs.py",
+        "src/support_platform/knowledge/search.py",
+        "src/support_platform/agents/toolgate.py",
+        "src/support_platform/app/worker.py"
       ]
     },
     {
@@ -38,13 +38,13 @@ window.COURSE = {
       "module": "app",
       "draft": true,
       "sources": [
-        "src/support_platform/agents.py",
-        "src/support_platform/checks.py",
-        "src/support_platform/engine.py",
-        "src/support_platform/privacy.py",
-        "src/support_platform/search.py",
-        "src/support_platform/shop.py",
-        "src/support_platform/toolgate.py"
+        "src/support_platform/agents/agents.py",
+        "src/support_platform/ai/checks.py",
+        "src/support_platform/agents/engine.py",
+        "src/support_platform/security/privacy.py",
+        "src/support_platform/knowledge/search.py",
+        "src/support_platform/shop/shop.py",
+        "src/support_platform/agents/toolgate.py"
       ]
     },
     {
@@ -56,15 +56,15 @@ window.COURSE = {
       "sources": [
         "infra/app.py",
         "src/support_platform/adapters/sqlite.py",
-        "src/support_platform/approvals.py",
-        "src/support_platform/documents.py",
-        "src/support_platform/engine.py",
-        "src/support_platform/lambdas.py",
-        "src/support_platform/mail.py",
-        "src/support_platform/payments.py",
-        "src/support_platform/runs.py",
-        "src/support_platform/toolgate.py",
-        "src/support_platform/worker.py"
+        "src/support_platform/shop/approvals.py",
+        "src/support_platform/knowledge/documents.py",
+        "src/support_platform/agents/engine.py",
+        "src/support_platform/app/lambdas.py",
+        "src/support_platform/integrations/mail.py",
+        "src/support_platform/shop/payments.py",
+        "src/support_platform/agents/runs.py",
+        "src/support_platform/agents/toolgate.py",
+        "src/support_platform/app/worker.py"
       ]
     },
     {
@@ -75,18 +75,18 @@ window.COURSE = {
       "draft": true,
       "sources": [
         "infra/app.py",
-        "src/support_platform/agents.py",
-        "src/support_platform/approvals.py",
-        "src/support_platform/documents.py",
-        "src/support_platform/helpdesk.py",
-        "src/support_platform/identity.py",
-        "src/support_platform/journal.py",
-        "src/support_platform/people.py",
-        "src/support_platform/policies/shared.cedar",
-        "src/support_platform/policies/urban-nest.cedar",
-        "src/support_platform/switches.py",
-        "src/support_platform/tenants.py",
-        "src/support_platform/toolgate.py"
+        "src/support_platform/agents/agents.py",
+        "src/support_platform/shop/approvals.py",
+        "src/support_platform/knowledge/documents.py",
+        "src/support_platform/shop/helpdesk.py",
+        "src/support_platform/security/identity.py",
+        "src/support_platform/core/journal.py",
+        "src/support_platform/security/people.py",
+        "src/support_platform/security/policies/shared.cedar",
+        "src/support_platform/security/policies/urban-nest.cedar",
+        "src/support_platform/security/switches.py",
+        "src/support_platform/core/tenants.py",
+        "src/support_platform/agents/toolgate.py"
       ]
     }
   ]
