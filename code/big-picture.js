@@ -1086,119 +1086,119 @@ window.CODE = [
   "id": "gate",
   "title": "The tool gate decides",
   "file": "agents/toolgate.py",
-  "from": 231,
-  "to": 251,
+  "from": 232,
+  "to": 252,
   "marks": [
    {
     "lines": [
-     234,
-     235
+     235,
+     236
     ],
     "say": "Was this change already made before a crash? Then return the old result."
    },
    {
     "lines": [
-     237,
-     237
+     238,
+     238
     ],
     "say": "Ask the <b>rules</b>, with facts from the database, not from the agent."
    },
    {
     "lines": [
-     238,
-     239
+     239,
+     240
     ],
     "say": "Above the limit: a person must decide."
    },
    {
     "lines": [
-     242,
-     242
+     243,
+     243
     ],
     "say": "An AI check looks for a risky change. It can stop a change, but never allow one."
    },
    {
     "lines": [
-     247,
-     247
+     248,
+     248
     ],
     "say": "The customer sees the exact change and must say yes."
    },
    {
     "lines": [
-     250,
-     250
+     251,
+     251
     ],
     "say": "Only now does anything change."
    }
   ],
   "code": [
    [
-    231,
+    232,
     "def _change(self, who: Handoff, tool: str, args: dict, confirm: Confirm, vault: Vault) -> str:"
    ],
    [
-    232,
+    233,
     "    pk = keys.run(who.tenant, who.run_id)"
    ],
    [
-    233,
+    234,
     "    done_key = f\"DONE#{keys.digest(tool, args)}\""
    ],
    [
-    234,
+    235,
     "    if done := self.table.get(pk, done_key):"
    ],
    [
-    235,
+    236,
     "        return done[\"result\"]                        # this step ran before a crash"
    ],
    [
-    236,
+    237,
     "    p, order = self._plan(who, tool, args)"
    ],
    [
-    237,
+    238,
     "    ruling = self._allowed(who, tool, **self._facts(who, order, p))"
    ],
    [
-    238,
+    239,
     "    if ruling.needs_person:"
    ],
    [
-    239,
+    240,
     "        return self._propose(who, tool, args, p, ruling.reason)"
    ],
    [
-    240,
+    241,
     "    if not ruling.allowed:"
    ],
    [
-    241,
+    242,
     "        return self._refuse(who, tool, args, ruling)"
    ],
    [
-    242,
+    243,
     "    if self._risky(who, p, vault):"
    ],
    [
-    247,
+    248,
     "    if refusal := self._ask_customer(who, p, confirm):"
    ],
    [
-    248,
+    249,
     "        return refusal"
    ],
    [
-    249,
+    250,
     "    try:"
    ],
    [
-    250,
+    251,
     "        return self.commit(tool, args, tenant=who.tenant, user_id=who.user_id, agent=who.agent,"
    ],
    [
-    251,
+    252,
     "                           chain=who.conversation_id, idempotency=(pk, done_key), who=who)"
    ]
   ],
@@ -1242,8 +1242,8 @@ window.CODE = [
    {
     "name": "_plan",
     "file": "agents/toolgate.py",
-    "from": 255,
-    "to": 257
+    "from": 256,
+    "to": 258
    },
    {
     "name": "_allowed",
@@ -1254,8 +1254,8 @@ window.CODE = [
    {
     "name": "_facts",
     "file": "agents/toolgate.py",
-    "from": 265,
-    "to": 270
+    "from": 266,
+    "to": 271
    },
    {
     "name": "needs_person",
@@ -1266,8 +1266,8 @@ window.CODE = [
    {
     "name": "_propose",
     "file": "agents/toolgate.py",
-    "from": 376,
-    "to": 385
+    "from": 377,
+    "to": 386
    },
    {
     "name": "_refuse",
@@ -1278,20 +1278,20 @@ window.CODE = [
    {
     "name": "_risky",
     "file": "agents/toolgate.py",
-    "from": 278,
-    "to": 285
+    "from": 279,
+    "to": 286
    },
    {
     "name": "_ask_customer",
     "file": "agents/toolgate.py",
-    "from": 290,
-    "to": 303
+    "from": 291,
+    "to": 304
    },
    {
     "name": "commit",
     "file": "agents/toolgate.py",
-    "from": 305,
-    "to": 305
+    "from": 306,
+    "to": 306
    }
   ]
  },
@@ -1389,92 +1389,92 @@ window.CODE = [
   "id": "commit",
   "title": "Everything is saved in one step",
   "file": "agents/toolgate.py",
-  "from": 328,
-  "to": 348,
+  "from": 329,
+  "to": 349,
   "marks": [
    {
     "lines": [
-     329,
-     329
+     330,
+     330
     ],
     "say": "A \"done\" mark. If the same change comes again, this mark stops it."
    },
    {
     "lines": [
-     331,
-     331
+     332,
+     332
     ],
     "say": "Only the worker that has the run now may save."
    },
    {
     "lines": [
-     337,
-     337
+     338,
+     338
     ],
     "say": "The refund, together with the note for the payment queue."
    },
    {
     "lines": [
-     345,
-     345
+     346,
+     346
     ],
     "say": "The entry in the audit log."
    },
    {
     "lines": [
-     348,
-     348
+     349,
+     349
     ],
     "say": "<b>One write for all of it.</b> There is never a refund without a payment job, or a change without an audit entry."
    }
   ],
   "code": [
    [
-    328,
+    329,
     "result = f\"DONE: {p.summary}\""
    ],
    [
-    329,
+    330,
     "ops = [Put({\"pk\": idempotency[0], \"sk\": idempotency[1], \"result\": result})]"
    ],
    [
-    330,
+    331,
     "if who:                                      # only the current lease holder may save"
    ],
    [
-    331,
+    332,
     "    ops.append(Check(keys.run(tenant, who.run_id), \"RUN\", {\"epoch\": who.epoch}))"
    ],
    [
-    332,
+    333,
     "if p.order:"
    ],
    [
-    333,
+    334,
     "    ops.append(Put(p.order))"
    ],
    [
-    336,
+    337,
     "if p.money:"
    ],
    [
-    337,
+    338,
     "    ops += self._refund_ops(tenant, user_id, chain, tool, p, idempotency, approval)"
    ],
    [
-    345,
+    346,
     "ops += self.audit.ops(tenant, chain, agent, \"changed\", tool=tool, args=args,"
    ],
    [
-    346,
+    347,
     "                      refund=usd(p.refund_cents), approval=(approval or {}).get(\"id\"))"
    ],
    [
-    347,
+    348,
     "try:"
    ],
    [
-    348,
+    349,
     "    self.table.write(*ops)"
    ]
   ],
@@ -1500,8 +1500,8 @@ window.CODE = [
    {
     "name": "_refund_ops",
     "file": "agents/toolgate.py",
-    "from": 362,
-    "to": 373
+    "from": 363,
+    "to": 374
    },
    {
     "name": "ops",
@@ -1734,8 +1734,8 @@ window.CODE = [
    {
     "name": "commit",
     "file": "agents/toolgate.py",
-    "from": 305,
-    "to": 305
+    "from": 306,
+    "to": 306
    }
   ]
  },

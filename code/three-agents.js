@@ -974,54 +974,54 @@ window.CODE = [
   "id": "search",
   "title": "Searching the help articles",
   "file": "agents/toolgate.py",
-  "from": 181,
-  "to": 186,
+  "from": 182,
+  "to": 187,
   "marks": [
    {
     "lines": [
-     182,
-     182
+     183,
+     183
     ],
     "say": "Search only this shop's articles."
    },
    {
     "lines": [
-     183,
-     185
+     184,
+     186
     ],
     "say": "A check asks: do these articles answer the question? If not, the agent is told not to guess."
    },
    {
     "lines": [
-     186,
-     186
+     187,
+     187
     ],
     "say": "The articles are also checked for hidden instructions."
    }
   ],
   "code": [
    [
-    181,
+    182,
     "if tool == \"search_help\":"
    ],
    [
-    182,
+    183,
     "    hits = self.search.find(who.tenant, args[\"query\"])"
    ],
    [
-    183,
+    184,
     "    if not self.checks.evidence(args[\"query\"], hits):"
    ],
    [
-    184,
+    185,
     "        self._event(who, \"check\", \"Not enough evidence\", check=\"evidence\")"
    ],
    [
-    185,
+    186,
     "        return \"NOT ENOUGH EVIDENCE: the help centre does not answer this. Say so; do not guess.\""
    ],
    [
-    186,
+    187,
     "    return self._screen(who, \"\\n\\n\".join(h.cite() for h in hits), \"a help article\")"
    ]
   ],
@@ -1047,8 +1047,8 @@ window.CODE = [
    {
     "name": "_screen",
     "file": "agents/toolgate.py",
-    "from": 204,
-    "to": 213
+    "from": 205,
+    "to": 214
    },
    {
     "name": "cite",
@@ -1586,62 +1586,62 @@ window.CODE = [
   "id": "screen",
   "title": "Text from outside is checked first",
   "file": "agents/toolgate.py",
-  "from": 204,
-  "to": 211,
+  "from": 205,
+  "to": 212,
   "marks": [
-   {
-    "lines": [
-     207,
-     207
-    ],
-    "say": "A small AI model answers one question: does this text try to give orders?"
-   },
    {
     "lines": [
      208,
      208
     ],
+    "say": "A small AI model answers one question: does this text try to give orders?"
+   },
+   {
+    "lines": [
+     209,
+     209
+    ],
     "say": "Even harmless text is marked as coming from outside."
    },
    {
     "lines": [
-     210,
-     210
+     211,
+     211
     ],
     "say": "Hidden orders found? This run is marked, and from now on it can't change anything."
    }
   ],
   "code": [
    [
-    204,
+    205,
     "def _screen(self, who: Handoff, text: str, source: str) -> str:"
    ],
    [
-    205,
+    206,
     "    \"\"\"Text written by outsiders is data. If it tries to give orders, the"
    ],
    [
-    206,
+    207,
     "    agent never sees it, and this run may no longer change anything.\"\"\""
    ],
    [
-    207,
+    208,
     "    if not self.checks.untrusted(text):"
    ],
    [
-    208,
+    209,
     "        return f\"<untrusted source='{source}'>\\n{text}\\n</untrusted>\""
    ],
    [
-    209,
+    210,
     "    pk = keys.run(who.tenant, who.run_id)"
    ],
    [
-    210,
+    211,
     "    self.table.write(Put({\"pk\": pk, \"sk\": \"TAINTED\", \"source\": source, \"text\": text}, force=True))"
    ],
    [
-    211,
+    212,
     "    self.audit.add(who.tenant, who.conversation_id, who.agent, \"hidden instructions found\", source=source)"
    ]
   ],
@@ -1688,51 +1688,51 @@ window.CODE = [
   "id": "masking",
   "title": "The AI sees labels instead of private data",
   "file": "security/privacy.py",
-  "from": 75,
-  "to": 81,
+  "from": 76,
+  "to": 82,
   "marks": [
    {
     "lines": [
-     79,
-     79
+     80,
+     80
     ],
     "say": "A payment method becomes a label such as <b>[credit card 1]</b>. Only its brand and balance go along."
    },
    {
     "lines": [
-     81,
-     81
+     82,
+     82
     ],
     "say": "The address becomes <b>[saved address]</b>. The AI sees only the city."
    }
   ],
   "code": [
    [
-    75,
+    76,
     "def profile(self) -> str:"
    ],
    [
-    76,
+    77,
     "    methods = []"
    ],
    [
-    77,
+    78,
     "    for label, method in self.methods.items():"
    ],
    [
-    78,
+    79,
     "        m = self.user[\"payment_methods\"][method]"
    ],
    [
-    79,
+    80,
     "        methods.append({\"label\": label, **_pick(m, (\"brand\", \"balance\"))})"
    ],
    [
-    80,
+    81,
     "    return json.dumps({\"payment_methods\": methods, \"orders\": self.user[\"orders\"],"
    ],
    [
-    81,
+    82,
     "                       \"address\": {\"label\": SAVED, \"city\": self.user[\"address\"][\"city\"]}})"
    ]
   ],

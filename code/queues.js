@@ -115,92 +115,92 @@ window.CODE = [
   "id": "commit",
   "title": "Everything is saved in one step",
   "file": "agents/toolgate.py",
-  "from": 328,
-  "to": 348,
+  "from": 329,
+  "to": 349,
   "marks": [
    {
     "lines": [
-     329,
-     329
+     330,
+     330
     ],
     "say": "A \"done\" mark. If the same change comes again, this mark stops it."
    },
    {
     "lines": [
-     331,
-     331
+     332,
+     332
     ],
     "say": "Only the worker that has the run now may save."
    },
    {
     "lines": [
-     337,
-     337
+     338,
+     338
     ],
     "say": "The refund, together with the note for the payment queue."
    },
    {
     "lines": [
-     345,
-     345
+     346,
+     346
     ],
     "say": "The entry in the audit log."
    },
    {
     "lines": [
-     348,
-     348
+     349,
+     349
     ],
     "say": "<b>One write for all of it.</b> There is never a refund without a payment job, or a change without an audit entry."
    }
   ],
   "code": [
    [
-    328,
+    329,
     "result = f\"DONE: {p.summary}\""
    ],
    [
-    329,
+    330,
     "ops = [Put({\"pk\": idempotency[0], \"sk\": idempotency[1], \"result\": result})]"
    ],
    [
-    330,
+    331,
     "if who:                                      # only the current lease holder may save"
    ],
    [
-    331,
+    332,
     "    ops.append(Check(keys.run(tenant, who.run_id), \"RUN\", {\"epoch\": who.epoch}))"
    ],
    [
-    332,
+    333,
     "if p.order:"
    ],
    [
-    333,
+    334,
     "    ops.append(Put(p.order))"
    ],
    [
-    336,
+    337,
     "if p.money:"
    ],
    [
-    337,
+    338,
     "    ops += self._refund_ops(tenant, user_id, chain, tool, p, idempotency, approval)"
    ],
    [
-    345,
+    346,
     "ops += self.audit.ops(tenant, chain, agent, \"changed\", tool=tool, args=args,"
    ],
    [
-    346,
+    347,
     "                      refund=usd(p.refund_cents), approval=(approval or {}).get(\"id\"))"
    ],
    [
-    347,
+    348,
     "try:"
    ],
    [
-    348,
+    349,
     "    self.table.write(*ops)"
    ]
   ],
@@ -226,8 +226,8 @@ window.CODE = [
    {
     "name": "_refund_ops",
     "file": "agents/toolgate.py",
-    "from": 362,
-    "to": 373
+    "from": 363,
+    "to": 374
    },
    {
     "name": "ops",
@@ -1866,8 +1866,8 @@ window.CODE = [
    {
     "name": "commit",
     "file": "agents/toolgate.py",
-    "from": 305,
-    "to": 305
+    "from": 306,
+    "to": 306
    }
   ]
  },
